@@ -1,3 +1,5 @@
+# UI Oddity Scan
+
 <p align="center">
   <img src="../../docs/media/ui-oddity-scan/front.svg" alt="UI Oddity Scan card front: finds what's off on a page, pinned on screenshots" width="48%">
   <img src="../../docs/media/ui-oddity-scan/back.svg" alt="UI Oddity Scan card back: inventories one page, then flags repeated facts, restated sections, stray text, placeholder copy, misalignment and off-topic images, pinned on screenshot crops" width="48%">

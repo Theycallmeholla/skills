@@ -1,3 +1,5 @@
+# Case Study Builder
+
 <p align="center">
   <img src="../../docs/media/case-study-builder/front.svg" alt="Case Study Builder card front: turns finished client work into a case study" width="48%">
   <img src="../../docs/media/case-study-builder/back.svg" alt="Case Study Builder card back: mines your files first, asks only the missing questions as multiple choice, and ships web-ready copy with a media plan plus an intake file to resume from" width="48%">

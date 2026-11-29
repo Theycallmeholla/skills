@@ -19,7 +19,7 @@ ALLOWED_KEYS = {"name", "description", "license", "compatibility",
                 "metadata", "allowed-tools"}
 RESERVED = ("anthropic", "claude")
 PATH_RE = re.compile(r"`((?:scripts|references|assets)/[A-Za-z0-9_./-]+)`")
-BULLET_RE = re.compile(r"^- \*\*([a-z0-9-]+)\*\*", re.M)
+BULLET_RE = re.compile(r"^- \[?\*\*([a-z0-9-]+)\*\*", re.M)
 
 MAX_DESC = 1024
 WARN_DESC = 950
@@ -113,11 +113,20 @@ def check_denylist(root, skills):
         line = line.split("#", 1)[0].strip()
         if line:
             banned.add(line)
-    for name in sorted(skills):
+    # Skill folders, plus every other place a skill's files can land (card media,
+    # built packages, platform copies): a merge once brought private card media back.
+    found = {f"skills/{n}": n for n in skills}
+    for sub in ("docs/media", "dist/claude", "dist/chatgpt", "platforms"):
+        base = os.path.join(root, sub)
+        if os.path.isdir(base):
+            for n in os.listdir(base):
+                if os.path.isdir(os.path.join(base, n)):
+                    found[f"{sub}/{n}"] = n
+    for where, name in sorted(found.items()):
         for pattern in sorted(banned):
             if fnmatch.fnmatch(name, pattern):
-                err(name, f"matches .publish-denylist entry '{pattern}' and must NEVER "
-                          "be published to this repo")
+                err(where, f"matches .publish-denylist entry '{pattern}' and must NEVER "
+                           "be published to this repo")
                 break
 
 
@@ -198,8 +207,13 @@ def check_pages(root, skills):
     except (OSError, ValueError, KeyError, TypeError) as exc:
         return err("docs/media/prompts.json", f"unreadable: {exc}")
     for name in sorted(skills):
-        if not os.path.isfile(os.path.join(root, "skills", name, "README.md")):
+        page = os.path.join(root, "skills", name, "README.md")
+        if not os.path.isfile(page):
             err(name, "missing skills/<name>/README.md (the skill's GitHub page)")
+        else:
+            with open(page, encoding="utf-8") as fh:
+                if not fh.readline().startswith("# "):
+                    err(name, "skills/<name>/README.md must start with a '# Title' heading")
         card = os.path.join(root, "docs", "media", name, "card.json")
         if not os.path.isfile(card):
             err(name, "missing docs/media/<name>/card.json")

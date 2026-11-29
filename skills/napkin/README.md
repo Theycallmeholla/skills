@@ -1,3 +1,5 @@
+# Napkin
+
 <p align="center">
   <img src="../../docs/media/napkin/front.svg" alt="Napkin card front: throwaway code that settles one design question" width="48%">
   <img src="../../docs/media/napkin/back.svg" alt="Napkin card back: writes the question down first, then builds a tiny terminal app to drive a state model, or several radically different UI variants on one route. The answer is saved; the code is deleted" width="48%">

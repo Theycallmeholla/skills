@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Git pre-push hook: refuse to push anything on the .publish-denylist.
+
+CI checks the denylist too, but only after a push is already public. This runs
+before the push leaves the machine. It looks at every commit being pushed (not
+just the working tree), so a merge that brings back a private skill's folder or
+card media is caught as well.
+
+Install (once per clone; worktrees share it):
+    ln -sf ../../scripts/hooks/pre-push .git/hooks/pre-push
+Bypass for a real emergency only: git push --no-verify
+"""
+import fnmatch
+import subprocess
+import sys
+
+ZERO = "0" * 40
+# Top-level folders whose first path segment below them is a skill name.
+ROOTS = ("skills/", "docs/media/", "dist/claude/", "dist/chatgpt/", "platforms/")
+
+
+def git(*args):
+    return subprocess.run(("git",) + args, capture_output=True, text=True, check=True).stdout
+
+
+def denylist(sha):
+    try:
+        text = git("show", f"{sha}:.publish-denylist")
+    except subprocess.CalledProcessError:
+        return set()
+    return {line.split("#", 1)[0].strip() for line in text.splitlines()} - {""}
+
+
+def offending(sha, banned):
+    hits = set()
+    for path in git("ls-tree", "-r", "--name-only", sha).splitlines():
+        for root in ROOTS:
+            if path.startswith(root):
+                name = path[len(root):].split("/", 1)[0]
+                if any(fnmatch.fnmatch(name, pat) for pat in banned):
+                    hits.add(root + name)
+    return hits
+
+
+def main():
+    problems = {}
+    for line in sys.stdin:
+        parts = line.split()
+        if len(parts) != 4:
+            continue
+        local_ref, local_sha, remote_ref, remote_sha = parts
+        if local_sha == ZERO:          # deleting a remote branch
+            continue
+        # Every commit this push would publish, not only the tip.
+        rng = [local_sha] if remote_sha == ZERO else [local_sha, f"^{remote_sha}"]
+        try:
+            shas = git("rev-list", *rng, "--not", "--remotes").split() or [local_sha]
+        except subprocess.CalledProcessError:
+            shas = [local_sha]
+        banned = denylist(local_sha)
+        for sha in shas:
+            for hit in offending(sha, banned):
+                problems.setdefault(hit, sha[:9])
+    if problems:
+        print("pre-push: blocked. These are on .publish-denylist and must never be public:",
+              file=sys.stderr)
+        for path, sha in sorted(problems.items()):
+            print(f"  {path}  (in commit {sha})", file=sys.stderr)
+        print("Remove them from the commits being pushed, then push again.", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

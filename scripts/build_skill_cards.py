@@ -162,7 +162,7 @@ def index_order():
     """Skill names in the order of the main README's skill index."""
     text = (ROOT / "README.md").read_text()
     section = text.split("## Skill index", 1)[1].split("\n## ", 1)[0]
-    return re.findall(r"^- \*\*([a-z0-9-]+)\*\*", section, re.M)
+    return re.findall(r"^- \[?\*\*([a-z0-9-]+)\*\*", section, re.M)
 
 
 def _hex(rgb):
@@ -267,10 +267,14 @@ def attr(s):
     return escape(str(s), {'"': "&quot;"})
 
 
-def frame(d, label):
-    """Cream card border, coloured panel, header, accent slice with the card number."""
+def frame(d, label, thumb=False):
+    """Cream card border, coloured panel, header, accent slice with the card number.
+
+    Thumbnails (180px on the README wall) drop the set label, which would render at
+    about 4px there.
+    """
     panel, accent = d["_panel"], d["_accent"]
-    return [
+    out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
         f'role="img" aria-label="{attr(label)}">',
         '<defs><clipPath id="panel"><rect x="32" y="32" width="960" height="1472" rx="44"/></clipPath></defs>',
@@ -282,6 +286,10 @@ def frame(d, label):
         t(PAD + 112, 172, d["set"].upper(), "Card600", 23, CREAM, spacing=7, opacity=0.85),
         t(944, 192, d["no"], "Card900i", 124, panel, "end"),
     ]
+    if thumb:
+        set_label = t(PAD + 112, 172, d["set"].upper(), "Card600", 23, CREAM, spacing=7, opacity=0.85)
+        out = [line for line in out if line != set_label]
+    return out
 
 
 def build_back(skill_dir, d):
@@ -377,7 +385,7 @@ def build_illustrated_front(skill_dir, d, thumb=False):
         ext = Path(spec["art"]).suffix.lstrip(".").replace("jpg", "jpeg")
         data = base64.b64encode((skill_dir / spec["art"]).read_bytes()).decode()
     align = spec.get("align", "xMidYMid")
-    out = frame(d, f'{d["title"]}: {d.get("tagline", d["ability"])}')
+    out = frame(d, f'{d["title"]}: {d.get("tagline", d["ability"])}', thumb=thumb)
     art = [
         '<defs>'
         f'<linearGradient id="topfade" x1="0" y1="0" x2="0" y2="1">'
@@ -399,10 +407,12 @@ def build_illustrated_front(skill_dir, d, thumb=False):
 
     # Lay out bottom-up: tagline ends above the accent bar, title sits on top of it,
     # and both shrink until the title clears the band's slanted edge.
+    # Thumbnails skip the tagline (unreadable at 180px) and give the title more room.
     tagline = d.get("tagline", d["type"])
-    for title_max, tag_size in ((104, 34), (92, 32), (84, 30), (76, 28)):
+    sizes = ((124, 0), (112, 0), (100, 0), (88, 0)) if thumb else ((104, 34), (92, 32), (84, 30), (76, 28))
+    for title_max, tag_size in sizes:
         size, lines = fit_lines(d["title"].upper(), "Card800", title_max, TEXT_W, 2)
-        tag_lines = wrap(tagline, "Card500", tag_size, TEXT_W)[:2]
+        tag_lines = wrap(tagline, "Card500", tag_size, TEXT_W)[:2] if tag_size else []
         tag_top = 1412 - (len(tag_lines) - 1) * tag_size * 1.35
         first_baseline = tag_top - tag_size * 1.5 - (len(lines) - 1) * size * 1.02
         if first_baseline - size * 0.75 >= 1170:

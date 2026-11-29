@@ -1,3 +1,5 @@
+# Genie-Proof Prompts
+
 <p align="center">
   <img src="../../docs/media/genie-proof-prompts/front.svg" alt="Genie-Proof Prompts card front: rewrites a prompt so it can't be twisted" width="48%">
   <img src="../../docs/media/genie-proof-prompts/back.svg" alt="Genie-Proof Prompts card back: reads your prompt as a hostile genie across ten loophole types, rewrites it airtight, shows what the genie would have done, and flags every guess" width="48%">

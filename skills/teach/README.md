@@ -1,3 +1,5 @@
+# Teach
+
 <p align="center">
   <img src="../../docs/media/teach/front.svg" alt="Teach card front: how any feature in your code actually works" width="48%">
   <img src="../../docs/media/teach/back.svg" alt="Teach card back: traces a feature from its entry point through the code and writes a developer doc with real snippets, data flow, failure modes and how to extend it" width="48%">

@@ -1,3 +1,5 @@
+# Code Audit
+
 <p align="center">
   <img src="../../docs/media/code-audit/front.svg" alt="Code Audit card front: finds what can hurt you in a codebase and ranks it" width="48%">
   <img src="../../docs/media/code-audit/back.svg" alt="Code Audit card back: sweeps an entire repo in nine phases, ranks findings Critical to Info, and hands you a fix plan in priority order" width="48%">

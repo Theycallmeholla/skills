@@ -1,3 +1,5 @@
+# Who Let The Blogs Out
+
 <p align="center">
   <img src="../../docs/media/who-let-the-blogs-out/front.svg" alt="Who Let The Blogs Out card front: plan, interview, write, publish" width="48%">
   <img src="../../docs/media/who-let-the-blogs-out/back.svg" alt="Who Let The Blogs Out card back: a blog system with per-client memory that plans, interviews the author, verifies claims, writes, scores, revises and exports into your site" width="48%">

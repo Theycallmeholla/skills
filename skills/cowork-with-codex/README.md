@@ -1,3 +1,5 @@
+# Cowork With Codex
+
 <p align="center">
   <img src="../../docs/media/cowork-with-codex/front.svg" alt="Cowork With Codex card front: Writes the exact message to send back to Codex" width="48%">
   <img src="../../docs/media/cowork-with-codex/back.svg" alt="Cowork With Codex card back: separates your notes from pasted Codex output, lets your correction win, and returns one ready-to-send message with a scope boundary and a proof command" width="48%">

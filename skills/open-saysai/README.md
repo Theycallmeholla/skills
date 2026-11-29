@@ -1,3 +1,5 @@
+# Open SaysAI
+
 <p align="center">
   <img src="../../docs/media/open-saysai/front.svg" alt="Open SaysAI card front: Can AI answer engines reach, use and cite you?" width="48%">
   <img src="../../docs/media/open-saysai/back.svg" alt="Open SaysAI card back: checks whether AI search crawlers can reach a site, whether its pages are worth citing, and what original information would earn citations. Never guarantees rankings; unproven states stay Unknown" width="48%">

@@ -1,3 +1,5 @@
+# Walkthrough GIF
+
 <p align="center">
   <img src="../../docs/media/walkthrough-gif/front.svg" alt="Walkthrough GIF card front: describe a flow, get a re-runnable recording" width="48%">
   <img src="../../docs/media/walkthrough-gif/back.svg" alt="Walkthrough GIF card back: turns plain-English steps into a small local project that drives a browser, records the flow, and exports MP4, GIF and timestamped step notes" width="48%">
