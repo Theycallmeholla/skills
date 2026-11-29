@@ -1,3 +1,5 @@
+# Handoff
+
 <p align="center">
   <img src="../../docs/media/handoff/front.svg" alt="Handoff card front: packs a session so a fresh agent can resume" width="48%">
   <img src="../../docs/media/handoff/back.svg" alt="Handoff card back: compacts the conversation into a dense one to three page state document in your temp folder, with dead ends and facts versus assumptions, and secrets swapped for pointers" width="48%">

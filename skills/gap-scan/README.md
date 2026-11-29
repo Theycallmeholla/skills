@@ -1,3 +1,5 @@
+# Gap Scan
+
 <p align="center">
   <img src="../../docs/media/gap-scan/front.svg" alt="Gap Scan card front: Finds the features that should exist but don't." width="48%">
   <img src="../../docs/media/gap-scan/back.svg" alt="Gap Scan card back: maps what a repo or app can do, runs six gap lenses against that map, and returns up to 10 evidence-backed missing features, one place to start, and a packet it can recheck later" width="48%">

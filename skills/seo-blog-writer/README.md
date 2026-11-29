@@ -1,3 +1,5 @@
+# SEO Blog Writer
+
 <p align="center">
   <img src="../../docs/media/seo-blog-writer/front.svg" alt="SEO Blog Writer card front: a post that deserves to rank" width="48%">
   <img src="../../docs/media/seo-blog-writer/back.svg" alt="SEO Blog Writer card back: researches what ranks, commits to the reader's questions, verifies every claim, drafts under the author's own stance, and scores the draft before you see it" width="48%">

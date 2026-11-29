@@ -1,3 +1,5 @@
+# ELI5 Features
+
 <p align="center">
   <img src="../../docs/media/eli5-features/front.svg" alt="ELI5 Features card front: help docs in your app's own words" width="48%">
   <img src="../../docs/media/eli5-features/back.svg" alt="ELI5 Features card back: reads the code behind a feature and writes a plain-language help doc for the people using it, with the exact button labels and marked spots for screenshots" width="48%">

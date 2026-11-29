@@ -1,3 +1,5 @@
+# What Would Bezos Do
+
 <p align="center">
   <img src="../../docs/media/what-would-bezos-do/front.svg" alt="What Would Bezos Do card front: what you already built that could earn more" width="48%">
   <img src="../../docs/media/what-would-bezos-do/back.svg" alt="What Would Bezos Do card back: maps what a codebase already has, tests each asset for leverage, and reports at most five evidence-backed opportunities, a kill list and one forced pick" width="48%">

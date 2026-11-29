@@ -1,3 +1,5 @@
+# ELIHADHD
+
 <p align="center">
   <img src="../../docs/media/elihadhd/front.svg" alt="ELIHADHD card front: Answer first. Short steps. One next move." width="48%">
   <img src="../../docs/media/elihadhd/back.svg" alt="ELIHADHD card back: reshapes every reply for an overwhelmed brain, with the answer on line one, up to five verb-first steps and one recommended path, until you ask for the long version" width="48%">

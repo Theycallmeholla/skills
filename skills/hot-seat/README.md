@@ -1,3 +1,5 @@
+# Hot Seat
+
 <p align="center">
   <img src="../../docs/media/hot-seat/front.svg" alt="Hot Seat card front: one question at a time until your plan holds up" width="48%">
   <img src="../../docs/media/hot-seat/back.svg" alt="Hot Seat card back: one question per message, each with a recommended answer, ending in a decision log" width="48%">

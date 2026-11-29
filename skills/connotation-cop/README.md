@@ -1,3 +1,5 @@
+# Connotation Cop
+
 <p align="center">
   <img src="../../docs/media/connotation-cop/front.svg" alt="Connotation Cop card front: settles what your project's words mean" width="48%">
   <img src="../../docs/media/connotation-cop/back.svg" alt="Connotation Cop card back: calls out words that clash with your glossary or mean two things, settles them one question at a time, and books each term in CONTEXT.md on the spot. Big decisions that clear a strict bar become ADRs" width="48%">

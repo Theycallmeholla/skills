@@ -1,3 +1,5 @@
+# Slop Scan
+
 <p align="center">
   <img src="../../docs/media/slop-scan/front.svg" alt="Slop Scan card front: detects common AI-generated website design patterns and helps remove them from the code" width="48%">
   <img src="../../docs/media/slop-scan/back.svg" alt="Slop Scan card back: renders the page, measures every visual AI fingerprint, gives a verdict, and removes the fingerprints only when you say go" width="48%">

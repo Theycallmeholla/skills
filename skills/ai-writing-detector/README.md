@@ -1,3 +1,5 @@
+# AI Writing Detector
+
 <p align="center">
   <img src="../../docs/media/ai-writing-detector/front.svg" alt="AI Writing Detector card front: scores how AI-written your text reads" width="48%">
   <img src="../../docs/media/ai-writing-detector/back.svg" alt="AI Writing Detector card back: a script counts the mechanical tells, Claude reads for stance and specifics, and you get a 0 to 100 score with quoted evidence and fixes ranked by points recovered" width="48%">

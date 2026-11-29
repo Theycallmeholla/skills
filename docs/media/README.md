@@ -1,7 +1,7 @@
 # Skill cards
 
 Every skill folder has a `README.md` that GitHub shows when you open the folder. It opens with
-a trading card, front and back. The images live here, one folder per skill, so they never ship
+the skill's name as a `# ` heading, then a trading card, front and back. The images live here, one folder per skill, so they never ship
 inside an installed skill.
 
 **Art you supply is a PNG or JPEG picture.** Every `.svg` here is produced by the build script;

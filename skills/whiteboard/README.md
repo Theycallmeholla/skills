@@ -1,3 +1,5 @@
+# Whiteboard
+
 <p align="center">
   <img src="../../docs/media/whiteboard/front.svg" alt="Whiteboard card front: maps work too big for one session into tickets" width="48%">
   <img src="../../docs/media/whiteboard/back.svg" alt="Whiteboard card back: breaks a big idea into one-decision tickets on GitHub Issues, works the ones that need nobody back-to-back, and stops only when you are the blocker. Snapshots it into a spec or handoff when nothing is left to decide" width="48%">

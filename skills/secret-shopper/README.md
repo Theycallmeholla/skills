@@ -1,3 +1,5 @@
+# Secret Shopper
+
 <p align="center">
   <img src="../../docs/media/secret-shopper/front.svg" alt="Secret Shopper card front: A regular customer tries your site, out loud." width="48%">
   <img src="../../docs/media/secret-shopper/back.svg" alt="Secret Shopper card back: uses the real site as a regular customer, does real tasks, and says every confusing moment in plain words, reporting task results and each moment rated Blocker to Papercut, TL;DR first" width="48%">

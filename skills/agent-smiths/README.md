@@ -1,3 +1,5 @@
+# Agent Smiths
+
 <p align="center">
   <img src="../../docs/media/agent-smiths/front.svg" alt="Agent Smiths card front: Splits a plan so parallel agents never collide" width="48%">
   <img src="../../docs/media/agent-smiths/back.svg" alt="Agent Smiths card back: splits a plan into agent lanes by which files each task writes, gives each lane a brief, and checks after the run that nobody left their lane" width="48%">

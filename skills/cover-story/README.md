@@ -1,3 +1,5 @@
+# Cover Story
+
 <p align="center">
   <img src="../../docs/media/cover-story/front.svg" alt="Cover Story card front: Says what it is. Never says how it works." width="48%">
   <img src="../../docs/media/cover-story/back.svg" alt="Cover Story card back: reads everything about your product, then writes the short brief a first-time tester gets: what it is and why it exists, nothing on how. A sealed envelope keeps what it held back" width="48%">

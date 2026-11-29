@@ -1,3 +1,5 @@
+# Nick Saban
+
 <p align="center">
   <img src="../../docs/media/nick-saban/front.svg" alt="Nick Saban card front: builds, scores and enforces your Claude Code setup" width="48%">
   <img src="../../docs/media/nick-saban/back.svg" alt="Nick Saban card back: scaffolds or scores a repo's Claude Code setup, moves each rule to the lowest rung that actually holds, and only a later check can close a finding" width="48%">
