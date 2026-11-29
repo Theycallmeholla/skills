@@ -21,12 +21,12 @@ Items marked **(live)** can only be confirmed against the deployed site. Run
 
 ### 1. Missing auth on API routes and Server Actions (IDOR)
 **What**: The UI hides a button, but the endpoint behind it never checks who is calling or
-whether they own the record. In Next.js, every exported Server Action is a public POST
-endpoint, whether or not any page calls it.
+whether they own the record. In Next.js, every Server Action the app uses is reachable by a
+direct POST request, so checking auth on the page that renders the form protects nothing.
 **Check**: List every `app/api/**/route.*`, `pages/api/**`, and every `'use server'`
-function. For each one, find the session check and the ownership check
+function (Next.js drops unused actions at build, but treat each one as public). For each one, find the session check and the ownership check
 (`where: { id, userId: session.user.id }`). "Logged in" alone is not ownership.
-**Fix**: Check the session inside the handler, not only in middleware. Scope every query by
+**Fix**: Check the session inside each handler and action, not only in middleware or the page. Scope every query by
 the caller's ID. Add a test that calls each route as user B with user A's record ID.
 
 ### 2. Next.js middleware bypass (CVE-2025-29927)
@@ -34,7 +34,7 @@ the caller's ID. Add a test that calls each route as user B with user A's record
 header skips middleware entirely, so auth that lives only in `middleware.ts` is skipped too.
 **Check**: Read the installed `next` version from the lockfile, not `package.json`. Fixed
 in 12.3.5, 13.5.9, 14.2.25 and 15.2.3. 11.x got no fix. Note whether `middleware.ts` is the
-only place auth is enforced.
+only place auth is enforced (newer Next.js versions call this file `proxy.ts`).
 **Fix**: Upgrade. If the app can't upgrade right away, strip the `x-middleware-subrequest`
 header at the proxy or CDN. Either way, enforce auth in the route or page as well (item 1).
 
