@@ -6,7 +6,7 @@
 <text x="84" y="128" font-family="Card600" font-size="40" fill="#F6EFE3" text-anchor="start" letter-spacing="10">SKILL COLLECTION</text>
 <rect x="84" y="160" width="90" height="9" fill="#E33C90"/>
 <text x="196" y="172" font-family="Card600" font-size="23" fill="#F6EFE3" text-anchor="start" letter-spacing="7" fill-opacity="0.85">SCREEN DEMOS</text>
-<text x="944" y="192" font-family="Card900i" font-size="124" fill="#291923" text-anchor="end">18</text>
+<text x="944" y="192" font-family="Card900i" font-size="124" fill="#291923" text-anchor="end">20</text>
 <text x="80" y="377" font-family="Card800" font-size="96" fill="#F6EFE3" text-anchor="start">WALKTHROUGH</text>
 <text x="80" y="477" font-family="Card800" font-size="96" fill="#F6EFE3" text-anchor="start">GIF</text>
 <text x="84" y="594" font-family="Card600" font-size="27" fill="#E64E9A" text-anchor="start" letter-spacing="4">GENERATOR · BROWSER RECORDING</text>

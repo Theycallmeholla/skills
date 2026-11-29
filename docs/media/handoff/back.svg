@@ -6,7 +6,7 @@
 <text x="84" y="128" font-family="Card600" font-size="40" fill="#F6EFE3" text-anchor="start" letter-spacing="10">SKILL COLLECTION</text>
 <rect x="84" y="160" width="90" height="9" fill="#E04508"/>
 <text x="196" y="172" font-family="Card600" font-size="23" fill="#F6EFE3" text-anchor="start" letter-spacing="7" fill-opacity="0.85">SESSION OPS</text>
-<text x="944" y="192" font-family="Card900i" font-size="124" fill="#37180C" text-anchor="end">23</text>
+<text x="944" y="192" font-family="Card900i" font-size="124" fill="#37180C" text-anchor="end">25</text>
 <text x="80" y="377" font-family="Card800" font-size="96" fill="#F6EFE3" text-anchor="start">HANDOFF</text>
 <text x="84" y="495" font-family="Card600" font-size="27" fill="#F65110" text-anchor="start" letter-spacing="4">DOCUMENT · ONE SESSION</text>
 <rect x="84" y="535" width="856" height="2" fill="#F6EFE3" fill-opacity=".25"/>
