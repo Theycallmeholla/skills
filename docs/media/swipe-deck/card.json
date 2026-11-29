@@ -23,5 +23,8 @@
     ]
   ],
   "set": "Requirements",
-  "tagline": "Swipe until it knows what you actually want."
+  "tagline": "Swipe until it knows what you actually want.",
+  "illustration": {
+    "art": "illustration-v2.webp"
+  }
 }

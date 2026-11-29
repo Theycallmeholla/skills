@@ -23,5 +23,8 @@
       "Out",
       "Packet or gate"
     ]
-  ]
+  ],
+  "illustration": {
+    "art": "illustration-v2.webp"
+  }
 }
