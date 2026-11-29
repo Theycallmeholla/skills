@@ -1,12 +1,12 @@
 # Skills
 
 [![Validate skills](https://github.com/Theycallmeholla/skills/actions/workflows/validate.yml/badge.svg)](https://github.com/Theycallmeholla/skills/actions/workflows/validate.yml)
-[![Skills](https://img.shields.io/badge/skills-37-6f42c1)](#skill-index)
+[![Skills](https://img.shields.io/badge/skills-36-6f42c1)](#skill-index)
 [![Spec](https://img.shields.io/badge/spec-Agent%20Skills-0b7285)](#authoring-a-skill)
 [![CI](https://img.shields.io/badge/CI-validator%20%2B%20secret%20scan%20%2B%20shellcheck%20%2B%20playwright-2b8a3e)](#continuous-integration)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-**37 production skills for Claude** (Claude Code / Cowork) covering codebase audits, test strategy,
+**36 production skills for Claude** (Claude Code / Cowork) covering codebase audits, test strategy,
 UX and conversion reviews, requirements interviews, documentation generation, content production,
 and the meta-work of building and maintaining skills themselves.
 
@@ -17,11 +17,11 @@ at a time.
 
 | | |
 |---|---|
-| **Skills** | 37 |
-| **Bundled reference files** | 112 |
+| **Skills** | 36 |
+| **Bundled reference files** | 110 |
 | **Templates & assets** | 11 |
-| **Executable scripts** | 31 (15 Python, 14 shell, 2 Node) |
-| **Total files** | 234 |
+| **Executable scripts** | 30 (14 Python, 14 shell, 2 Node) |
+| **Total files** | 229 |
 | **Enforced in CI** | spec validator, secret scan, `shellcheck`, Playwright regression suite |
 | **License** | MIT |
 
@@ -34,14 +34,14 @@ Every main skill is a card. Click one to open its page.
 <!-- skill-gallery:start -->
 <table>
 <tr>
-<td valign="top" align="center"><a href="skills/code-audit/"><img src="docs/media/code-audit/thumb.svg" width="180" align="top" alt="Code Audit: Finds what can hurt you in a codebase, ranked."></a><br><a href="skills/whiteboard/"><img src="docs/media/whiteboard/thumb.svg" width="180" align="top" alt="Whiteboard: Maps work too big for one session into tickets."></a><br><a href="skills/ui-oddity-scan/"><img src="docs/media/ui-oddity-scan/thumb.svg" width="180" align="top" alt="UI Oddity Scan: Finds what's off on a page, pinned on screenshots."></a><br><a href="skills/secret-shopper/"><img src="docs/media/secret-shopper/thumb.svg" width="180" align="top" alt="Secret Shopper: A regular customer tries your site, out loud."></a><br><a href="skills/teach/"><img src="docs/media/teach/thumb.svg" width="180" align="top" alt="Teach: How any feature in your code actually works."></a><br><a href="skills/case-study-builder/"><img src="docs/media/case-study-builder/thumb.svg" width="180" align="top" alt="Case Study Builder: Turns finished client work into a case study."></a><br><a href="skills/elihadhd/"><img src="docs/media/elihadhd/thumb.svg" width="180" align="top" alt="ELIHADHD: Answer first. Short steps. One next move."></a></td>
-<td valign="top" align="center"><img src="docs/media/_spacer.svg" width="180" height="135" align="top" alt=""><br><a href="skills/test-assessment/"><img src="docs/media/test-assessment/thumb.svg" width="180" align="top" alt="Test Assessment: Finds the test gaps that can actually hurt you."></a><br><a href="skills/what-would-bezos-do/"><img src="docs/media/what-would-bezos-do/thumb.svg" width="180" align="top" alt="What Would Bezos Do: What you already built that could earn more."></a><br><a href="skills/slop-scan/"><img src="docs/media/slop-scan/thumb.svg" width="180" align="top" alt="Slop Scan: Spots the AI-generated look, then strips it out."></a><br><a href="skills/gap-scan/"><img src="docs/media/gap-scan/thumb.svg" width="180" align="top" alt="Gap Scan: Finds the features that should exist but don't."></a><br><a href="skills/eli5-features/"><img src="docs/media/eli5-features/thumb.svg" width="180" align="top" alt="ELI5 Features: Help docs in your app's own words."></a><br><a href="skills/nick-saban/"><img src="docs/media/nick-saban/thumb.svg" width="180" align="top" alt="Nick Saban: Builds, scores and enforces your Claude setup."></a><br><a href="skills/cowork-with-codex/"><img src="docs/media/cowork-with-codex/thumb.svg" width="180" align="top" alt="Cowork With Codex: Writes the exact message to send back to Codex"></a></td>
-<td valign="top" align="center"><a href="skills/prove-it/"><img src="docs/media/prove-it/thumb.svg" width="180" align="top" alt="Prove It: Proves it shipped before anyone says it did."></a><br><a href="skills/website-audit/"><img src="docs/media/website-audit/thumb.svg" width="180" align="top" alt="Website Audit: Crawl a whole site, score it, prove each finding."></a><br><a href="skills/conversion-audit/"><img src="docs/media/conversion-audit/thumb.svg" width="180" align="top" alt="Conversion Audit: Does every element serve the ONE action?"></a><br><a href="skills/open-saysai/"><img src="docs/media/open-saysai/thumb.svg" width="180" align="top" alt="Open SaysAI: Can AI answer engines reach, use and cite you?"></a><br><a href="skills/walkthrough-gif/"><img src="docs/media/walkthrough-gif/thumb.svg" width="180" align="top" alt="Walkthrough GIF: Describe a flow, get a re-runnable recording."></a><br><a href="skills/genie-proof-prompts/"><img src="docs/media/genie-proof-prompts/thumb.svg" width="180" align="top" alt="Genie-Proof Prompts: Rewrites a prompt so it can't be twisted."></a><br><a href="skills/cross-exam/"><img src="docs/media/cross-exam/thumb.svg" width="180" align="top" alt="Cross-Exam: Weighs a second opinion without caving or stalling"></a></td>
-<td valign="top" align="center"><img src="docs/media/_spacer.svg" width="180" height="135" align="top" alt=""><br><a href="skills/swipe-deck/"><img src="docs/media/swipe-deck/thumb.svg" width="180" align="top" alt="Swipe Deck: Swipe until it knows what you actually want."></a><br><a href="skills/ux-audit/"><img src="docs/media/ux-audit/thumb.svg" width="180" align="top" alt="UX Audit: Finds where people get stuck in a flow."></a><br><a href="skills/fresh-eyes/"><img src="docs/media/fresh-eyes/thumb.svg" width="180" align="top" alt="Fresh Eyes: Tries your product like a total newcomer."></a><br><a href="skills/what-next/"><img src="docs/media/what-next/thumb.svg" width="180" align="top" alt="What Next: The next move, closest to a customer first."></a><br><a href="skills/who-let-the-blogs-out/"><img src="docs/media/who-let-the-blogs-out/thumb.svg" width="180" align="top" alt="Who Let The Blogs Out: Plan, interview, write, publish. Every claim checked."></a><br><a href="skills/handoff/"><img src="docs/media/handoff/thumb.svg" width="180" align="top" alt="Handoff: Packs a session so a fresh agent can resume."></a><br><a href="skills/agent-smiths/"><img src="docs/media/agent-smiths/thumb.svg" width="180" align="top" alt="Agent Smiths: Splits a plan so parallel agents never collide"></a></td>
+<td valign="top" align="center"><a href="skills/code-audit/"><img src="docs/media/code-audit/thumb.svg" width="180" align="top" alt="Code Audit: Finds what can hurt you in a codebase, ranked."></a><br><a href="skills/whiteboard/"><img src="docs/media/whiteboard/thumb.svg" width="180" align="top" alt="Whiteboard: Maps work too big for one session into tickets."></a><br><a href="skills/ui-oddity-scan/"><img src="docs/media/ui-oddity-scan/thumb.svg" width="180" align="top" alt="UI Oddity Scan: Finds what's off on a page, pinned on screenshots."></a><br><a href="skills/secret-shopper/"><img src="docs/media/secret-shopper/thumb.svg" width="180" align="top" alt="Secret Shopper: A regular customer tries your site, out loud."></a><br><a href="skills/eli5-features/"><img src="docs/media/eli5-features/thumb.svg" width="180" align="top" alt="ELI5 Features: Help docs in your app's own words."></a><br><a href="skills/nick-saban/"><img src="docs/media/nick-saban/thumb.svg" width="180" align="top" alt="Nick Saban: Builds, scores and enforces your Claude setup."></a><br><a href="skills/cowork-with-codex/"><img src="docs/media/cowork-with-codex/thumb.svg" width="180" align="top" alt="Cowork With Codex: Writes the exact message to send back to Codex"></a></td>
+<td valign="top" align="center"><img src="docs/media/_spacer.svg" width="180" height="135" align="top" alt=""><br><a href="skills/test-assessment/"><img src="docs/media/test-assessment/thumb.svg" width="180" align="top" alt="Test Assessment: Finds the test gaps that can actually hurt you."></a><br><a href="skills/what-would-bezos-do/"><img src="docs/media/what-would-bezos-do/thumb.svg" width="180" align="top" alt="What Would Bezos Do: What you already built that could earn more."></a><br><a href="skills/slop-scan/"><img src="docs/media/slop-scan/thumb.svg" width="180" align="top" alt="Slop Scan: Spots the AI-generated look, then strips it out."></a><br><a href="skills/gap-scan/"><img src="docs/media/gap-scan/thumb.svg" width="180" align="top" alt="Gap Scan: Finds the features that should exist but don't."></a><br><a href="skills/walkthrough-gif/"><img src="docs/media/walkthrough-gif/thumb.svg" width="180" align="top" alt="Walkthrough GIF: Describe a flow, get a re-runnable recording."></a><br><a href="skills/genie-proof-prompts/"><img src="docs/media/genie-proof-prompts/thumb.svg" width="180" align="top" alt="Genie-Proof Prompts: Rewrites a prompt so it can't be twisted."></a><br><a href="skills/cross-exam/"><img src="docs/media/cross-exam/thumb.svg" width="180" align="top" alt="Cross-Exam: Weighs a second opinion without caving or stalling"></a></td>
+<td valign="top" align="center"><a href="skills/prove-it/"><img src="docs/media/prove-it/thumb.svg" width="180" align="top" alt="Prove It: Proves it shipped before anyone says it did."></a><br><a href="skills/website-audit/"><img src="docs/media/website-audit/thumb.svg" width="180" align="top" alt="Website Audit: Crawl a whole site, score it, prove each finding."></a><br><a href="skills/conversion-audit/"><img src="docs/media/conversion-audit/thumb.svg" width="180" align="top" alt="Conversion Audit: Does every element serve the ONE action?"></a><br><a href="skills/open-saysai/"><img src="docs/media/open-saysai/thumb.svg" width="180" align="top" alt="Open SaysAI: Can AI answer engines reach, use and cite you?"></a><br><a href="skills/who-let-the-blogs-out/"><img src="docs/media/who-let-the-blogs-out/thumb.svg" width="180" align="top" alt="Who Let The Blogs Out: Plan, interview, write, publish. Every claim checked."></a><br><a href="skills/handoff/"><img src="docs/media/handoff/thumb.svg" width="180" align="top" alt="Handoff: Packs a session so a fresh agent can resume."></a><br><a href="skills/agent-smiths/"><img src="docs/media/agent-smiths/thumb.svg" width="180" align="top" alt="Agent Smiths: Splits a plan so parallel agents never collide"></a></td>
+<td valign="top" align="center"><img src="docs/media/_spacer.svg" width="180" height="135" align="top" alt=""><br><a href="skills/swipe-deck/"><img src="docs/media/swipe-deck/thumb.svg" width="180" align="top" alt="Swipe Deck: Swipe until it knows what you actually want."></a><br><a href="skills/ux-audit/"><img src="docs/media/ux-audit/thumb.svg" width="180" align="top" alt="UX Audit: Finds where people get stuck in a flow."></a><br><a href="skills/fresh-eyes/"><img src="docs/media/fresh-eyes/thumb.svg" width="180" align="top" alt="Fresh Eyes: Tries your product like a total newcomer."></a><br><a href="skills/teach/"><img src="docs/media/teach/thumb.svg" width="180" align="top" alt="Teach: How any feature in your code actually works."></a><br><a href="skills/case-study-builder/"><img src="docs/media/case-study-builder/thumb.svg" width="180" align="top" alt="Case Study Builder: Turns finished client work into a case study."></a><br><a href="skills/elihadhd/"><img src="docs/media/elihadhd/thumb.svg" width="180" align="top" alt="ELIHADHD: Answer first. Short steps. One next move."></a></td>
 </tr>
 </table>
 
-28 cards here, plus 9 sub-skills that live on their parent's page (for example Whiteboard, card 05, holds 05a–05d). Each sub-skill can still be installed on its own.
+27 cards here, plus 9 sub-skills that live on their parent's page (for example Whiteboard, card 05, holds 05a–05d). Each sub-skill can still be installed on its own.
 <!-- skill-gallery:end -->
 
 ---
@@ -94,7 +94,6 @@ flowchart LR
         SS[secret-shopper]
         OSA[open-saysai]
         SLS[slop-scan]
-        WN[what-next]
     end
 
     subgraph DOC["📚 Documentation"]
@@ -155,7 +154,7 @@ flowchart LR
     classDef meta fill:#e5e7eb,stroke:#374151,color:#111
     class SW,HS,NK,CC,WB,WBH,WWBD disc
     class CA,TA,TS,PI code
-    class WA,UX1,UO,CV,GS,FE,CS,SS,OSA,SLS,WN ux
+    class WA,UX1,UO,CV,GS,FE,CS,SS,OSA,SLS ux
     class TE,EL,WG doc
     class WLT,BTI,SEO,AID,CSB cont
     class NS,GPP,HO,EA,CX,AS,CWX meta
@@ -223,7 +222,6 @@ One line per skill. Full detail in [Full skill reference](#full-skill-reference)
 - **secret-shopper** — a regular customer drives the live site in a real browser, does real tasks, and logs every "what does this do?" in plain words, phone-first
 - **gap-scan** — finds the features that obviously should exist but don't, as a ranked punch list with a status-carrying `gap_packet.json` that can be rechecked later
 - **open-saysai** — audits how AI search and answer engines crawl, retrieve, and cite a site: per-crawler robots and WAF checks, citation readiness, clean-channel prompt tests, and a portable `ai_visibility_packet.json`
-- **what-next** — turns a how-are-we-doing read (a private companion skill, not in this repo) into a short ranked plan, closest to a booked customer first, each step with one measured number, who does it, and a dated check; respects pending experiments and starts nothing without the owner's pick
 
 ### Documentation
 
