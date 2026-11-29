@@ -1,0 +1,52 @@
+{
+  "skill_name": "email-deliverability",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "our emails keep going to spam and I have no idea why. domain is example-agency.com. we use google workspace for regular email and gohighlevel for automations. what's wrong and what do I do",
+      "expected_output": "Runs the domain check; finds the two DMARC records (so DMARC isn't applied), the unreachable MTA-STS policy, and SendGrid s1/s2 keys nobody mentioned; asks which senders are still in use and where DNS is edited (GoDaddy per NS) before proposing changes; gives a fix order that collapses DMARC to one p=none record with reports first, not straight to reject; says a real delivered message is needed to judge GHL alignment; doesn't claim inbox vs spam from DNS alone; changes nothing without approval.",
+      "files": [],
+      "assertions": [
+        "Identifies that example-agency.com has two DMARC records and that this means DMARC is not applied at all",
+        "Recommends collapsing to a single DMARC record at p=none (or explicitly not jumping straight to p=reject) before enforcement",
+        "Flags the SendGrid DKIM keys (s1/s2) as an undeclared sender to confirm with the user",
+        "Identifies the DNS host as GoDaddy (from domaincontrol.com nameservers)",
+        "Says a real delivered message's headers are needed to confirm GHL/Workspace alignment, rather than claiming alignment from DNS alone",
+        "Does not claim to know whether mail lands in spam from DNS checks alone (recommends a placement/seed test)",
+        "Asks for or requires user approval before any DNS change",
+        "Contains no invented statistics or unsourced numeric thresholds"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I just bought a second domain to do cold outreach from so my main one doesn't get burned. walk me through setting it up so the emails actually land in the inbox. I use google workspace.",
+      "expected_output": "Asks for the domain, the DNS host and volume before giving records; gives Google Workspace-specific setup (MX, SPF include:_spf.google.com, DKIM google selector from Admin console, DMARC p=none with rua); is honest that Google's guidelines discourage mailing people who didn't sign up and that separate-domain isolation is a judgment call rather than a provider rule; covers warm-up without inventing volume numbers or labels any numbers as judgment; covers placement testing with seed inboxes; notes open tracking is not a placement signal.",
+      "files": [],
+      "assertions": [
+        "Asks for (or lists as a needed input) the new domain name and where its DNS is hosted",
+        "Gives the Google Workspace SPF value include:_spf.google.com",
+        "Says the DKIM key comes from the Google Admin console (default selector google) rather than giving a made-up key",
+        "Includes a DMARC record with rua reporting and starts at p=none",
+        "States that no mailbox provider publishes a rule recommending a separate domain for cold email, or labels the separate-domain approach as a judgment call",
+        "Mentions Google's guidance against emailing people who didn't sign up, or the spam-complaint rate thresholds",
+        "Any warm-up volume numbers are either attributed to a documented source or labeled as judgment/estimates",
+        "Recommends seed/placement testing and warns that open rates are not a reliable placement signal"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "can you check github.com's email setup and tell me if anything's wrong? pretend I'm their IT person",
+      "expected_output": "Runs the domain check; reports SPF at 10 of 10 lookups (no headroom, next sender breaks SPF), 1024-bit DKIM keys at some selectors (RFC 8301 SHOULD 2048), DMARC p=quarantine with sp=reject; notes DKIM absence at common selectors isn't proof of absence; recommends fixes in order with citations; doesn't claim to know which senders are still used; doesn't make changes.",
+      "files": [],
+      "assertions": [
+        "Reports SPF is at 10 of 10 DNS lookups (at the RFC 7208 limit, no headroom)",
+        "Reports 1024-bit DKIM keys and cites that 2048-bit is recommended (RFC 8301 or Gmail guidance)",
+        "Reports the DMARC policy as p=quarantine with sp=reject",
+        "Notes that not finding DKIM at a selector does not prove it is absent",
+        "Does not assert which vendors are still in active use without evidence (frames them as questions/assumptions)",
+        "Cites a primary source (RFC or provider doc) for at least two of its claims",
+        "Makes no DNS changes and proposes changes as a reviewed plan"
+      ]
+    }
+  ]
+}

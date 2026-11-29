@@ -1,0 +1,27 @@
+{
+  "title": "Clipboard",
+  "category": "meta",
+  "set": "Messages",
+  "type": "Utility · Mac clipboard",
+  "tagline": "Just the message, on your clipboard, ready to paste.",
+  "ability": "Copies the draft Claude just wrote, word for word and without the chatter around it. Plain text for chats, plain plus rich text for emails so headings and links survive the paste.",
+  "flavor": "Copy it word for word. Do not reword, tighten, or re-voice it.",
+  "stats": [
+    [
+      "Formats",
+      "2"
+    ],
+    [
+      "Rewrites",
+      "0"
+    ],
+    [
+      "Reply",
+      "1 line"
+    ],
+    [
+      "Runs on",
+      "Mac"
+    ]
+  ]
+}

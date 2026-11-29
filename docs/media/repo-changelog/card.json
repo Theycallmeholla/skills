@@ -1,0 +1,27 @@
+{
+  "title": "Repo Changelog",
+  "category": "docs",
+  "set": "Release history",
+  "type": "Docs · git history",
+  "tagline": "Changelogs that only claim what the history proves.",
+  "ability": "Reads commits, PRs, tags and releases, groups them into user-facing changes with evidence for each line, and keeps merged, tagged, published and deployed apart.",
+  "flavor": "Merged != tagged != GitHub release published != staged != production deployed.",
+  "stats": [
+    [
+      "Sources",
+      "Git + GitHub"
+    ],
+    [
+      "Outputs",
+      "2"
+    ],
+    [
+      "Steps",
+      "9"
+    ],
+    [
+      "Pushes",
+      "0"
+    ]
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Email Deliverability",
+  "category": "ux",
+  "set": "Email & DNS",
+  "type": "Audit · domain email",
+  "tagline": "Finds why your email lands in spam, then fixes it.",
+  "ability": "Audits a domain's email records, checks a real delivered message from every service that sends as you, tests inbox versus spam with real sends, and fixes DNS in a safe order, each change approved first.",
+  "flavor": "Never guess a record value.",
+  "stats": [
+    [
+      "Records",
+      "7"
+    ],
+    [
+      "Scripts",
+      "5"
+    ],
+    [
+      "Steps",
+      "7"
+    ],
+    [
+      "Changes",
+      "Approved"
+    ]
+  ]
+}

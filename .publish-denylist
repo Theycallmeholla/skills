@@ -15,3 +15,5 @@ skills-repo-push
 skill-system-architect
 # Private: depends on the private how-are-we-doing; kept out of the public repo (2026-11-29).
 what-next
+# Private; kept out of the public repo (2026-11-29).
+industry-model-builder

@@ -1,0 +1,27 @@
+{
+  "title": "Are We There Yet",
+  "category": "meta",
+  "set": "Checkpoints",
+  "type": "Checkpoint · live session",
+  "tagline": "Are we still headed the right way, and what's left?",
+  "ability": "Pins the original ask, sorts progress into verified and merely reported, names drift, loops and the decisions only you can make, then lists what must be true before you stop. Reports only.",
+  "flavor": "A long session is not the same as looping. A complex solution is not the same as overengineering.",
+  "stats": [
+    [
+      "Statuses",
+      "5"
+    ],
+    [
+      "Patterns",
+      "7"
+    ],
+    [
+      "Max checks",
+      "3"
+    ],
+    [
+      "Edits",
+      "0"
+    ]
+  ]
+}
