@@ -55,7 +55,7 @@ jobs:
 
           MODEL = "gpt-image-2.5-flare"   # same settings as the approved pilot run
           QUALITY = "xhigh"
-          MAX_NEW = 5                      # cost guard per run
+          MAX_NEW = 6                      # cost guard per run (temporarily 6 for the six new skills; back to 5 next)
           media = Path("docs/media")
           entries = json.loads((media / "prompts.json").read_text(encoding="utf-8"))["images"]
           todo = [e for e in entries
