@@ -7,9 +7,24 @@
   "ability": "Turns plain-English steps into a small local project that drives a real browser through your flow, records it, and exports an MP4, a GIF and timed step notes. Re-run it after every UI change.",
   "flavor": "Never make GIF the primary artifact.",
   "stats": [
-    ["Primary", "MP4"],
-    ["GIF width", "Max 800px"],
-    ["Viewport", "1280×800"],
-    ["Runs on", "Node 18+"]
-  ]
+    [
+      "Primary",
+      "MP4"
+    ],
+    [
+      "GIF width",
+      "Max 800px"
+    ],
+    [
+      "Viewport",
+      "1280×800"
+    ],
+    [
+      "Runs on",
+      "Node 18+"
+    ]
+  ],
+  "illustration": {
+    "art": "illustration-v2.webp"
+  }
 }

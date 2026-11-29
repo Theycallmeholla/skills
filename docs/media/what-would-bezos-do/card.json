@@ -23,5 +23,8 @@
       "Out",
       "Report + JSON"
     ]
-  ]
+  ],
+  "illustration": {
+    "art": "illustration-v2.webp"
+  }
 }

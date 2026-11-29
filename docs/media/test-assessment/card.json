@@ -7,9 +7,24 @@
   "ability": "Inventories the test suite, maps every module by risk against coverage, flags weak and skipped tests, and ranks what to fix first. Never writes or runs a single test.",
   "flavor": "Coverage percentage is a vanity metric.",
   "stats": [
-    ["In", "Repo"],
-    ["Phases", "7"],
-    ["Risk map", "4 × 4"],
-    ["Out", "Ranked report"]
-  ]
+    [
+      "In",
+      "Repo"
+    ],
+    [
+      "Phases",
+      "7"
+    ],
+    [
+      "Risk map",
+      "4 × 4"
+    ],
+    [
+      "Out",
+      "Ranked report"
+    ]
+  ],
+  "illustration": {
+    "art": "illustration-v2.webp"
+  }
 }
