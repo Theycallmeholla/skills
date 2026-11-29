@@ -9,7 +9,7 @@
 
 ## Say this
 
-`audit this codebase` · `review this repo` · `security review` · `what's wrong with this codebase` · `due diligence on this project` · `can you eyeball my repo?`
+`audit this codebase` · `review this repo` · `security review` · `is my vibe-coded app safe?` · `what's wrong with this codebase` · `due diligence on this project` · `can you eyeball my repo?`
 
 ## How it runs
 
@@ -81,7 +81,9 @@ and git history keeps it even after the line is deleted.
 | **Rule it lives by** | Every finding cites `file:line` and gets verified first. No speculative alarms |
 | **Big repos** | Over ~100k lines or 2,000 files it samples (entry points, auth code, the 10 most-changed files) and says what it skipped |
 | **Without a shell** | Still works by reading files; the scripted checks become manual |
-| **Ships with** | `scripts/inventory.sh`, `scan_secrets.sh`, `find_smells.sh`, `deps_check.sh`, six reference checklists, the report template |
+| **AI-built apps** | A 30-item checklist for vibe-coded apps on Next.js, Supabase, Firebase, Stripe and LLM APIs: open databases, keys in the browser, unverified payment webhooks, AI bill run-up, and more |
+| **Live site** | Give it a URL you own and `probe_live.sh` checks the deployed site with read-only requests: exposed `.git` or `.env`, source maps, secret keys in the shipped JavaScript, open admin tools, headers |
+| **Ships with** | `scripts/inventory.sh`, `scan_secrets.sh`, `find_smells.sh`, `deps_check.sh`, `probe_live.sh`, seven reference checklists, the report template |
 
 ## Plays well with
 

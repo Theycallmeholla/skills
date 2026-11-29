@@ -54,6 +54,8 @@ This is usually the most important phase — a security bug ships and harms user
 4. **Cryptography.** MD5/SHA1 for passwords, hardcoded IVs, ECB mode, custom crypto, missing TLS verification, secrets in URLs. Most "we wrote our own crypto" is a finding.
 5. **Dependencies with known CVEs.** See Phase 5 — but flag obviously-unmaintained packages here too.
 6. **Configuration.** `DEBUG=true` in production paths, permissive CORS (`*` with credentials), missing security headers, exposed admin panels, default credentials.
+7. **Vibe-coded and hosted stacks.** If the app runs on Next.js, Supabase, Firebase, Vercel or Netlify, takes payments or sends SMS, calls an LLM API, or the owner says it was built mostly with AI, work through `references/vibe-coded-apps.md`: 30 holes these apps keep shipping, each with a repo check and a fix.
+8. **Live site.** If the owner gives a deployed URL and authorizes testing it, run `scripts/probe_live.sh <url>`. It sends only GET requests to a short fixed list of paths and checks what the repo can't show: an exposed `.git`, public `.env` and backup files, source maps, secret keys in shipped JavaScript, open admin tools, third-party script hosts, headers, CORS and cache headers. Confirm every flag by hand before it becomes a finding. Never run it against a site the owner doesn't control.
 
 ### Phase 3: Code quality & maintainability
 
@@ -159,6 +161,7 @@ If a script fails (missing tool, permission denied, timeout), proceed without it
 Load these as needed; they go deeper than this overview:
 
 - `references/security.md` — full security checklist organized by attack class, with language-specific examples
+- `references/vibe-coded-apps.md` — 30 holes common in AI-built apps on hosted stacks (Next.js, Supabase, Firebase, Stripe, Twilio, LLM APIs), each with a check and a fix; marks the ones that need the live site
 - `references/quality.md` — quality smells, complexity heuristics, maintainability checks
 - `references/performance.md` — performance anti-patterns by layer (DB, network, memory, frontend)
 - `references/dependencies.md` — supply-chain checks, lockfile hygiene, package-manager-specific commands
@@ -173,6 +176,7 @@ Located in `scripts/`. All are bash, expect a single argument (path to the codeb
 - `scan_secrets.sh` — regex-based search for common credential patterns
 - `find_smells.sh` — TODO/FIXME markers, oversized files, suspicious patterns
 - `deps_check.sh` — auto-detects the package manager and runs its audit command
+- `probe_live.sh` — takes a URL instead of a path: read-only GET checks against the deployed site (see Phase 2, step 8)
 
 ## Final reminders
 

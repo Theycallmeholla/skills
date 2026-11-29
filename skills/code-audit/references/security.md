@@ -2,6 +2,8 @@
 
 Organized by attack class. For each, the questions to ask, what to grep for, and how to verify.
 
+For apps on Next.js, Supabase, Firebase or other hosted stacks, or apps built mostly with AI, also work through `vibe-coded-apps.md`.
+
 ## 1. Secrets in source
 
 **Why it matters**: A leaked production credential in git history is essentially permanent — even if removed, it's been cloned, forked, scraped. Rotation is the only fix, and that's a real incident.
