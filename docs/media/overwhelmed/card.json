@@ -1,0 +1,27 @@
+{
+  "title": "Overwhelmed",
+  "category": "meta",
+  "set": "Hand-holding",
+  "type": "Mode · one step at a time",
+  "tagline": "Slows down, shrinks the world, one step at a time.",
+  "ability": "Stops adding information, says where things stand and what you can ignore, explains the one stuck idea from zero, then goes one step per turn and does every step it can itself.",
+  "flavor": "This mode changes the pace, not just the length.",
+  "stats": [
+    [
+      "Words/turn",
+      "~80"
+    ],
+    [
+      "Questions",
+      "0–1"
+    ],
+    [
+      "Steps/turn",
+      "1"
+    ],
+    [
+      "Waits for",
+      "done"
+    ]
+  ]
+}

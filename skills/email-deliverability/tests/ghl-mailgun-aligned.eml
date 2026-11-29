@@ -1,0 +1,13 @@
+Delivered-To: owner@example.com
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@mail.example.com header.s=pic header.b=UQ4wAiQa;
+       spf=pass (google.com: domain of bounce+b91439.d0fee0-owner=example.com@mail.example.com designates 204.220.183.29 as permitted sender) smtp.mailfrom="bounce+b91439.d0fee0-owner=example.com@mail.example.com"
+Return-Path: <bounce+b91439.d0fee0-owner=example.com@mail.example.com>
+Received: from k29.k3ae2098.use4.send.mailgun.net (k29.k3ae2098.use4.send.mailgun.net. [204.220.183.29])
+DKIM-Signature: a=rsa-sha256; v=1; c=relaxed/relaxed; d=mail.example.com; q=dns/txt; s=pic;
+Subject: Test 2: audit follow-up from info@
+From: Example Co <info@example.com>
+To: owner@example.com
+Content-Type: text/plain; charset=ascii
+
+Headers reproduced from a real GHL (LC Email via Mailgun) test message received 2026-09-27; addresses replaced with example.com; body trimmed.

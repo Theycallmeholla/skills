@@ -1,12 +1,12 @@
 # Skills
 
 [![Validate skills](https://github.com/Theycallmeholla/skills/actions/workflows/validate.yml/badge.svg)](https://github.com/Theycallmeholla/skills/actions/workflows/validate.yml)
-[![Skills](https://img.shields.io/badge/skills-36-6f42c1)](#skill-index)
+[![Skills](https://img.shields.io/badge/skills-42-6f42c1)](#skill-index)
 [![Spec](https://img.shields.io/badge/spec-Agent%20Skills-0b7285)](#authoring-a-skill)
 [![CI](https://img.shields.io/badge/CI-validator%20%2B%20secret%20scan%20%2B%20shellcheck%20%2B%20playwright-2b8a3e)](#continuous-integration)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-**36 production skills for Claude** (Claude Code / Cowork) covering codebase audits, test strategy,
+**42 production skills for Claude** (Claude Code / Cowork) covering codebase audits, test strategy,
 UX and conversion reviews, requirements interviews, documentation generation, content production,
 and the meta-work of building and maintaining skills themselves.
 
@@ -17,11 +17,11 @@ at a time.
 
 | | |
 |---|---|
-| **Skills** | 36 |
-| **Bundled reference files** | 110 |
-| **Templates & assets** | 11 |
-| **Executable scripts** | 30 (14 Python, 14 shell, 2 Node) |
-| **Total files** | 229 |
+| **Skills** | 42 |
+| **Bundled reference files** | 117 |
+| **Templates & assets** | 12 |
+| **Executable scripts** | 40 (21 Python, 16 shell, 3 Node) |
+| **Total files** | 265 |
 | **Enforced in CI** | spec validator, secret scan, `shellcheck`, Playwright regression suite |
 | **License** | MIT |
 
@@ -220,12 +220,14 @@ One line per skill. Each name opens the skill's page: what it does, what to say,
 - [**cover-story**](skills/cover-story/): writes the spoiler-free brief a fresh-eyes tester is handed, plus a sealed envelope of everything deliberately withheld
 - [**secret-shopper**](skills/secret-shopper/): a regular customer drives the live site in a real browser, does real tasks, and logs every "what does this do?" in plain words, phone-first
 - [**gap-scan**](skills/gap-scan/): finds the features that obviously should exist but don't, as a ranked punch list with a status-carrying `gap_packet.json` that can be rechecked later
+- [**email-deliverability**](skills/email-deliverability/): audits and fixes a domain's SPF, DKIM, DMARC, MTA-STS and BIMI, checks a real delivered message from every sender for alignment, tests inbox vs spam with seed sends, and makes DNS changes in a safe order, each one approved first
 - [**open-saysai**](skills/open-saysai/): audits how AI search and answer engines crawl, retrieve, and cite a site: per-crawler robots and WAF checks, citation readiness, clean-channel prompt tests, and a portable `ai_visibility_packet.json`
 
 ### Documentation
 
 - [**teach**](skills/teach/): traces a feature through the codebase and writes a developer-facing "how X works" doc with real code excerpts
 - [**eli5-features**](skills/eli5-features/): reads the code and writes plain-language end-user help docs using the app's actual on-screen wording
+- [**repo-changelog**](skills/repo-changelog/): writes `CHANGELOG.md` and release notes from git history and GitHub, evidence behind every line, keeping merged, tagged, published and deployed apart
 - [**walkthrough-gif**](skills/walkthrough-gif/): generates a runnable Stagehand + Playwright project that records a browser walkthrough as MP4 and GIF
 
 ### Content
@@ -244,6 +246,10 @@ One line per skill. Each name opens the skill's page: what it does, what to say,
 - [**cowork-with-codex**](skills/cowork-with-codex/): turns your notes plus pasted Codex output into the exact message to send back, with the user's correction always outranking the agent's plan
 - [**cross-exam**](skills/cross-exam/): weighs a pasted second opinion (another LLM, a dev, research) point by point as evidence, not orders, and keeps the original task moving instead of stalling in debate
 - [**agent-smiths**](skills/agent-smiths/): splits a plan into parallel agent lanes by which files each task writes, hands each lane a ready-to-launch brief, then checks after the run that no agent wandered into another's files; "run it in one go" is a valid answer
+- [**are-we-there-yet**](skills/are-we-there-yet/): mid-session checkpoint: pins the original ask, sorts verified from merely reported progress, flags drift and loops with evidence, and lists what must be true before stopping; reports only
+- [**overwhelmed**](skills/overwhelmed/): hand-holding mode for when you're lost: stops adding information, explains the one stuck idea from zero, then goes one step per turn and does every step it can itself
+- [**clipboard**](skills/clipboard/): puts the message Claude just drafted on the Mac clipboard word for word, plain text for chats and plain plus rich text for emails
+- [**team-of-rivals**](skills/team-of-rivals/): runs Claude, Codex, Antigravity and opencode on one task, has them critique each other anonymously, then verifies every split itself and names one winner
 
 ---
 
