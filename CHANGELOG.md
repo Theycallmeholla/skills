@@ -7,6 +7,13 @@ A **breaking** change is one that can stop something working the way it did: a r
 command or trigger phrase, a renamed output file or field, or a removed safety stop. Breaking
 changes are marked as such.
 
+## [1.2.0] - 2026-11-30
+
+### Added
+- **Install everything as one plugin.** The repo is now a plugin marketplace (`theycallmeholla`)
+  with one plugin, `holla-skills`, holding all 42 skills. Add it once in the Claude app or Claude
+  Code and later changes arrive on their own. Individual skill folders work exactly as before.
+
 ## [1.1.1] - 2026-11-30
 
 ### Added
@@ -73,6 +80,7 @@ First release meant for sharing: 42 skills for Claude Code, the Claude app and C
   was missing two required arguments; website-audit's example output path only existed in a
   cloud sandbox; swipe-deck had leftover rules from its old multi-deck design.
 
+[1.2.0]: https://github.com/Theycallmeholla/skills/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/Theycallmeholla/skills/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/Theycallmeholla/skills/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Theycallmeholla/skills/releases/tag/v1.0.0

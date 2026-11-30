@@ -1,0 +1,12 @@
+{
+  "name": "theycallmeholla",
+  "description": "All 42 skills from github.com/Theycallmeholla/skills as one plugin.",
+  "owner": { "name": "Theycallmeholla" },
+  "plugins": [
+    {
+      "name": "holla-skills",
+      "source": "./",
+      "description": "42 skills for audits, testing, UX reviews, planning, writing and handoffs."
+    }
+  ]
+}

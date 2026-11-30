@@ -1,0 +1,8 @@
+{
+  "name": "holla-skills",
+  "description": "42 skills for audits, testing, UX reviews, planning, writing and handoffs. Each skill also works on its own.",
+  "author": { "name": "Theycallmeholla" },
+  "homepage": "https://github.com/Theycallmeholla/skills",
+  "repository": "https://github.com/Theycallmeholla/skills",
+  "license": "MIT"
+}
