@@ -87,6 +87,7 @@ Rules on that block:
 - Two options maximum. If three feel necessary, you haven't decided, and deciding is the job.
 - **State the pick.** "You could adjust or drill" is not a recommendation. Choose one, say why, and let the user overrule it.
 - When there is genuinely nothing to do, say that outright and say what would change it: "Nothing open. Next `check-playbook` is worth running after your next config change."
+- When this command wrote files in the user's repo (`kickoff`, `adjust`, `drill`, `decline`, `gameplan`), the block also offers to commit them, naming the files: "Want me to commit these 3 files?" Only an offer: never commit, push or open a PR unless the user says so.
 - A recommendation is never permission. Rule 1 above still holds — recommending `check-playbook` and then running it in the same turn is the exact bug this contract exists to prevent.
 - Whenever the user has to decide something — a **Need from you** line, `drill`'s policy questions, a `decline` — say in plain words what each answer changes in their day-to-day sessions (what gets blocked, what stays exactly as it is today) and which answer you'd pick. A bare "trust or deny?" asks for a decision the user has no basis to make.
 

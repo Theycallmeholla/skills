@@ -89,7 +89,7 @@ It's the only open high, and the guard it covers can be walked around today.
 
 <sub>Illustrative example. The repo and its findings are fictional; the layout follows <a href="references/check-playbook.md"><code>references/check-playbook.md</code></a> and the HN-007 claim is the sample finding in <a href="references/state.md"><code>references/state.md</code></a>.</sub>
 
-Every command ends with a `### Next` block: one exact command to type, the reason from this run, and at most one alternative.
+Every command ends with a `### Next` block: one exact command to type, the reason from this run, and at most one alternative. When the command wrote files, the block also offers to commit them; it never commits on its own.
 
 ## Stat sheet
 
