@@ -173,6 +173,19 @@ documentation, scoring, or supersession relationships.
 
 ## Quick start
 
+**Everything at once, kept up to date (recommended)**
+
+The repo is also a plugin marketplace. Add it once and all 42 skills install together, as
+`holla-skills:<skill-name>`, and later changes arrive on their own.
+
+- **Claude app (claude.ai / desktop):** Customize > Plugins > Add > Add marketplace, enter
+  `Theycallmeholla/skills`, install **holla-skills**, then turn on *Sync automatically*.
+- **Claude Code:** `/plugin install holla-skills --marketplace Theycallmeholla/skills`
+  (Claude Code 2.1.275 or later; on older versions run
+  `/plugin marketplace add Theycallmeholla/skills`, then `/plugin install holla-skills@theycallmeholla`).
+
+Already copied some of these skills in by hand? Remove those copies, or both versions load.
+
 **Claude Code: one skill**
 
 ```bash
@@ -183,7 +196,7 @@ cp -R skills/skills/code-audit ~/.claude/skills/
 
 Start a new Claude Code session (or run `/reload-skills`) and the skill is available.
 
-To stay on a fixed version, clone a release tag instead: `git clone --branch v1.1.1 https://github.com/Theycallmeholla/skills.git`. What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
+To stay on a fixed version, clone a release tag instead: `git clone --branch v1.2.0 https://github.com/Theycallmeholla/skills.git`. What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
 
 **Claude Code: several skills**
 
