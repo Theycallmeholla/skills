@@ -6,7 +6,8 @@ Plan work too large for one session as a GitHub Issues decision map. Use ChatGPT
 
 - One board issue labeled `whiteboard:map`
 - One child issue per unresolved decision
-- One ticket per working session
+- One ticket at a time; re-read the board between tickets
+- Keep taking tickets that need nobody; stop when the user is the blocker
 - The board is an index; ticket comments hold detail
 - Planning ends when nothing remains to decide
 
@@ -41,17 +42,26 @@ If GitHub is not connected, produce a complete markdown board and ticket set for
 2. Surface open decisions breadth-first.
 3. Create the board issue.
 4. Create one issue per sharp decision.
-5. Record blockers in issue bodies or comments when native dependency fields are unavailable.
-6. Stop after drawing the board.
+5. Label each ticket by type (`whiteboard:research`, `whiteboard:hot-seat`, `whiteboard:napkin`, `whiteboard:task`). Every task ticket's body says `Runs: agent` or `Runs: human`.
+6. Record blockers in issue bodies or comments when native dependency fields are unavailable.
+7. Stop after drawing the board.
 
 ### Work
 
 1. Read the board and current open children.
 2. Select the named ticket or first unblocked, unclaimed ticket.
 3. Claim it by assigning the authenticated user when possible.
-4. Resolve exactly that ticket.
+4. Resolve that ticket.
 5. Add the resolution comment, close the ticket, and update the board index.
-6. Re-read the board before recommending the next ticket.
+6. Re-read the board, then decide whether to continue:
+   - The next unblocked, unclaimed ticket needs nobody (research, or a task marked `Runs: agent`): take it. Print one line, `✓ <ticket> -- <result> · taking <next ticket>`, and go back to step 3.
+   - It needs the user (a decision question, a sketch waiting for their verdict, a task marked `Runs: human` or with no `Runs:` line, a ticket with no type label): skip it, list it under *Waiting on you*, and take the next one that needs nobody.
+   - Nothing left that needs nobody: sign off.
+7. Also sign off when this run has created more tickets than it closed, when the next ticket doesn't serve the board's destination, or when the conversation has grown long enough that earlier tickets are no longer fully in view. Say which.
+
+"Work one ticket", or a ticket the user names, means exactly that: resolve it, sign off, stop.
+
+A question that comes up while resolving a ticket alone is not yours to answer. Write it as a new decision ticket, list it under *Waiting on you*, finish what you can, and carry on.
 
 ### Snapshot
 
@@ -66,9 +76,14 @@ End every session with:
 
 ```markdown
 **Board:** <X> closed / <Y> open
-**This session:** <ticket name> -- <one-line result>
+**This session:** <ticket name> -- <one-line result>      (one line per ticket closed)
+**Stopped because:** <you are the blocker | more tickets created than closed | a ticket drifted from the destination | the conversation got long>
+**Waiting on you:** <ticket name> -- <the question in plain words, what each option changes, my pick>
+                    <ticket name> -- <why it's needed, the exact steps, what to send back>      (a task for the user)
 **Next up:** <ticket name> -- <why it is next>
 **Say:** "work the board" or "snapshot the board"
 ```
 
-Never resolve more than one ticket in a session. Never claim a write or status change without tool evidence.
+The user reads *Waiting on you* cold, hours later. Each line must be answerable as written: no ticket shorthand, no terms they haven't used. Refer to tickets by title, never by a bare number.
+
+Never answer the user's side of a decision. Never roll into Snapshot without being asked. Never claim a write or status change without tool evidence.
