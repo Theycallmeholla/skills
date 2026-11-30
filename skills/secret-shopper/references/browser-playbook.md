@@ -6,6 +6,8 @@ How to operate the browser. The persona rules in SKILL.md still govern what the 
 
 Load the browser tools you'll need in one batched tool search before starting — they're often deferred.
 
+**Look before you ask.** Before telling the user you can't reach a page, or asking them to open a browser or sign in, list the connected browsers and their open tabs. The signed-in session is often in a browser other than the default (a second install such as Chrome Canary, or a different profile), and often on a tab that is already open. Use it. Ask only when none of them has the session.
+
 - **Claude in Chrome** — the user's real Chrome. Use it when the site needs their logged-in session, or they asked for Chrome. Screenshots land in the conversation, not on disk, so describe evidence in words. For phone runs, resize the window (`resize_window`, about 390×844).
 - **Playwright MCP** — a clean profile: no cookies, no saved logins, a true first visit. Runs Firefox if the server is configured for it. `browser_resize` sets the viewport; `browser_take_screenshot` can save named files (`01-first-look.png`, `02-menu.png`…) to cite in the report.
 - **chrome-devtools MCP** — `emulate` for device emulation, `take_screenshot` for evidence. For a true first visit when Playwright isn't connected, open the site with `new_page` and an `isolatedContext` name (e.g. `"shopper"`) — that context has its own cookies and storage, separate from the user's logged-in session.

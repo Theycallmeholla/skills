@@ -30,13 +30,23 @@ If the user passed arguments, treat them as a description of what the next sessi
 
 If no arguments were passed, assume the next session continues the work where this one left off.
 
+**When the reader is a person.** Arguments like "to my developers" or "for Sam and the ops team" name people, not a next session. Write for them: plain language, what they need to do and why, no "Suggested skills" section, and nothing that assumes they can see this machine. A temp file on your computer is useless to them, so also give the user the document in a form they can send (the full text in the reply, a file they can download, or a shareable page if the environment has one).
+
 ## Where to save
 
 Save to the **temporary directory of the user's OS** — never the current workspace, so it doesn't pollute the repo or get committed:
 
 - Detect the temp dir portably: use `$TMPDIR` if set, else `/tmp` on Linux/macOS, `%TEMP%` on Windows. In a script: Python `tempfile.gettempdir()` or Node `os.tmpdir()`.
 - Filename: `handoff-<project-or-topic-slug>-<YYYYMMDD-HHmm>.md` (e.g., `handoff-gulf-equities-site-20260708-1432.md`).
-- After writing, tell the user the full path and give a one-line summary of what the doc covers.
+
+## What to tell the user
+
+The document is for the next agent. The reply is for the user, who should not have to ask "what's next?" after a handoff. Keep it to four things:
+
+1. **Where it is.** The full path, in one piece.
+2. **What it covers.** One line.
+3. **How to pick it up.** The exact line to paste into a new chat, in a code block, e.g. `Read /full/path/handoff-<slug>-<stamp>.md and continue from "Next steps".`
+4. **What happens first.** The first next step in one plain sentence, and anything that is waiting on them rather than on the agent.
 
 ## Redaction
 
@@ -87,6 +97,8 @@ if unsure a skill will be present next session, say so.
 ## References
 Artifacts this handoff points to instead of duplicating:
 paths, URLs, commit SHAs, issue numbers, doc links — each with a one-line description.
+If the environment exposes this session's id or transcript path, list it here so the
+next agent can look up detail the handoff left out. Never invent one.
 
 ## Open questions
 Things only the user can answer. Phrase them so the next agent can ask verbatim.

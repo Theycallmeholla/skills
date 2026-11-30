@@ -81,6 +81,7 @@ An AI tester fails in predictable ways: it sees too much, persists too long, tal
 
 ## 3. Set up (fast — infer, state, go)
 
+- **Say what you're about to test, before the first click.** One line: the exact target and the tasks ("Testing the staging scheduling app as a new office manager: add the team, set up next week"). If the request named no target and this conversation has more than one thing it could mean, ask which one. Testing the wrong thing costs a whole run.
 - **Target:** the entry point a real user would get — a URL, an invite link, a search result. Live, staging, or localhost. Localhost, no-browser, native-app, and chat/CLI products (including Claude Code skills) are covered in `references/browser-playbook.md`.
 - **Mode:**
   - **Tasks** — the user gave tasks.
@@ -89,7 +90,8 @@ An AI tester fails in predictable ways: it sees too much, persists too long, tal
 - **Rewrite every task as the shopper's goal, in their words — never the site's labels.** If the button says "Request Service," the task is "I need someone to look at my AC this week." Using the site's own words hands the shopper the answer and hides exactly the problem you're testing for.
 - **Device:** phone-size (about 390 wide) for public and local-business sites — that's how most of their visitors arrive. Desktop for web apps, dashboards, and back-office tools. If both are wanted: phone first, then re-run just the main task on desktop.
 - **Browser:** read `references/browser-playbook.md` before the first click. Short version: the user's own Chrome (Claude in Chrome) when you need their logged-in session; Playwright (Chromium or Firefox, clean profile) for a true first visit or when they ask for Firefox; if Playwright isn't connected, a chrome-devtools isolated context is the clean-visit fallback.
-- **Scope:** a run is the first look, 2–4 tasks, and a short wander — not a site crawl. Real visitors see a handful of pages; so should you.
+- **Scope:** a run is the first look, 2–4 tasks, and a short wander — not a site crawl. Real visitors see a handful of pages; so should you. One run never covers a whole app, so the report says what was left out and proposes the next run (see "Not covered this run"). When the user asks for everything ("test all of it", "every menu as an admin"), split it into several shoppers, one per area or kind of user, each with its own card and report, and run them in parallel if the environment has sub-agents.
+- **Demo, staging or seeded data:** if the numbers and names on screen aren't real, say so in the report header. A moment that real data would make disappear (an empty list, an odd total, placeholder names) is tagged "(demo data)" and kept out of the blocker count. Wording, layout, order and repetition problems stay: real data doesn't fix those.
 
 ## 4. Run it
 
@@ -140,7 +142,7 @@ Use this structure:
 
 ```
 # Secret Shopper: [site or app] — [date]
-**Shopper:** [one line] · **Device:** [phone 390 / desktop 1440] · **Browser:** [Chrome / Firefox] · **Mode:** [tasks / explore / re-run] · **Clicks:** [coordinates / snapshot]
+**Shopper:** [one line] · **Device:** [phone 390 / desktop 1440] · **Browser:** [Chrome / Firefox] · **Mode:** [tasks / explore / re-run] · **Clicks:** [coordinates / snapshot] · **Data:** [real / demo]
 
 ## TL;DR
 - **Verdict:** [one sentence, in the shopper's voice]
@@ -163,8 +165,15 @@ I thought it was… / for… / I'd tap… → Reality: [right or wrong, one line
 ## Questions I'd ask someone who works here
 - [the nod-worthy questions, in the shopper's words]
 
+## Things I expected to find and didn't
+- [what a customer like this would look for that isn't there, in the shopper's words; "nothing" if nothing]
+
 ## What was easy (don't break these)
 - …
+
+## Not covered this run
+- [areas, menus or kinds of user this run didn't touch]
+- **Next run I'd suggest:** [the shopper and 2–4 tasks, ready to go]
 
 ## Builder notes (out of character)
 [Top 3–5 fixes, one line each, pointing to moment numbers — only for things the shopper actually hit. Smallest fix first: remove, merge, rename, reorder, clarify; new UI last.]

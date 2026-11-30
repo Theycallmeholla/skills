@@ -64,6 +64,13 @@ When you do stop, verbatim in shape:
 **Say:** "run the board"   (or "snapshot the board" when nothing is left to decide)
 ```
 
+**Waiting on you is read cold.** The user comes back hours later with none of this session in their head. Each line has to be answerable as written:
+
+- **A decision** is the question itself in plain words, what each option changes for them, and your pick. Not a topic ("a call between X and Y"), not a pointer ("four sub-questions in the body"), and no term they haven't used themselves.
+- **A human task** says why it's needed and exactly what to do: where to go, what to click or run, what to send back. "Needs host access" is not a step.
+
+If a line only makes sense after opening the ticket, rewrite the line.
+
 Pick "Next up" for them: first unblocked, unclaimed ticket in board order — or, when several are takeable, the one that unblocks the most (say so). A stopping session that ends without the sign-off is unfinished, even if the ticket was resolved perfectly.
 
 Draw and Snapshot always sign off — both are terminal by design.

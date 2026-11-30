@@ -70,12 +70,13 @@ Printed when a session stops. See [run-loop.md](run-loop.md) for when it stops.
 **Created:** <ticket name> — <why it appeared>      <!-- omit the line if none -->
 **Stopped because:** <the human is the blocker | fanout: N created vs M closed |
                      drift: <ticket> vs destination | context: compacted mid-run>
-**Waiting on you:** <ticket name> — <what it needs from them>
+**Waiting on you:** <ticket name> — <the question in plain words, what each option changes, your pick>
+                     <ticket name> — <why it's needed, the exact steps, what to send back>   <!-- human task -->
 **Next up:** <ticket name> — <why it's the pick>
 **Say:** "run the board"   (or "snapshot the board" when nothing is left to decide)
 ```
 
-*Waiting on you* is the payload — everything skipped or raised while they were gone, each with what it wants from them. A run that stopped on context says so plainly: their next move is `run the board`, not answering anything.
+*Waiting on you* is the payload — everything skipped or raised while they were gone. They read it cold, so each line is answerable as written: a decision is asked in plain words with what each option changes and your pick; a human task says why and gives the exact steps. No ticket shorthand, no terms they haven't used. A run that stopped on context says so plainly: their next move is `run the board`, not answering anything.
 
 ## Resolution comment
 
