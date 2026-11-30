@@ -100,7 +100,7 @@ Committed at the repo root, it makes the whole run take no arguments. A layer is
 | | |
 |---|---|
 | **Input** | A URL with `--expect` / `--reject` strings, or a committed `.prove-it` file and no arguments |
-| **Output** | A per-layer report with evidence inline, and an exit code that can gate a release |
+| **Output** | A per-layer report with evidence inline, and an exit code that can gate a release. On a FAIL it names the likely fix and offers to fix and re-run; it never fixes on its own |
 | **The one rule** | A claim without a command output behind it is a guess. Run this turn, not last turn |
 | **Layer results** | PASS · FAIL · UNVERIFIED · N/A, and N/A only when a person declares it |
 | **Deploy check** | `stamp-version.sh` writes the built commit into `version.json`; `--wait 600` polls until the live commit is HEAD and CI has finished |

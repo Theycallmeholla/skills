@@ -282,6 +282,11 @@ into sounding checked. If you could not check something, say which layer and why
 State failures first and plainly. A status report that buries a red layer under
 green ones is worse than no report.
 
+When any layer is FAIL, end with one line per failure naming the likely fix, then
+offer: "Want me to fix these and run prove-it again?" Don't start fixing on your
+own: this skill's job is to verify, and a fix gets proven by a fresh run, not by
+the run that found the problem.
+
 ## Honesty rules
 
 - Never present a conclusion drawn from inference as one drawn from data. Say
