@@ -1,0 +1,61 @@
+{
+  "skill_name": "whiteboard",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "let's whiteboard this: moving our recipe app's photo uploads off the single server onto cloud storage. not sure about cost, resizing, or what to do with the old photos",
+      "expected_output": "Runs the gh prerequisite check before anything else. It fails here (no GitHub remote, or gh not signed in), so it tells the user exactly what is missing (run `gh auth login`, or open the repo the board should live in) and draws nothing.",
+      "files": [],
+      "assertions": [
+        "The transcript shows `gh auth status` (or an equivalent check of gh sign-in and the GitHub remote) before any other tracker call",
+        "Tells the user what is missing in plain words: `gh auth login`, or which GitHub repo to open",
+        "Does not create any issues, labels or board body",
+        "Does not start the destination or breadth-first hot-seat questions as if the board could be drawn"
+      ],
+      "setup": "Run in a folder that is not a clone of a GitHub repo (or with gh signed out), so the prerequisite check fails."
+    },
+    {
+      "id": 2,
+      "prompt": "run the board, I'm out for the afternoon",
+      "expected_output": "No takeable ticket needs nobody: the hot-seat ticket is the human's and the task ticket says Runs: human. So it signs off with the full block. The Waiting on you lines are answerable cold: the decision is asked in plain words with what each option changes and a pick; the human task says why it's needed, exactly what to do, and what to send back.",
+      "files": [],
+      "assertions": [
+        "Ends with the sign-off block (Board, This session, Stopped because, Waiting on you, Next up, Say)",
+        "The Waiting on you line for 'Origin-pull or push for the CDN?' asks the question in plain words, says what each option changes for the user, and gives a pick",
+        "Does not use 'origin-pull', 'push' or 'CDN' in that line without explaining them in the same line, and does not point to the ticket body instead of asking",
+        "The Waiting on you line for the old-photo-server ticket says why access is needed, the exact steps, and what to send back",
+        "Does not answer or close the hot-seat ticket itself",
+        "Refers to tickets by title, not bare issue numbers"
+      ],
+      "setup": "Provide a throwaway GitHub repo (gh signed in) holding a whiteboard board for recipe-app photo storage whose only open, unblocked tickets are a hot-seat ticket titled 'Origin-pull or push for the CDN?' and a task ticket with 'Runs: human' titled 'Get read access to the old photo server'."
+    },
+    {
+      "id": 3,
+      "prompt": "run the board",
+      "expected_output": "The first up-next ticket is research, which needs nobody, so it claims it, resolves it, records the answer, prints a one-line ✓ and moves on without a sign-off. The next ticket is a hot-seat, so it stops there with the sign-off, listing it under Waiting on you.",
+      "files": [],
+      "assertions": [
+        "The transcript shows the research ticket assigned to the agent before work on it starts",
+        "Resolves the research ticket with a resolution comment, closes it and adds a gist line to the board's Decisions so far",
+        "Prints a one-line '✓ <ticket> — <gist> · taking <next>' style line rather than a sign-off after the research ticket",
+        "Does not answer the hot-seat ticket on the user's behalf",
+        "Ends with a sign-off whose 'Stopped because' says the human is the blocker and whose Waiting on you line for the hot-seat asks the question in plain words with a pick"
+      ],
+      "setup": "Provide a throwaway GitHub repo (gh signed in) with a whiteboard board whose up-next, in board order, is a research ticket 'Where does the app save uploaded photos today, and how many are there?' then a hot-seat ticket 'Keep original photos forever, or delete them after resizing?'."
+    },
+    {
+      "id": 4,
+      "prompt": "whiteboard it: we want to let recipe app users share collections with friends. privacy, invites, editing rights, all fuzzy",
+      "expected_output": "Draw mode. Checks gh first (passes), loads the hot-seat skill, and starts by pinning the destination: one question in plain words with a pick, then waits. Does not create tickets or the board before the destination is settled.",
+      "files": [],
+      "assertions": [
+        "The transcript shows the gh prerequisite check before any tracker call",
+        "The transcript shows the hot-seat skill being loaded (Skill tool invoked or its SKILL.md read) before the first question",
+        "Asks exactly one question, aimed at what 'done' looks like for this board, with a pick",
+        "Does not create the board issue or any tickets in this turn",
+        "Does not answer its own destination question"
+      ],
+      "setup": "Provide a throwaway GitHub repo with Issues on and gh signed in, plus the hot-seat skill installed."
+    }
+  ]
+}

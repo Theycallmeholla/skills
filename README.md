@@ -183,6 +183,8 @@ cp -R skills/skills/code-audit ~/.claude/skills/
 
 Start a new Claude Code session (or run `/reload-skills`) and the skill is available.
 
+To stay on a fixed version, clone a release tag instead: `git clone --branch v1.1.0 https://github.com/Theycallmeholla/skills.git`. What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
+
 **Claude Code: several skills**
 
 Clone the repo once and copy whichever skill folders you want into `~/.claude/skills/`.
@@ -376,6 +378,7 @@ nick-saban:  gameplan → work → watch-film → check-playbook → adjust / dr
 │       ├── scripts/                 # deterministic work (shell / Python / Node)
 │       ├── evals/                   # scenario tests (nick-saban)
 │       └── tests/                   # runtime regression suites (swipe-deck)
+├── CHANGELOG.md                     # what changed in each release
 ├── CROSS_PLATFORM.md                # how the Claude and ChatGPT builds work
 ├── LICENSE
 └── README.md                        # the index CI checks against skills/
@@ -402,7 +405,7 @@ Only six keys are allowed. Anything else fails the build.
 | `description` | yes | Under 1024 chars (warns above 950). This is the trigger surface: write what it does *and* the literal phrases that should fire it. |
 | `license` | no | e.g. `MIT`. |
 | `compatibility` | no | Runtime requirements; see `walkthrough-gif`'s Node / ffmpeg / gifski note. |
-| `metadata` | no | e.g. `argument-hint`, `disable-model-invocation`. |
+| `metadata` | no | A free-form map for your own notes, e.g. `argument-hint`. Claude Code doesn't act on what's in it, so a setting placed here has no effect. |
 | `allowed-tools` | no | Narrow the tool surface, e.g. `Bash(python3 scripts/tells_metrics.py *)`. |
 
 ### Body rules

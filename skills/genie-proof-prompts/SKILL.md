@@ -1,6 +1,6 @@
 ---
 name: genie-proof-prompts
-description: Rewrite any prompt, instruction, task description, or spec into a "genie-proof" version — instructions so explicit, literal, and loophole-free that even a maliciously literal genie (or an LLM, contractor, or junior dev) could not misinterpret them. Use this skill whenever the user asks to genie-proof, tighten, harden, de-ambiguate, or "make bulletproof" a prompt or instruction; whenever they complain that an AI/model/person "didn't do what I meant," "took me too literally," or "found a loophole"; or whenever they hand over a vague prompt and ask to make it precise, explicit, unambiguous, or idiot-proof. Also trigger on phrases like "wish to a genie," "monkey's paw," "lawyer-proof this prompt," or "leave nothing to interpretation."
+description: Rewrite any prompt, instruction, task description, or spec into a "genie-proof" version — instructions so explicit, literal, and loophole-free that even a maliciously literal genie (or an LLM, contractor, or junior dev) could not misinterpret them. Use this skill whenever the user asks to genie-proof, tighten, harden, de-ambiguate, or "make bulletproof" a prompt or instruction; whenever they complain that an AI/model/person "didn't do what I meant," "took me too literally," or "found a loophole"; or whenever they hand over a vague prompt and ask to make it precise, explicit, unambiguous, or idiot-proof. Also trigger on phrases like "wish to a genie," "monkey's paw," "lawyer-proof this prompt," or "leave nothing to interpretation." Also use it, in check-only mode, when the user points at an existing prompt, spec or instruction file and asks whether it is clear or airtight enough for an agent or contractor to follow ("check these instructions for loopholes", "is this spec clear enough for an agent?").
 ---
 
 # Genie-Proof Prompts
@@ -66,6 +66,16 @@ Present three things, in this order:
 1. **The genie-proofed prompt** (in a code block, ready to copy).
 2. **Loopholes closed** — a short list of the specific hostile readings the rewrite prevents, phrased as what the genie *would have done*. This is the fun part; make the exploits vivid. ("Original said 'make it more professional' — genie rewrites your email in Latin legalese, 9 pages, addressed 'To Whom It May Concern.'")
 3. **Remaining judgment calls** — anything you had to guess (target length, audience, tone). Flag these so the user can correct your guesses, since a wrong guess stated explicitly is still better than an ambiguity: the user can see it and fix it. Write each one so it can be answered without re-reading the rewrite: what you assumed, in plain words, and what changes if they pick differently. No labels, abbreviations or terms the user didn't use themselves.
+
+### Check-only mode
+
+When the user asks whether an existing prompt, spec or instruction file is clear (rather than asking for a rewrite), don't rewrite it. Run Step 1 on it and report:
+
+1. **Verdict** in one line: airtight, mostly clear, or a genie would get it wrong.
+2. **The loopholes that matter**, worst first: the exact line (quote it, with its file and line or section), what a literal reader would do with it, and the smallest wording change that closes it. Skip nitpicks that wouldn't change what gets built.
+3. **What's already solid**, in one or two lines, so they know what not to touch.
+
+Then offer the full rewrite. Many files means one verdict per file, then the loopholes across all of them. If the question is really "would a newcomer understand this?" rather than "could this be misread?", a first-time-reader skill such as fresh-eyes fits better, if it's installed.
 
 ## Calibration
 

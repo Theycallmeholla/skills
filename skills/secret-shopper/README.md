@@ -118,7 +118,7 @@ Each one is rated from the shopper's side: **Blocker** (couldn't do it, or I'd l
 | **In character** | Nine rules: eyes only, scan like a person, no typed URLs, predict-then-tap, no help mid-run, plain voice, real patience, no invented problems, hard stops |
 | **Patience** | Low gives up after about 3 dead ends, medium about 5. Then GAVE UP is logged and a determined mode tests the rest |
 | **Device** | Phone-size (about 390 wide) for public and local-business sites; desktop for web apps and dashboards |
-| **Hard stops** | Passwords, card numbers, account creation, payments and deletes stay with you. A final submit happens only if you asked, once, with fake data |
+| **Hard stops** | Card numbers, payments and deletes stay with you. Signing in and creating accounts do too, unless it's your own app or staging and you hand it a test login or say "create a test account"; the login never appears in the report. A final submit happens only if you asked, once, with fake data |
 | **Scope** | First look, 2 to 4 tasks and a short wander. Not a site crawl. The report lists what the run didn't cover and proposes the next one |
 | **Ships with** | `references/browser-playbook.md`, `references/rerun.md`, `agents/openai.yaml` |
 

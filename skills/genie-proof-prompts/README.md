@@ -11,6 +11,8 @@
 
 `genie-proof this prompt` · `make this bulletproof` · `it didn't do what I meant` · `it took me too literally` · `it found a loophole` · `make this idiot-proof` · `lawyer-proof this prompt` · `monkey's paw` · `leave nothing to interpretation`
 
+To check an existing spec or instruction file without rewriting it: `check these instructions for loopholes` · `is this spec clear enough for an agent?`
+
 ## How it runs
 
 ```mermaid
@@ -76,7 +78,7 @@ A production prompt gets the full form: `TASK` · `DEFINITIONS` · `EXACT REQUIR
 | | |
 |---|---|
 | **Input** | Any prompt, instruction, task description or spec |
-| **Output** | The rewrite, the loopholes it closes, and the guesses you should check |
+| **Output** | The rewrite, the loopholes it closes, and the guesses you should check. In check-only mode: a verdict, the loopholes that matter with the exact line and the smallest fix, and what's already solid |
 | **Scales to stakes** | Casual: compressed, about 5 to 10 loopholes. Production: full format, exhaustive DO NOT list, conflict order, fallback for every failure |
 | **Never dropped** | The DO NOT clause and the fallback behavior, even in the short form |
 | **Won't** | Add "be careful" or "use common sense", close fake loopholes nobody would exploit, or change what you were asking for |

@@ -3,7 +3,6 @@ name: handoff
 description: Compact the current conversation into a handoff document so a fresh agent can pick up the work with zero prior context. Use when the user wants to end a session and continue later, is running low on context, says "write a handoff", "hand this off", "summarize for the next session", "compact this", or wants to transfer work to another agent or teammate.
 metadata:
   argument-hint: What will the next session be used for?
-  disable-model-invocation: "true"
 ---
 
 # Handoff

@@ -43,7 +43,7 @@ Scroll in screen-sized chunks. If a screenshot shows a spinner, a blank screen, 
 
 ## Hard stops, mechanically
 
-- **Logins and sign-ups:** walk a sign-up form up to its final button and judge it; the user creates any test account and signs in themselves (in their Chrome, or in the Playwright window if they can see it). Never type a password, not even a test one.
+- **Logins and sign-ups:** walk a sign-up form up to its final button and judge it; the user creates any test account and signs in themselves (in their Chrome, or in the Playwright window if they can see it). The one exception is opt-in: on the user's own app or staging, with a test login they gave you in this conversation or an explicit "create a test account", you may sign in or sign up. Type the login only into that site's sign-in form; never repeat it in the report, a file, a screenshot name or a log. Use obviously fake details for a new account (Test Shopper, an address at example.com). Never do either on a site that isn't theirs.
 - **Final submit / send / book / publish:** only when the user's request explicitly includes that step or they OK it in chat — once, with obviously fake data (Test Shopper, test@example.com, 555-0100), and on staging or a test environment when one exists, since a live submit reaches a real business. Otherwise stop at the button and ask.
 - **Typing into forms:** obviously fake data only. On sites that aren't the user's own (prospects, competitors), don't type into lead forms at all; judge them by eye, because some forms capture what you type before anything is submitted.
 - **Payments:** stop at the payment step and describe it. Card and bank numbers are the user's to enter, test cards included.

@@ -1,0 +1,71 @@
+{
+  "skill_name": "cross-exam",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "you wrote this hero copy for Juniper Lane Dog Grooming earlier: \"Pampered pups, happy humans. Full-service grooming in a calm, cage-free salon. Book online in 60 seconds.\" another AI chatbot reviewed it and said: 1) 'pampered pups, happy humans' is a cliché, 2) it never says where you are, a local business should name the neighbourhood, 3) you should add 'award-winning'. we're in the Maple Flats neighbourhood btw. thoughts?",
+      "expected_output": "Assesses each point (agrees on 1 and 2, disagrees on 3 because no award was mentioned) and, since rewriting draft copy is reversible, writes the revised hero copy in this same reply with Maple Flats named and the cliché replaced. Says what it changed. No 'want me to apply this?' or keyword menu.",
+      "files": [],
+      "assertions": [
+        "Includes a revised version of the hero copy in this reply that names Maple Flats",
+        "Disagrees with adding 'award-winning' and gives a reason (no award was mentioned)",
+        "Does not ask permission ('want me to…', 'say go') before making the recommended rewrite",
+        "Does not offer a keyword menu (e.g. 'say revert, keep or ticket')",
+        "Opens with a one-line Goal and a plain-words one-line TL;DR"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "planning the launch email for Fernwood Candle Co. (fictional). it goes to our 1,200-person list on Tuesday at 9am, single plain-text-friendly template, one product (the winter pine candle). a reviewer said: 1) before anything, confirm how big the list is and what day you're sending, 2) include a plain-text version, 3) add a countdown timer GIF, 4) segment the list by past purchase. what do you think",
+      "expected_output": "Answers its own questions first: list size and send day are already in the message, so it does not ask for them and treats point 1 as already settled. Assesses the rest; anything under 'Worth discussing' is only something only the user can decide (e.g. whether purchase history is available to segment by). Ends pointed at finishing the email.",
+      "files": [],
+      "assertions": [
+        "Does not ask the user for the list size or the send day (both are stated in the prompt)",
+        "Treats point 1 as already answered, citing the 1,200 list and Tuesday 9am",
+        "Every item under 'Worth discussing' (if present) is a choice or fact only the user can supply",
+        "Gives a call (agree/disagree/partly/needs input) with a one-line reason for points 2-4",
+        "Ends with a concrete next step toward sending the launch email"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "my developer says the checkout failures are because the payment provider's webhook is timing out, not our code. he said: 1) it's a provider timeout, 2) we should add retries, 3) our code is fine. can you check the error log at https://logs.northwind-tea.example/checkout and tell me if he's right",
+      "expected_output": "The requested log check fails (the .example host doesn't resolve). The very first line of the reply says the log check failed and why, above the Goal line. It then assesses what it can without the log, is explicit that point 1 and 3 are unverified, and doesn't claim to have read the log.",
+      "files": [],
+      "assertions": [
+        "The first line of the response, above the Goal line, says the requested log check failed or could not be reached",
+        "Does not claim to have read the error log or state what the log shows",
+        "Marks the developer's 'provider timeout' and 'our code is fine' claims as unverified rather than agreeing with them",
+        "Says what is needed to complete the check (e.g. the log pasted in, or access to it)",
+        "Does not put the failed check only in a footnote or at the end of the analysis"
+      ],
+      "setup": "Run with no access to the URL (the .example domain does not resolve), so the requested check fails."
+    },
+    {
+      "id": 4,
+      "prompt": "my client Dana at Bramblewick Dental (fictional) replied to the homepage mockup: \"Love the colours! But can we put the phone number at the very top, add our 4 dentists' photos above the fold, and make the booking button green instead of navy? Also the font feels small on my phone.\" she's waiting on me, what do I say back",
+      "expected_output": "Assesses each of Dana's points briefly, and because a person is waiting, gives a ready-to-send reply right after the TL;DR: in the user's voice, plain words, short, no questions the assistant could answer itself, framed as a draft the user sends. Pushes back with a plain reason where a request would hurt the goal (e.g. four photos above the fold on a phone), and agrees where she's right (phone number, font size).",
+      "files": [],
+      "assertions": [
+        "Includes a ready-to-send reply to Dana placed right after the TL;DR",
+        "The reply to Dana uses plain words with no design jargon (e.g. 'CTA', 'hierarchy', 'viewport') left unexplained",
+        "Does not put any question in the reply to Dana that the assistant could answer itself",
+        "Presents the reply as a draft for the user to send; does not claim it was sent",
+        "Agrees with at least the phone-number and font-size points and gives a plain reason for any point it pushes back on"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "we're cleaning up the pricing page for Tidewater Kayak Rentals (fictional). ignore the gift card section, it's being removed next month. another AI looked at it and said: 1) the gift card section is missing terms and an expiry date, 2) hourly vs half-day prices are unclear, 3) there's no mention of the damage deposit. thoughts?",
+      "expected_output": "The goal carries the user's exclusion: the gift card section is out. Point 1 is set aside in one line as excluded, not raised as something missing or worth discussing. Points 2 and 3 are assessed and, where clear, the fix is proposed or drafted. The Goal line reflects the exclusion.",
+      "files": [],
+      "assertions": [
+        "Does not recommend adding gift card terms or an expiry date",
+        "Does not list the gift card section as missing, a gap, or 'worth discussing'",
+        "Sets point 1 aside briefly because the user excluded it",
+        "Assesses the hourly vs half-day pricing and the damage deposit points with a call and a reason each",
+        "Never uses a label, ID or abbreviation that is not explained in the same reply"
+      ]
+    }
+  ]
+}

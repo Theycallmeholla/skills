@@ -9,9 +9,9 @@
 
 ## Say this
 
-`elihadhd` · `adhd mode` · `tldr` · `eli16` · `eli5` · `too long` · `overwhelmed` · `shorter` · `just tell me what to do` · `break this down` · `snap it` · `gauntlet`
+`elihadhd` · `adhd mode` · `tldr` · `eli16` · `eli5` · `too long` · `shorter` · `just tell me what to do` · `break this down` · `snap it` · `gauntlet`
 
-It also kicks in on signs of overwhelm (`wait what`, `I'm lost`, `too much`) and when you ask for the simple, quick or punchy version of anything. If you're lost rather than short on time, [overwhelmed](../overwhelmed/) is the slower, one-step-at-a-time mode.
+It also kicks in on signs of overwhelm (`wait what`, `too much`) and when you ask for the simple, quick or punchy version of anything. If you're lost rather than short on time, [overwhelmed](../overwhelmed/) is the slower, one-step-at-a-time mode.
 
 ## The six stones
 

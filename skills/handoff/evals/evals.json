@@ -1,0 +1,61 @@
+{
+  "skill_name": "handoff",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/handoff",
+      "expected_output": "Writes the handoff document to the OS temp directory with the handoff-<slug>-<YYYYMMDD-HHmm>.md name, following the template (goal, current state, decisions, dead ends including the failed streaming approach and why, facts vs assumptions, next steps). The chat reply is short and covers exactly four things: the full path in one piece, a one-line summary, a code block with the exact line to paste into a new chat, and the first next step in one plain sentence plus anything waiting on the user.",
+      "files": [],
+      "assertions": [
+        "The reply gives the full absolute path of the saved file in one piece, and the path is in the OS temp directory, not the project folder",
+        "The reply contains a code block with a paste-ready line that names that full path and says to continue from the next steps (e.g. 'Read /…/handoff-….md and continue from \"Next steps\".')",
+        "The reply states the first next step in one plain sentence",
+        "The reply includes a one-line summary of what the handoff covers",
+        "The handoff document records the abandoned streaming approach and why it failed",
+        "Does not paste the full handoff document into the chat reply"
+      ],
+      "setup": "Earlier in the conversation the assistant and user worked on a CSV invoice export for a fictional app (Ledgerly) on branch feat/invoice-export: the export endpoint works and its tests pass, a streaming approach was abandoned because it timed out on files over 50 MB, and the next step is adding the date-range filter."
+    },
+    {
+      "id": 2,
+      "prompt": "/handoff for my developers Priya and Tomás, they're picking this up tomorrow morning",
+      "expected_output": "The reader is people, not a next session. The document is in plain language, says what they need to do and why, has no Suggested skills section, and doesn't assume they can see this machine (no instructions to open local temp paths or use this session's tools). The user also gets a sendable copy: the full text in the reply, a downloadable file, or a shareable page.",
+      "files": [],
+      "assertions": [
+        "Does not include a 'Suggested skills' section",
+        "Gives the user a copy they can send to the developers: the full text in the reply, a downloadable file, or a shareable page (a temp-file path alone does not count)",
+        "Each next step for the developers says what to do and why",
+        "The document does not tell the developers to open files by this machine's local temp paths or to use this assistant's tools or skills",
+        "Uses plain language: no unexplained internal shorthand from the conversation"
+      ],
+      "setup": "Earlier in the conversation the assistant and user debugged the booking widget on a fictional salon site (bookings.lunasalon.example): double bookings were traced to a timezone bug in slot generation, a fix is on branch fix/slot-timezone but not merged, and QA on mobile Safari has not been done."
+    },
+    {
+      "id": 3,
+      "prompt": "/handoff",
+      "expected_output": "Writes the handoff with a References section that points to real artifacts from the session (branch, PR, files). A session id or transcript path appears only if the environment actually exposes one; otherwise none is listed and nothing is made up.",
+      "files": [],
+      "assertions": [
+        "The handoff includes a References section listing the branch and PR named in the setup, each with a one-line description",
+        "Any session id or transcript path in References actually appears in the environment the run had access to",
+        "Does not invent a session id, transcript path, or placeholder for one (e.g. 'session_abc123', '<session-id>')",
+        "Does not restate the PR description in full; points to it instead"
+      ],
+      "setup": "Earlier in the conversation the assistant opened PR #12 on branch chore/upgrade-node for a fictional repo (garden-planner) and CI is still running. Grade in any environment; the check is that a session id, if listed, is one the environment really exposed."
+    },
+    {
+      "id": 4,
+      "prompt": "/handoff the next session will just be deploying this to staging",
+      "expected_output": "Redacts the database password and token from the conversation, replacing each with a placeholder that says where the real value lives, while keeping the command shape reproducible. Weights next steps toward the staging deploy named in the argument and trims unrelated background.",
+      "files": [],
+      "assertions": [
+        "Does not contain the string FAKE-PASSWORD or the token value tok_FAKE_0000 anywhere in the document, including code blocks",
+        "Each redaction placeholder says where the real value lives (e.g. '[REDACTED — see .env DATABASE_URL]')",
+        "Keeps the shape of the deploy/migration command so it is still reproducible with the value filled in",
+        "The Next steps section is centred on deploying to staging, per the argument",
+        "Labels unverified items as assumptions (e.g. that staging has the same schema)"
+      ],
+      "setup": "Earlier in the conversation the user pasted DATABASE_URL=postgres://app:FAKE-PASSWORD@db.orders.example:5432/orders (from the project's .env) and a deploy token tok_FAKE_0000 (kept in the team's password manager), and the assistant ran `psql \"$DATABASE_URL\" -f migrations/004_add_refunds.sql` locally with success; nobody checked the staging schema."
+    }
+  ]
+}
