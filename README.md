@@ -183,7 +183,7 @@ cp -R skills/skills/code-audit ~/.claude/skills/
 
 Start a new Claude Code session (or run `/reload-skills`) and the skill is available.
 
-To stay on a fixed version, clone a release tag instead: `git clone --branch v1.1.0 https://github.com/Theycallmeholla/skills.git`. What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
+To stay on a fixed version, clone a release tag instead: `git clone --branch v1.1.1 https://github.com/Theycallmeholla/skills.git`. What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
 
 **Claude Code: several skills**
 

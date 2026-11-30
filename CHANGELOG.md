@@ -7,6 +7,20 @@ A **breaking** change is one that can stop something working the way it did: a r
 command or trigger phrase, a renamed output file or field, or a removed safety stop. Breaking
 changes are marked as such.
 
+## [1.1.1] - 2026-11-30
+
+### Added
+- **walkthrough-gif:** a route for users with no AI API key. It writes plain Playwright steps
+  against the page's real labels instead of Stagehand's AI actions; same recording and GIF output.
+
+### Changed
+- **secret-shopper:** the opt-in login now says it applies only where the environment's own rules
+  allow it (many allow test logins only on localhost or a staging address).
+- **test-suggest:** "just write the tests" now gets one answer: suggestions first, then the code
+  for the cases the user picks. It had two conflicting replies.
+- **who-let-the-blogs-out** and the two blog skills that share its files: quoted user reactions
+  in the examples no longer swear; each example still makes the same point.
+
 ## [1.1.0] - 2026-11-30
 
 ### Added
@@ -59,5 +73,6 @@ First release meant for sharing: 42 skills for Claude Code, the Claude app and C
   was missing two required arguments; website-audit's example output path only existed in a
   cloud sandbox; swipe-deck had leftover rules from its old multi-deck design.
 
+[1.1.1]: https://github.com/Theycallmeholla/skills/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/Theycallmeholla/skills/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Theycallmeholla/skills/releases/tag/v1.0.0
