@@ -8,6 +8,9 @@ description: >
   QA mode (deep pre-launch / post-launch gate on a site you built, with pass/fail checklist). Use whenever the user asks to "audit this site", "run a website
   audit", "what's broken on this site", "check this prospect's website", "QA this build",
   "is this site ready to launch", or provides a URL asking what works and what doesn't.
+  Crawls and scores the whole site: for one page's visual oddities use ui-oddity-scan, for one
+  flow's usability ux-audit, for whether a page persuades conversion-audit, for a regular
+  customer's walkthrough secret-shopper.
 ---
 
 # Website Audit (Prospect + QA)
@@ -33,15 +36,17 @@ If the user gave a URL with no context, ask one question: is this a lead's site 
 ```bash
 cd <skill-dir>/scripts
 npm install playwright@latest --no-save 2>/dev/null || npm install playwright --no-save
-node audit.mjs <url> --max-pages=<10|30> --out=/home/claude/audit-<domain>
+node audit.mjs <url> --max-pages=<10|30> --out=<work-dir>/audit-<domain>
 ```
 
-The script emits `audit.json` plus a `screenshots/` folder (homepage desktop + mobile full-page, plus desktop shots of every crawled page). If the script fails on a hard-blocked site (Cloudflare challenge etc.), note it, fall back to WebFetch for content checks, and mark technical items "not verifiable".
+`<work-dir>` is the user's project or a scratch folder, not the skill folder. The script needs a shell and a Node.js recent enough to have built-in `fetch`; if it stops with "No Chromium found", run `npx playwright install chromium` and retry.
+
+The script emits `audit.json` plus a `screenshots/` folder (homepage desktop + mobile full-page, plus desktop shots of every crawled page). If the script can't run (no shell or Node) or fails on a hard-blocked site (Cloudflare challenge etc.), note it, fall back to WebFetch or a browser tool for content checks, and mark technical items "not verifiable".
 
 Additional cheap checks to run yourself alongside the script:
 
 - `curl -sI http://<domain>` → does HTTP redirect to HTTPS?
-- Fetch `/<random-string>` → does a real 404 page exist (script covers this; verify the screenshot looks intentional, not a default server page)?
+- Fetch `/<random-string>` → does a real 404 page exist? The script records only the status code (`returns_404_for_missing`), so load the page yourself and check it looks intentional, not a default server page.
 - Optional (QA mode): PageSpeed Insights API for Core Web Vitals: `https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=<url>&strategy=mobile` (no key needed for light use). Record LCP, CLS, performance score.
 
 ## Step 2 — AI judgment layer
@@ -56,7 +61,7 @@ Judge each of these, citing the specific screenshot/page as evidence:
 - **Conversion path**: is there ONE obvious primary CTA above the fold? Is phone number click-to-call on mobile? Is the contact form short and working? Are trust signals present (reviews, credentials, photos of real people/work)?
 - **Consistency**: NAP (name/address/phone) consistent across pages — and matching whatever record you hold for the business, if you have one.
 
-Related installed skills compose here — invoke them when depth is wanted: `ui-oddity-scan` (per-page oddity pass), `ux-audit` (flow-level friction), `fresh-eyes` (first-time-visitor confusion). In PROSPECT mode skip these unless asked; in QA mode run `ui-oddity-scan` on the top 3 pages.
+Related installed skills compose here — invoke them when depth is wanted: `ui-oddity-scan` (per-page oddity pass), `ux-audit` (flow-level friction), `fresh-eyes` (first-time-visitor confusion). In PROSPECT mode skip these unless asked; in QA mode run `ui-oddity-scan` on the top 3 pages (if it isn't installed, do that repeated-info pass by eye on those pages).
 
 ## Step 3 — Score
 
@@ -104,7 +109,7 @@ Then give the user a short human summary: grade, the top 3–5 findings each wit
 
 ### QA mode → gate report
 
-Markdown report (send as a file): checklist table with pass/fail per item from `references/checklist.md`, findings grouped CRITICAL → MAJOR → MINOR each with evidence path, and a verdict line: **SHIP** (no CRITICAL, ≤2 MAJOR) / **FIX THEN SHIP** / **DO NOT SHIP** (any CRITICAL). Include the before-fix score so re-runs show progress.
+Markdown report (saved next to the audit output; send it with the environment's file tool or give the path): checklist table with pass/fail per item from `references/checklist.md`, findings grouped CRITICAL → MAJOR → MINOR each with evidence path, and a verdict line: **SHIP** (no CRITICAL, ≤2 MAJOR) / **FIX THEN SHIP** / **DO NOT SHIP** (any CRITICAL). Include the before-fix score so re-runs show progress.
 
 ## Step 5 — Verify before reporting
 
@@ -112,4 +117,4 @@ Re-check your top 3 findings manually before presenting: re-fetch the page or re
 
 ## Recurring audits
 
-If the user wants ongoing monitoring, offer to set up a scheduled task that runs this skill weekly against a list of client sites and reports only regressions (score drops or new CRITICAL/MAJOR findings).
+If the user wants ongoing monitoring and the environment can schedule tasks, offer to set up a scheduled task that runs this skill weekly against a list of client sites and reports only regressions (score drops or new CRITICAL/MAJOR findings).

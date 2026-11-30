@@ -38,7 +38,7 @@ flowchart LR
     class N out
 ```
 
-Checkable facts (API behavior, versions, prices, stats) get verified with tools when they're available, not guessed.
+Checkable facts (API behavior, versions, prices, stats) get verified with tools when they're available, not guessed. It tries to answer its own questions the same way before asking you, and anything it recommends that can be undone (an edit, a draft, a read-only check) is done in the same reply. It stops to ask only for what can't be taken back: a production deploy, a message to someone else, money, a delete.
 
 ## What you get
 
@@ -71,6 +71,7 @@ The worked example from the SKILL.md. Context: a small internal tool, with an ex
 | **A mostly right opinion** | Says so and moves to applying it |
 | **A mostly wrong opinion** | Says so in a line or two and keeps going on the current path |
 | **Several opinions** | One table with a column per source, one combined recommendation |
+| **Feedback from a person waiting on an answer** | Adds a ready-to-send reply right after the TL;DR, in plain words. Draft only; you send it |
 | **A full alternative version** | Compares section by section and says which version wins each part |
 | **The same point circling back** | Names the loop, restates the goal, gives a final pick, and lets you decide |
 
@@ -79,7 +80,9 @@ The worked example from the SKILL.md. Context: a small internal tool, with an ex
 | | |
 |---|---|
 | **Input** | An outside opinion on work in progress: another LLM, research, a developer, a client, an article |
-| **Output** | Goal line, TL;DR, a point-by-point table, only the points worth discussing, and a Next step |
+| **Output** | Goal line, TL;DR, a point-by-point table, only the points worth discussing, and a Next step. Plain agreements collapse into one line, and no label or abbreviation goes unexplained |
+| **Acts by default** | Clear wins that can be undone are folded in right away. It asks once, with its pick named, only for things that can't be taken back |
+| **Asks last** | Tries to answer its own questions from the tools and the conversation first. You get only what only you can decide |
 | **No bias either way** | Its own earlier work gets no special credit; their confident tone isn't proof either |
 | **Context gap check** | Flags advice that's fine in general but wrong for this situation |
 | **Settled stays settled** | Decided points don't get reopened |

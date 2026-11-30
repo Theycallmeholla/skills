@@ -9,14 +9,14 @@
 
 ## Executive summary
 
-[5–8 lines. What was audited and how. The single biggest takeaway. The top 3 issues by user/business cost. An overall verdict: ready / needs work before launch / actively losing users. Lead with the verdict — the owner reads this paragraph and skims the rest.]
+**Overall verdict:** [clear / mostly clear / confusing / broken] — [one sentence why]
+
+[5–8 lines. What was audited and how. The single biggest takeaway. The top 3 issues by user/business cost. The verdict line above comes first — the owner reads it and this paragraph and skims the rest.]
 
 **Top 3 issues:**
 1. [severity] — [one line]
 2. [severity] — [one line]
 3. [severity] — [one line]
-
-**Overall verdict:** [clear / mostly clear / confusing / broken] — [one sentence why]
 
 ---
 

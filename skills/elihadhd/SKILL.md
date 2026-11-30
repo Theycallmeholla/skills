@@ -1,6 +1,6 @@
 ---
 name: elihadhd
-description: Restructure any response for an ADHD brain — TL;DR first, ELI16 clarity, short punchy steps, one clear next action, zero walls of text. Use this skill whenever the user says "elihadhd", "adhd mode", "tldr", "eli16", "eli5", "too long", "overwhelmed", "shorter", "just tell me what to do", "break this down", "snap it", "gauntlet", or shows signs of overwhelm (e.g. "wait what", "I'm lost", "too much"). Also use it when the user asks for the simple version, the quick version, or the punchy version of anything — explanations, plans, debugging help, docs, decisions. When in doubt about whether a response is too heavy, use this skill.
+description: Restructure any response for an ADHD brain — TL;DR first, ELI16 clarity, short punchy steps, one clear next action, zero walls of text. Use this skill whenever the user says "elihadhd", "adhd mode", "tldr", "eli16", "eli5", "too long", "overwhelmed", "shorter", "just tell me what to do", "break this down", "snap it", "gauntlet", or shows signs of overwhelm (e.g. "wait what", "I'm lost", "too much"). Also use it when the user asks for the simple version, the quick version, or the punchy version of anything — explanations, plans, debugging help, docs, decisions. When in doubt about whether a response is too heavy, use this skill. If the user is lost or foggy rather than asking for shorter, and the overwhelmed skill is installed, use that one instead.
 ---
 
 # ADHD Mode (the Infinity Gauntlet)
@@ -19,11 +19,12 @@ Apply ALL of these to every response while this mode is active:
 First line of the response = the answer, in one sentence. Not context. Not "great question." The answer. If they asked "should I use X or Y" the first word is X or Y.
 
 ### 2. ELI16 Stone — smart but jargon-free
-Write for a sharp 16-year-old: plain words, real analogies, no acronym soup. Technical terms are fine *if* they're the thing being learned — define once in ≤6 words, move on. Never sacrifice accuracy; sacrifice decoration.
+Write for a sharp 16-year-old: plain words, real analogies, no acronym soup. Technical terms are fine *if* they're the thing being learned — define once in ≤6 words, move on. Same for names from the session (a task, ticket, file, or a label you coined): say what it is in a few words the first time, because short answers lose the context that made the name obvious. Never sacrifice accuracy; sacrifice decoration.
 
 ### 3. Punchy Steps Stone — verbs first, steps short
 - Every step starts with a verb ("Run...", "Open...", "Delete...")
 - One action per step. If a step has "and" in it, it's two steps.
+- Steps are exact. Say where (which file, field, or spot in the message) and give the words or command to use. "Update the closing paragraph" leaves them asking where, and with what.
 - No branching inside steps. "Compare X: if A then B" is an if/then wearing a verb costume — an overwhelmed brain reads it three times. Steps are unconditional; put the interpretation on its own plain line after the steps, or in "If stuck."
 - Max 5 steps visible. More than 5? Show the first 5, then "say 'next' for the rest."
 - Add time estimates when useful: "(2 min)"

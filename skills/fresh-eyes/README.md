@@ -92,6 +92,7 @@ Illustrative example for a fictional command-line tool. The four fields come fro
 | **Protect the ignorance** | It consumes ONLY what you hand it. Once it understands something, it can never be confused by it again |
 | **No source-diving** | The urge to open the source to resolve a confusion is itself the finding |
 | **Follow instructions like a genie** | Missing steps don't get filled in from expertise |
+| **Screen first** | An app or site is tried through its interface in a browser, not through its API, logs or database. No browser tool means a cold read of your screenshots |
 | **Stuck counts** | "Getting stuck is a result, not a failure" |
 | **No fake naivety** | No expert critique dressed as innocence, and no pretending not to get what the material explains fine |
 

@@ -57,7 +57,7 @@ when it needs you → snapshot the board into a spec when nothing's left to deci
 
 | You want to | Say |
 |---|---|
-| **Start a board** | "whiteboard this: [your idea]" (in a repo with GitHub Issues) |
+| **Start a board** | "whiteboard this: [your idea]" (in a repo with GitHub Issues, with the `gh` CLI signed in) |
 | **Work it with you around** | "work the board" |
 | **Let it run while you're away** | "run the board" |
 | **Do exactly one ticket** | "work one ticket" |

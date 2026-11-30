@@ -10,6 +10,11 @@ Put the message Claude drafted onto the clipboard, ready to paste. Claude Code's
 `/copy` copies a whole response (or a block picked from it), markdown and all. This skill
 copies only the message, cleaned up for where it is going.
 
+**macOS only.** The script uses the Mac clipboard (`osascript`). Anywhere else (Windows, Linux,
+a cloud session with no Mac behind it) nothing can be copied: do steps 1 and 2, then show the
+plain version in a single fenced block for the user to copy, as in step 4. Not sure which you
+are on? Run the script; it exits 3 when there is no Mac clipboard.
+
 ## 1. Find the message
 
 - Look for the most recent draft meant to be sent to someone. It is usually in a code block,
@@ -17,6 +22,10 @@ copies only the message, cleaned up for where it is going.
 - Copy the message only. Leave out "Here's a draft:", notes after it, the code fence or `>`
   markers, and any `Subject:` line.
 - Copy it word for word. Do not reword, tighten, or re-voice it.
+- Copy the current version. If the conversation corrected the draft after it was shown (a
+  wrong number, a changed fact, an edit the user asked for) and no corrected draft exists yet,
+  write the corrected message in full, show it, then copy that. Never copy a draft you know is
+  out of date.
 - If the user asks for a change in the same breath (`/clipboard make it shorter`), make the
   change, show the new version, then copy that version.
 - Several drafts on screen: the argument picks one (`/clipboard the email`,
@@ -64,7 +73,9 @@ It exits non-zero with a plain-words reason if anything fails.
 
 Keep the reply to one line. Do not repeat the message.
 
-- Success: `Copied: the email to Sam (plain + rich).`
+- Success: `Copied: the email to Sam (plain + rich).` If the conversation says where the
+  message goes (the thread, task, or channel it answers), name that too:
+  `Copied: the reply to Sam, for the invoice thread (plain text).` Do not guess a destination.
 - Email: add the subject on its own line in inline code, so it can be grabbed separately.
 - Script failed: quote its error exactly, then show the plain version in a single fenced block
   so the user can grab it with `/copy`.

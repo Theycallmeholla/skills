@@ -11,7 +11,7 @@
 
 `write a handoff` · `hand this off` · `summarize for the next session` · `compact this`
 
-Add a note on what the next session is for and the document leans toward it. It only runs when you ask: the frontmatter sets `disable-model-invocation`.
+Add a note on what the next session is for and the document leans toward it. Name people instead ("to my developers") and it writes for them in plain language and also gives you the document in a form you can send. It only runs when you ask: the frontmatter sets `disable-model-invocation`.
 
 ## How it runs
 
@@ -21,7 +21,7 @@ flowchart LR
     R --> W["Write the doc<br/><i>empty sections dropped</i>"]
     W --> Q{"Re-read as<br/>the fresh agent"}
     Q -->|a check fails| W
-    Q -->|all 5 pass| S["Saved to OS temp<br/>path + one-line summary"]
+    Q -->|all 5 pass| S["Saved to OS temp<br/>path, summary, pick-up line, first step"]
 
     classDef step fill:#E3E7EE,stroke:#1D1A16,color:#1D1A16
     classDef gate fill:#1D2433,stroke:#1D1A16,color:#9DB4E0
@@ -65,12 +65,13 @@ Retry wrapper is on branch `export-retry`; unit tests pass. Not deployed.
 
 ## References
 - Connection string: [REDACTED — see .env DATABASE_URL]
+- This session: id `7f3a9c1e`, for detail this handoff left out
 
 ## Open questions
 - "Should a third failure email the account owner or just log it?"
 ```
 
-<sub>Illustrative example. The project is fictional; the sections follow the template in <a href="SKILL.md">the SKILL.md</a>, and the redaction placeholder is copied from it. Saved as <code>handoff-&lt;project-or-topic-slug&gt;-&lt;YYYYMMDD-HHmm&gt;.md</code>.</sub>
+<sub>Illustrative example. The project is fictional; the sections follow the template in <a href="SKILL.md">the SKILL.md</a>, and the redaction placeholder is copied from it. The session id line appears only when the environment exposes one. Saved as <code>handoff-&lt;project-or-topic-slug&gt;-&lt;YYYYMMDD-HHmm&gt;.md</code>.</sub>
 
 The full template also has **Key decisions** and **Suggested skills**; any section with nothing real in it is left out.
 
@@ -79,7 +80,8 @@ The full template also has **Key decisions** and **Suggested skills**; any secti
 | | |
 |---|---|
 | **Input** | The current conversation, plus an optional note on what the next session is for |
-| **Output** | One markdown file in your OS temp folder (`$TMPDIR`, `/tmp` or `%TEMP%`), never the repo. Full path and a one-line summary in chat |
+| **Output** | One markdown file in your OS temp folder (`$TMPDIR`, `/tmp` or `%TEMP%`), never the repo. In chat: the full path, a one-line summary, the exact line to paste into a new chat, and the first next step plus anything waiting on you |
+| **For a person** | Arguments that name people get plain language, no Suggested skills section, and a copy you can send, since a temp file on your machine is no use to them |
 | **Redaction** | Keys, tokens, passwords and PII become pointers like `[REDACTED — see .env DATABASE_URL]`, so the next agent knows where to get the real value |
 | **Quality bar** | Five checks on a re-read: first step startable now, nothing a reference already holds, no secrets, dead ends convincing, every assumption labelled |
 | **Suggested skills** | Only ones that exist in the environment, with a note if one may be missing next session |

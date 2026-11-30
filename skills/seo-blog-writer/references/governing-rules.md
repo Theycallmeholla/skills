@@ -192,7 +192,7 @@ Ask only about what you genuinely cannot know:
 - confidential or competitive boundaries
 - the desired business outcome when it is genuinely ambiguous
 
-**The concrete failure:** the skill decided "Cursive stays out of the body until the CTA" on an article about how to choose a Google Business Profile manager — a service Cursive sells — and then, when challenged, immediately conceded it was the wrong call. It was. Nobody should have been asked, and the decision made without asking was still wrong. Where the company is a real, factual example of the thing the article is about, use it.
+**The concrete failure:** the skill decided "Lantern stays out of the body until the CTA" on an article about how to choose a Google Business Profile manager — a service Lantern sells — and then, when challenged, immediately conceded it was the wrong call. It was. Nobody should have been asked, and the decision made without asking was still wrong. Where the company is a real, factual example of the thing the article is about, use it.
 
 ---
 
@@ -235,7 +235,7 @@ The response:
 
 Two more, from the same failure class:
 
-> **Bad:** "Should the post answer its own checklist about Cursive?"
+> **Bad:** "Should the post answer its own checklist about Lantern?"
 > **Good:** don't ask — decide. (See Rule 6.)
 
 > **Bad:** "Google recommends replying but doesn't name it as a ranking input. Does that distinction change what you'd tell a client?"

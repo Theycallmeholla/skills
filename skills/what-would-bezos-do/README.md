@@ -85,7 +85,7 @@ The Working Backwards line has to complete this sentence honestly, or the idea m
 | | |
 |---|---|
 | **Input** | A repo you can read. Business context helps but isn't required |
-| **Output** | The report above and `wwbd_packet.json` |
+| **Output** | The report above and `wwbd_packet.json`, written at the root of the analyzed repo and left uncommitted |
 | **Caps** | 5 opportunities, 5 kill-list entries, everything else one line or cut |
 | **Maturity tags** | Operational · Proven · Built · Prototype · Inferred. Prototype or Inferred can never be called evidenced |
 | **Confidence** | Evidenced · Supported hypothesis · Business context required. Code proves feasibility, never demand |

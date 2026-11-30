@@ -68,13 +68,20 @@ Every session that stops ends with a sign-off, so you never have to ask "what's 
 **This session:** Pick the token lifetime strategy — 15-min access / 30-day rolling refresh
                   What does the mobile client use for auth — same cookie endpoint; migration breaks it
 **Stopped because:** the human is the blocker
-**Waiting on you:** Where do refresh tokens live — a call between httpOnly cookie and response body
-                     Sign up for the Auth0 tenant — needs a card and an email
+**Waiting on you:** Where do refresh tokens live — when someone logs in, the app gets a long-lived
+                       key that keeps them signed in. Store it where page scripts can't read it
+                       (safer, but the mobile app needs a change), or hand it to the app directly
+                       (no mobile change, but a bad script could steal it)? My pick: the safer one.
+                     Sign up for the Auth0 tenant — the migration can't be tested without an account.
+                       Go to auth0.com, sign up with the team email and a card, then paste the
+                       tenant domain here.
 **Next up:** Where do refresh tokens live — it unblocks the revocation question still parked
 **Say:** "run the board"
 ```
 
 <sub>Illustrative example of a made-up JWT migration board, taken from <a href="references/example-board.md"><code>references/example-board.md</code></a>, which walks the same board through its full lifecycle.</sub>
+
+Every *Waiting on you* line is written to be answered cold, hours later: a decision is the question in plain words, what each option changes for you, and Claude's pick; a task for you says why it's needed and the exact steps.
 
 Between tickets that need nobody it prints one line instead (`✓ <ticket> — <gist> · taking <next ticket>`) and keeps going.
 

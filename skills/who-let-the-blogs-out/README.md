@@ -31,9 +31,9 @@ A bare `wltbo` shows a menu built from what already exists for the client. It ne
 flowchart LR
     BR["brand<br/><i>once per client</i>"] --> IN["intake<br/>one questionnaire"]
     IN --> IV["interview<br/>the author's real take"]
-    IV --> VE["verify<br/>claims + expiry dates"]
-    VE --> BF["brief<br/>angle + reader questions"]
-    BF --> WR["write"]
+    IV --> BF["brief<br/>angle + reader questions"]
+    BF --> VE["verify<br/>claims + expiry dates"]
+    VE --> WR["write"]
     WR --> RV["review<br/>scored, never edits"]
     RV -->|open findings| RS["revise"]
     RS --> RV

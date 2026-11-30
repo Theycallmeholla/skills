@@ -65,7 +65,7 @@ Present three things, in this order:
 
 1. **The genie-proofed prompt** (in a code block, ready to copy).
 2. **Loopholes closed** — a short list of the specific hostile readings the rewrite prevents, phrased as what the genie *would have done*. This is the fun part; make the exploits vivid. ("Original said 'make it more professional' — genie rewrites your email in Latin legalese, 9 pages, addressed 'To Whom It May Concern.'")
-3. **Remaining judgment calls** — anything you had to guess (target length, audience, tone). Flag these so the user can correct your guesses, since a wrong guess stated explicitly is still better than an ambiguity: the user can see it and fix it.
+3. **Remaining judgment calls** — anything you had to guess (target length, audience, tone). Flag these so the user can correct your guesses, since a wrong guess stated explicitly is still better than an ambiguity: the user can see it and fix it. Write each one so it can be answered without re-reading the rewrite: what you assumed, in plain words, and what changes if they pick differently. No labels, abbreviations or terms the user didn't use themselves.
 
 ## Calibration
 

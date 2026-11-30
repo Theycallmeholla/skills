@@ -16,7 +16,7 @@ A structured methodology for auditing a codebase end-to-end. The goal is not to 
 - Pre-launch security/quality checks
 - Periodic health checks on an active project
 
-If the user just wants a single function reviewed, that's a code review, not an audit — answer directly without this skill. Likewise, if the target is a diff or pull request rather than the whole repository, use the built-in code-review skill (or security-review for security checks on pending changes) instead of this one.
+If the user just wants a single function reviewed, that's a code review, not an audit — answer directly without this skill. Likewise, if the target is a diff or pull request rather than the whole repository, use the built-in code-review skill (or security-review for security checks on pending changes) instead of this one. If your environment has neither, review the diff directly without this skill.
 
 ## Operating principles
 
@@ -126,7 +126,7 @@ Use `assets/report-template.md` as the skeleton. The structure:
 2. **Findings table.** Every finding gets: ID, severity (Critical/High/Medium/Low/Info), category, title, file:line, one-line description.
 3. **Detailed findings.** Each finding expanded with: what it is, why it matters, evidence (code excerpt + file:line), recommended fix, effort estimate (S/M/L).
 4. **What's good.** Genuine strengths. Audits that only criticize get tuned out — the positive section calibrates and earns trust on the negatives.
-5. **Recommended next steps.** A prioritized 30-60-90 day plan. The owner shouldn't have to re-prioritize your findings; you do that for them.
+5. **Recommended next steps.** A prioritized plan in the template's 7/30/90-day buckets. The owner shouldn't have to re-prioritize your findings; you do that for them.
 
 Severity guide:
 - **Critical**: Active exploitation possible, data loss imminent, or production currently broken in a way the owner doesn't know about. Examples: hardcoded production credentials, SQLi in a public endpoint, RCE via deserialization.
@@ -146,7 +146,7 @@ If the repo is too big to audit exhaustively (rough threshold: >100k LOC or >2,0
 3. **Hotspot scan.** Use `git log --pretty=format:%n --name-only | sort | uniq -c | sort -rn | head -30` to find churned-most files. Read the top 10 — that's where bugs concentrate.
 4. **State the sample explicitly** in the report so the owner knows what was and wasn't covered.
 
-**Large repositories — parallelize.** Phases 2, 3, and 5 are independent of each other once Phase 1's inventory exists. On repos over ~100k LOC, delegate them to parallel subagents (one per phase) and merge their findings in Phase 9.
+**Large repositories — parallelize.** Phases 2, 3, and 5 are independent of each other once Phase 1's inventory exists. On repos over ~100k LOC, delegate them to parallel subagents (one per phase) and merge their findings in Phase 9. If your environment has no subagents, run the phases one after another.
 
 ## Working with what's available
 
@@ -173,7 +173,7 @@ Load these as needed; they go deeper than this overview:
 
 Located in `scripts/`. All are bash, expect a single argument (path to the codebase root):
 
-- `inventory.sh` — one-page overview of size, languages, key files
+- `inventory.sh` — one-page overview of size, languages, key files. Needs bash 4 or newer. The `/bin/bash` that ships with macOS is 3.2, so on a Mac the script re-runs itself under Homebrew's bash when that is installed, and exits with an error when it isn't; if it won't run, do the inventory by hand as described under "Working with what's available"
 - `scan_secrets.sh` — regex-based search for common credential patterns
 - `find_smells.sh` — TODO/FIXME markers, oversized files, suspicious patterns
 - `deps_check.sh` — auto-detects the package manager and runs its audit command

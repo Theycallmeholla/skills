@@ -1,6 +1,6 @@
 ---
 name: ui-oddity-scan
-description: "Analyze a website page's UI for obvious oddities: the same information repeated multiple times (a phone number shown three times in the header, a '24/7' badge in two places, a bullet list restating the paragraph above it), duplicated or near-duplicate copy and sections, stray/orphaned text near CTAs, copy that doesn't match the business or section subject, placeholder text, overcrowded heroes, misaligned elements, and imagery that doesn't fit the business. Use this whenever the user asks to check, audit, review, sanity-check, QA, or 'look over' a web page, landing page, or UI — whether they give a live URL, a localhost/dev-server URL, a screenshot, or HTML/JSX/template files — even if they only say something casual like 'does this page look right?', 'find anything weird on this page', or 'anything off about my landing page?'."
+description: "Analyze a website page's UI for obvious oddities: the same information repeated multiple times (a phone number shown three times in the header, a '24/7' badge in two places, a bullet list restating the paragraph above it), duplicated or near-duplicate copy and sections, stray/orphaned text near CTAs, copy that doesn't match the business or section subject, placeholder text, overcrowded heroes, misaligned elements, and imagery that doesn't fit the business. Use this whenever the user asks to check, audit, review, sanity-check, QA, or 'look over' a web page, landing page, or UI — whether they give a live URL, a localhost/dev-server URL, a screenshot, or HTML/JSX/template files — even if they only say something casual like 'does this page look right?', 'find anything weird on this page', or 'anything off about my landing page?'. One page at a time: for a multi-step flow use ux-audit, for a whole-site crawl website-audit, for whether the page persuades conversion-audit."
 ---
 
 # UI Oddity Scan
@@ -44,7 +44,7 @@ python3 scripts/capture_page.py "https://example.com/pricing" --outdir capture/
 
 This produces `page.png` (full-page screenshot) and `page.json` (text blocks with bounding boxes, CTA inventory, precomputed exact-duplicate pairs, repeated phone numbers, broken images, overflow elements). Read `page.json` and *look at* `page.png` with the Read tool — you need both.
 
-**B. Localhost / dev server / behind a login** — first ask: does your shell run on the same machine as the dev server? If yes (e.g. Claude Code running locally), just point `capture_page.py` at the localhost URL like any other URL. If your shell is in a cloud sandbox, it cannot reach the user's `localhost:3000` — instead drive a browser that runs *on the user's machine*: the Claude-in-Chrome tools (`mcp__claude-in-chrome__*`), or a locally installed browser MCP (e.g. `chrome-devtools`, `playwright-mcp`, `puppeteer`, `desktop-commander` running the capture script locally). Take a full-page screenshot and pull the page text. If no browser bridge is connected, ask the user to paste a screenshot + the page HTML. If the user can share the page's HTML file directly, that also works via input type D.
+**B. Localhost / dev server / behind a login** — first ask: does your shell run on the same machine as the dev server? If yes (e.g. Claude Code running locally), just point `capture_page.py` at the localhost URL like any other URL. If your shell is in a cloud sandbox, it cannot reach the user's `localhost:3000` — instead drive a browser that runs *on the user's machine*: the Claude-in-Chrome tools (`mcp__claude-in-chrome__*`), or a locally installed browser MCP (e.g. `chrome-devtools`, `playwright-mcp`, `puppeteer`, `desktop-commander` running the capture script locally). Take a full-page screenshot and pull the page text. If no browser bridge is connected, ask the user to paste a screenshot + the page HTML. If the user can share the page's HTML file directly, that also works via input type D. A page behind a login always needs the browser-bridge route (or a pasted screenshot): `capture_page.py` opens a clean, signed-out browser and would only capture the login screen.
 
 **C. Screenshot only** — analyze the image visually. You can catch nearly everything in scope this way: repetition, restatement, placement, alignment, imagery, density, tone.
 
@@ -84,7 +84,7 @@ Prune hard, but prune the right things. The same primary CTA repeating once per 
 
 ## Step 6 — Build the report (section-by-section HTML)
 
-The deliverable is a single self-contained HTML review organized **section by section down the page** — each section card shows a screenshot crop of just that region with numbered severity pins overlaid, and the numbered notes (with a one-line structural Fix each) directly beneath. Never ship one enormous full-page screenshot, and never ship a wall of text without pictures. Write a `findings.json` and run the bundled builder:
+The deliverable is a single self-contained HTML review organized **section by section down the page** — each section card shows a screenshot crop of just that region with numbered severity pins overlaid, and the numbered notes (with a one-line structural Fix each) directly beneath. Never ship one enormous full-page screenshot, and never ship a wall of text without pictures. Write a `findings.json` and run the bundled builder (it needs Pillow: `pip install pillow`):
 
 ```bash
 python3 scripts/build_report.py capture/page.png findings.json
@@ -95,7 +95,7 @@ The full schema is in the script's docstring. The shape:
 ```json
 {
   "meta": {
-    "business": "OnSite Garage Doors", "source": "URL or file", "date": "YYYY-MM-DD",
+    "business": "Maple Street Garage Doors", "source": "URL or file", "date": "YYYY-MM-DD",
     "subject": "inferred business + primary visitor action from Step 1",
     "pattern_intro": "1-2 sentences naming the pattern behind most findings",
     "repeats": [{"count": "7x", "message": "Phone number", "where": "top bar, header, hero button, footer"}],
@@ -127,4 +127,4 @@ The builder writes `crops/<section>.png` — view at least one with the Read too
 
 The builder names the file `ui-review-<business>-<date>.html` automatically — keep that convention. Never deliver a file called `report.html`, `review.html`, or `output.html`: the name should tell the user what it is when they find it in a folder next week.
 
-Send the file to the user explicitly — use the file-delivery tool if this environment has one (e.g. SendUserFile / present_files); in a local CLI, give the absolute path and offer to open it. Never leave the report sitting in a working directory unmentioned: producing it is not delivering it. Keep the accompanying chat message to a one-line summary — the report speaks for itself. If the user asks for markdown instead, mirror the same structure in a .md file.
+Send the file to the user explicitly — use the file-delivery tool if this environment has one (e.g. SendUserFile / present_files); in a local CLI, give the absolute path and offer to open it. Never leave the report sitting in a working directory unmentioned: producing it is not delivering it. Keep the accompanying chat message to a one-line summary — the report speaks for itself. If the user asks for markdown instead, mirror the same structure in a .md file. Do the same when there is no screenshot file on disk for the builder to crop (some browser tools only show the page in the conversation), and say the crops are missing.

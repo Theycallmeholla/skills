@@ -87,7 +87,7 @@ The **repeats table** is the headline: every message said more than once, how ma
 | **Evidence** | `page.png` (full-page screenshot) and `page.json` (text boxes, buttons, exact duplicates, repeated phone numbers, broken images, overflow) |
 | **Rule it lives by** | One fact, one home per screenful. Fixes are structural, never rewording |
 | **Never reports** | Link QA, SEO, WCAG audits, mobile guesses from desktop captures, copy rewrites, conversion strategy |
-| **Ships with** | `scripts/capture_page.py`, `build_report.py`, `annotate.py` (full-page overview, only on request), `references/checks.md` |
+| **Ships with** | `scripts/capture_page.py`, `build_report.py`, `annotate.py` (full-page overview, only on request), `references/checks.md`. The scripts need Python with Playwright (capture) and Pillow (report) |
 
 ## Plays well with
 

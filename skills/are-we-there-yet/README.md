@@ -73,7 +73,7 @@ None
 Download one CSV from the invoices page and check the columns. Who: agent
 
 **8. Closeout criteria**
-- [ ] Button downloads a CSV with the tax column: Unverified
+- [ ] Button downloads a CSV with the tax column: Unverified (nobody has downloaded one yet)
 ```
 
 <sub>Fictional session. The real template also covers the full Decisions block (question, why it's your call, options, recommendation, what's blocked).</sub>

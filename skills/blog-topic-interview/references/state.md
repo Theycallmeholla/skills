@@ -44,9 +44,9 @@ Read on every invocation, so it stays small. It holds identity plus exactly two 
   "version": 1,
   "clients": [
     {
-      "slug": "cursive-media",
-      "name": "Cursive Media",
-      "domain": "cursivemedia.com",
+      "slug": "lantern-media",
+      "name": "Lantern Media",
+      "domain": "lanternmedia.example",
       "brandProfile": "complete",
       "bankEntries": 14,
       "updated": "2026-08-01"
@@ -55,7 +55,7 @@ Read on every invocation, so it stays small. It holds identity plus exactly two 
   "posts": [
     {
       "slug": "local-seo-location-pages",
-      "client": "cursive-media",
+      "client": "lantern-media",
       "title": "How to Build Location Pages That Do Not Look Mass-Produced",
       "primaryKeyword": "local seo location pages",
       "intent": "informational",
@@ -63,7 +63,7 @@ Read on every invocation, so it stays small. It holds identity plus exactly two 
       "cluster": "local-seo",
       "clusterRole": "hub",
       "currentVersion": 3,
-      "url": "https://cursivemedia.com/blog/local-seo-location-pages",
+      "url": "https://lanternmedia.example/blog/local-seo-location-pages",
       "publishedAt": "2026-02-14",
       "openFindings": 0,
       "staleClaims": 2,
@@ -127,10 +127,10 @@ Prose, not JSON — it carries voice, and voice does not survive being broken in
 
 ```markdown
 ---
-client: cursive-media
-name: Cursive Media
-domain: cursivemedia.com
-sitemap: https://cursivemedia.com/sitemap.xml
+client: lantern-media
+name: Lantern Media
+domain: lanternmedia.example
+sitemap: https://lanternmedia.example/sitemap.xml
 updated: 2026-08-01
 source: interview | import | both
 taxonomy:
@@ -255,8 +255,8 @@ Optional. Written only by `brand learn`, read only by `review`. Absent for most 
   "learnedOn": "2026-08-07",
   "relearnAfter": "2027-08-07",
   "sampleCount": 8,
-  "sampleUrls": ["https://cursivemedia.com/blog/..."],
-  "confirmedHumanBy": "holliday, 2026-08-07",
+  "sampleUrls": ["https://lanternmedia.example/blog/..."],
+  "confirmedHumanBy": "jordan, 2026-08-07",
   "calibrated": {
     "em_dashes_per_1000_flag_above": 5.2,
     "bold_per_1000_flag_above": 11.0
@@ -288,7 +288,7 @@ Versioned and append-only, like drafts. `refresh` writes v(N+1) and diffs it aga
 ```yaml
 ---
 post: local-seo-location-pages
-client: cursive-media
+client: lantern-media
 version: 1
 researchedOn: 2026-08-07
 borrowedFrom: null          # a sibling post's research file, or null
@@ -362,7 +362,7 @@ businessPurpose:
 {
   "version": 1,
   "slug": "local-seo-location-pages",
-  "client": "cursive-media",
+  "client": "lantern-media",
   "status": "drafted",
   "primaryKeyword": "local seo location pages",
   "intent": "informational",

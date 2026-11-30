@@ -155,3 +155,5 @@ Reply: "Sounds like you want a coverage assessment first. The test-assessment sk
 The user wants both ("assess and then suggest"):
 
 Run test-assessment first, then offer suggestions for the top findings. Don't try to do both simultaneously — finish the assessment, present the report, then ask which findings to suggest cases for.
+
+If the test-assessment skill isn't installed, say so in either case above and ask for a specific file or module to suggest cases for.

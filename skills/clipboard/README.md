@@ -44,7 +44,7 @@ flowchart LR
 
 ## What you get
 
-One line, never a repeat of the message:
+One line, never a repeat of the message. When the conversation says where the message goes, the line names that too:
 
 ```text
 Copied: the email to Sam (plain + rich).
@@ -52,7 +52,7 @@ Copied: the email to Sam (plain + rich).
 ```
 
 - **Script failed:** the exact error, then the plain version in one fenced block to grab with `/copy`.
-- **No Mac clipboard here** (Cowork or a cloud session): the plain version in a fenced block, with a note to use the copy button.
+- **No Mac clipboard here** (Windows, Linux, Cowork or a cloud session): the plain version in a fenced block, with a note to use the copy button.
 
 <sub>The recipient and subject are fictional.</sub>
 
@@ -62,8 +62,8 @@ Copied: the email to Sam (plain + rich).
 |---|---|
 | **Input** | The most recent draft, or the one you name |
 | **Output** | The message on the clipboard, checked by reading it back |
-| **Never** | Rewords, tightens, or writes a message just to have something to copy |
-| **Runs on** | macOS (uses the Mac clipboard). In a remote session, the copy lands on the computer running the session, not your phone |
+| **Never** | Rewords, tightens, copies a draft it knows is out of date, or writes a message just to have something to copy |
+| **Runs on** | macOS only (uses the Mac clipboard). Anywhere else it shows the cleaned-up message in one block to copy by hand. In a remote session, the copy lands on the computer running the session, not your phone |
 | **Ships with** | `SKILL.md`, `scripts/clip.sh`, `scripts/clip.js` |
 
 ## Plays well with

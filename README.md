@@ -93,12 +93,14 @@ flowchart LR
         SS[secret-shopper]
         OSA[open-saysai]
         SLS[slop-scan]
+        ED[email-deliverability]
     end
 
     subgraph DOC["📚 Documentation"]
         TE[teach]
         EL[eli5-features]
         WG[walkthrough-gif]
+        RC[repo-changelog]
     end
 
     subgraph CONT["✍️ Content"]
@@ -117,6 +119,10 @@ flowchart LR
         CX[cross-exam]
         AS[agent-smiths]
         CWX[cowork-with-codex]
+        TOR[team-of-rivals]
+        AWTY[are-we-there-yet]
+        OW[overwhelmed]
+        CB[clipboard]
     end
 
     WB -->|ticket type| HS
@@ -144,6 +150,7 @@ flowchart LR
 
     WB -->|snapshot plan| AS
     HO -->|handoff doc| AS
+    EA -.lost, not just long.-> OW
 
     classDef disc fill:#f3e8ff,stroke:#7c3aed,color:#111
     classDef code fill:#e0f2fe,stroke:#0369a1,color:#111
@@ -153,10 +160,10 @@ flowchart LR
     classDef meta fill:#e5e7eb,stroke:#374151,color:#111
     class SW,HS,NK,CC,WB,WBH,WWBD disc
     class CA,TA,TS,PI code
-    class WA,UX1,UO,CV,GS,FE,CS,SS,OSA,SLS ux
-    class TE,EL,WG doc
+    class WA,UX1,UO,CV,GS,FE,CS,SS,OSA,SLS,ED ux
+    class TE,EL,WG,RC doc
     class WLT,BTI,SEO,AID,CSB cont
-    class NS,GPP,HO,EA,CX,AS,CWX meta
+    class NS,GPP,HO,EA,CX,AS,CWX,TOR,AWTY,OW,CB meta
 ```
 
 Solid arrows are real handoffs: one skill produces an artifact another consumes. Dashed arrows are
@@ -170,16 +177,29 @@ documentation, scoring, or supersession relationships.
 
 ```bash
 git clone https://github.com/Theycallmeholla/skills.git
+mkdir -p ~/.claude/skills
 cp -R skills/skills/code-audit ~/.claude/skills/
 ```
+
+Start a new Claude Code session (or run `/reload-skills`) and the skill is available.
 
 **Claude Code: several skills**
 
 Clone the repo once and copy whichever skill folders you want into `~/.claude/skills/`.
 
-**Claude app (Cowork)**
+**Claude app (Cowork) or ChatGPT**
 
-Upload a skill folder directly.
+Build a ready-to-upload zip for one skill, then upload it where the app manages skills:
+
+```bash
+cd skills
+pip install pyyaml
+python3 scripts/build_skills.py --target claude --skill code-audit    # dist/claude/code-audit/skill.zip
+python3 scripts/build_skills.py --target chatgpt --skill code-audit   # dist/chatgpt/code-audit/skill.zip
+```
+
+Every skill builds for both. A few need a host feature to do their full job (a browser tool, a
+terminal, macOS); each skill's page says what it needs. Details: [CROSS_PLATFORM.md](CROSS_PLATFORM.md).
 
 **Invoking a skill.** Most fire from natural language, since the `description` frontmatter is the
 trigger surface. Anything with a command-style name can also be called directly: `/teach payments`,
@@ -193,7 +213,7 @@ One line per skill. Each name opens the skill's page: what it does, what to say,
 
 ### Code quality & testing
 
-- [**code-audit**](skills/code-audit/): nine-phase whole-repo audit (security, quality, performance, dependencies, architecture, tests, docs) into a severity-ranked report with a 30/60/90 plan
+- [**code-audit**](skills/code-audit/): nine-phase whole-repo audit (security, quality, performance, dependencies, architecture, tests, docs) into a severity-ranked report with a 7/30/90-day plan
 - [**test-assessment**](skills/test-assessment/): audits an existing test suite: what's missing, what's weak, which gaps carry real risk, on a risk × coverage matrix
 - [**test-suggest**](skills/test-suggest/): turns one module or one assessment finding into a prioritized list of specific test cases, stopping short of writing code
 - [**prove-it**](skills/prove-it/): proves work actually shipped before you claim it did: seven layers from uncommitted code to the analytics event, each ending PASS, FAIL or UNVERIFIED
@@ -283,7 +303,7 @@ plan (pasted, file, whiteboard snapshot, or handoff doc)
 **Inherit or evaluate a codebase**
 
 ```
-code-audit       →  findings report + 30/60/90 plan
+code-audit       →  findings report + 7/30/90-day plan
 test-assessment  →  risk × coverage matrix  →  test-suggest (top gaps)  →  you write the tests
 ```
 
@@ -302,7 +322,7 @@ website-audit (QA mode)
 
 ```
 who-let-the-blogs-out:
-  brand → plan → interview → verify → brief → write ⇒ review → revise ⇒ review → publish
+  brand → plan → interview → brief → verify → write ⇒ review → revise ⇒ review → publish
                                                 │
                                                 └ images (asset plan, any time after a draft)
 
@@ -334,17 +354,29 @@ nick-saban:  gameplan → work → watch-film → check-playbook → adjust / dr
 
 ```
 .
-├── .github/workflows/validate.yml   # CI: validator, secret scan, shellcheck, swipe-deck tests
+├── .github/workflows/
+│   ├── validate.yml                 # CI: validators, package builds, secret scan, shellcheck, swipe-deck tests
+│   └── skill-cards.yml              # builds the trading cards after a merge to main
 ├── .publish-denylist                # hard block: skills that must never land here
-├── scripts/validate_skills.py       # the spec validator CI runs
+├── shared-files.yaml                # files one skill owns and others carry copies of
+├── platforms/compatibility.yaml     # which skills need a ChatGPT adaptation
+├── scripts/
+│   ├── validate_skills.py           # the spec validator CI runs
+│   ├── validate_cross_platform.py   # checks the platform declarations
+│   ├── build_skills.py              # builds the Claude and ChatGPT zips into dist/
+│   ├── sync_shared.py               # refreshes the copies listed in shared-files.yaml
+│   └── build_skill_cards.py         # builds the cards under docs/media/
+├── docs/media/<skill-name>/         # card art and example images for each skill's page
 ├── skills/
 │   └── <skill-name>/
 │       ├── SKILL.md                 # required: YAML frontmatter + instructions
+│       ├── README.md                # the skill's page on GitHub (not loaded by the skill)
 │       ├── references/              # loaded on demand, not up front
 │       ├── assets/                  # templates and report skeletons
 │       ├── scripts/                 # deterministic work (shell / Python / Node)
 │       ├── evals/                   # scenario tests (nick-saban)
 │       └── tests/                   # runtime regression suites (swipe-deck)
+├── CROSS_PLATFORM.md                # how the Claude and ChatGPT builds work
 ├── LICENSE
 └── README.md                        # the index CI checks against skills/
 ```
@@ -376,8 +408,8 @@ Only six keys are allowed. Anything else fails the build.
 ### Body rules
 
 The `SKILL.md` body must stay under 500 lines (warns above 400). Push depth into `references/` and
-load it on demand. That is the single most common shape in this repo, and the reason a 74-line
-router like `who-let-the-blogs-out` can carry twenty reference files.
+load it on demand. That is the single most common shape in this repo, and the reason a short
+router like `who-let-the-blogs-out` can carry two dozen reference files.
 
 Every `scripts/…`, `references/…`, or `assets/…` path written in backticks in the body must actually
 exist. The validator resolves them, so a renamed file fails CI instead of failing silently at
@@ -411,7 +443,9 @@ yours to [Skill index](#skill-index) under the right `###` category.
 
 | Step | What it enforces |
 |---|---|
-| Spec validator | Frontmatter keys, name/folder match, description and body limits, referenced-file existence, denylist, README index |
+| Spec validator | Frontmatter keys, name/folder match, description and body limits, referenced-file existence, denylist, README index, shared-file copies in sync |
+| Card build | Every skill's `card.json` builds into a card without error |
+| Cross-platform checks | The platform declarations are valid, and every skill builds as both a Claude and a ChatGPT package |
 | Secret scan | Fails on `sk-ant-…`, `ghp_…`, `xox[baprs]-…`, `AIza…`, and PEM private key headers anywhere under `skills/` |
 | Shellcheck | Every `.sh` under `skills/` and `scripts/`, at `-S warning` |
 

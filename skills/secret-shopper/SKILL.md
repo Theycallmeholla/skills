@@ -179,4 +179,4 @@ I thought it was… / for… / I'd tap… → Reality: [right or wrong, one line
 [Top 3–5 fixes, one line each, pointing to moment numbers — only for things the shopper actually hit. Smallest fix first: remove, merge, rename, reorder, clarify; new UI last.]
 ```
 
-The Builder notes are the only place the shopper steps out of character. If the user wants more than that — an expert audit with heuristics and severity scoring, a pinned element-by-element page review, or persuasion and CTA strategy — hand off to ux-audit, ui-oddity-scan, or conversion-audit.
+The Builder notes are the only place the shopper steps out of character. If the user wants more than that — an expert audit with heuristics and severity scoring, a pinned element-by-element page review, or persuasion and CTA strategy — hand off to ux-audit, ui-oddity-scan, or conversion-audit if that skill is installed; if it isn't, say that's a different kind of review than this run.

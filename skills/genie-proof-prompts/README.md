@@ -55,7 +55,7 @@ Three things, in this order:
 
 1. **The genie-proofed prompt**, in a code block ready to copy
 2. **Loopholes closed**: what the genie *would have done* with the original, made vivid
-3. **Remaining judgment calls**: every guess it made (length, audience, tone), flagged so you can correct it
+3. **Remaining judgment calls**: every guess it made (length, audience, tone), flagged in plain words so you can correct it
 
 A casual prompt gets the compressed form:
 

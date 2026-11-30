@@ -100,7 +100,7 @@ In PROSPECT mode, add a `## Proposal framing` section — each top gap restated 
 
 ## gap_packet output
 
-Alongside the report, always emit `gap_packet.json` so other skills and swarm agents can consume the results. The packet is a **work list, not a snapshot** — it carries status so "what's left?" is answerable by reading the file, never by re-investigating the repo.
+Alongside the report, always emit `gap_packet.json` so other skills and agents can consume the results. Write it at the root of the scanned repo (or the working directory when the target is a live app or site), tell the user the path, and look in the same place for an existing packet on later runs. The packet is a **work list, not a snapshot** — it carries status so "what's left?" is answerable by reading the file, never by re-investigating the repo.
 
 ```json
 {
@@ -200,6 +200,7 @@ Bump `last_rechecked_at`. Write the packet back — recheck always persists, or 
 - Never critiques the usability of what exists → ux-audit
 - Never evaluates persuasion or conversion of existing pages → conversion-audit
 - Never proposes productizing existing internal assets → that's opportunity-mining (WWBD), a different question
+- Never assumes code-audit, ux-audit, conversion-audit or what-would-bezos-do is installed — they are separate skills. If one isn't, name the kind of review in plain words in the handoffs ("a code audit", "a UX review")
 - Never recommends features with no evidence anchor ("add AI", "add a mobile app") — if the map doesn't imply it, it doesn't ship in the report
 - Never answers "what's left?" by re-investigating the repo when a packet exists → read the packet's `status` fields
 - Never ends a report without `## Start here` — a list with no first move is an unfinished report

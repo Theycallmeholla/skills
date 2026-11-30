@@ -36,7 +36,7 @@ What to draft:
 
 ## Phase 3: Write on approval
 
-Once approved, write every file, then assemble a baseline `audits/001.json` — not from a real detection pass (there's nothing to find yet in a freshly-scaffolded repo, by construction), but as the record format's first entry. Use `scripts/merge_pass.py` with an empty raw-findings array and **`--pass-type scaffold`**, then `scripts/build_registry.py`, rather than hand-writing pass 1 differently from every pass after it.
+Once approved, write every file, then assemble a baseline `audits/001.json` — not from a real detection pass (there's nothing to find yet in a freshly-scaffolded repo, by construction), but as the record format's first entry. Use `scripts/merge_pass.py` with an empty raw-findings array (`--raw-findings` pointing at a temp file containing `[]`), `--categories-scanned ""` (the flag is required; nothing was scanned) and **`--pass-type scaffold`**, then `scripts/build_registry.py`, rather than hand-writing pass 1 differently from every pass after it.
 
 `--pass-type scaffold` is what stops this record from claiming a score of 100. An empty findings list here means "nothing was looked for," which is not the same fact as "nothing is wrong" — and a metric where the best possible number also means *unexamined* is a metric that has to be explained away every time someone reads it. The record scores `null` with `status: "unassessed"` instead. Report it that way in the output; never round it up to a number.
 

@@ -32,7 +32,7 @@ Everything in `interview.md` applies as written: at most three questions at a ti
 
 **Settle two slugs first**, lowercase and hyphenated, and show both in your first message, ahead of the first batch of questions. A slug confirmation doesn't count toward the three-question limit.
 
-- **Client slug** from the business name: `Cursive Media` → `cursive-media`. Use the domain only when there's no name. It appears in every path and is never renamed.
+- **Client slug** from the business name: `Lantern Media` → `lantern-media`. Use the domain only when there's no name. It appears in every path and is never renamed.
 - **Post slug** from the topic: short, no stop words, `how-often-pressure-wash-driveway`. Normally `plan` reserves this; here you do.
 
 Create the tree once the slugs are confirmed:
@@ -62,7 +62,7 @@ In the closing report, add one line saying the brand profile is empty and that w
 The shared files mention other who-let-the-blogs-out commands. Where one says to hand off to a command this skill doesn't have, stop and name the next step. Don't improvise it.
 
 - `brief` and `write` → the `seo-blog-writer` skill runs both, or who-let-the-blogs-out when the user is working in it.
-- `brand`, `plan`, `verify`, `images`, `review`, `revise`, `publish`, `refresh`, `export` → only in who-let-the-blogs-out.
+- `brand`, `plan`, `intake`, `autopilot`, `verify`, `images`, `review`, `revise`, `publish`, `refresh`, `export` → only in who-let-the-blogs-out.
 
 ## Hand off
 

@@ -12,7 +12,7 @@ NEVER deliver this as "report.html"/"review.html" — the name should identify t
 findings.json:
 {
   "meta": {
-    "business": "OnSite Garage Doors",          // used in the H1 and the file name
+    "business": "Maple Street Garage Doors",    // used in the H1 and the file name
     "source":  "https://... or file name",
     "date":    "2026-07-18",
     "subject": "Local garage-door repair company; primary action: call now",

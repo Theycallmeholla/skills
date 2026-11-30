@@ -35,8 +35,8 @@ Allow: /public
 check('specific user-agent group wins wildcard group', probe.robots_decision(ua_robots, 'Mozilla compatible OAI-SearchBot/1.0', 'https://example.com/private')['allowed'] is True)
 
 parser = probe.PageParser()
-parser.feed('<h1><span>Sites that sell.</span><span>Software that ships.</span></h1>')
-check('heading text keeps word boundary', parser.headings[0]['text'] == 'Sites that sell. Software that ships.')
+parser.feed('<h1><span>First sentence.</span><span>Second sentence.</span></h1>')
+check('heading text keeps word boundary', parser.headings[0]['text'] == 'First sentence. Second sentence.')
 
 text, charset = probe.safe_decode('hello'.encode(), 'not-a-real-charset')
 check('invalid charset falls back safely', text == 'hello' and charset in {'utf-8', 'windows-1252', 'utf-8-replace'})

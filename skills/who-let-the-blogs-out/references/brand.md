@@ -22,7 +22,7 @@ This is the only command permitted to create `.blog/`. `intake` may trigger it o
 
 ## Phase 1 — Locate or initialize
 
-Settle the slug first. It is lowercase and hyphenated, derived from the domain or the business name — `cursivemedia.com` → `cursive-media`. It appears in every path this system will ever write for this client and is never renamed, so decide it deliberately and show it to the user before writing anything.
+Settle the slug first. It is lowercase and hyphenated, derived from the domain or the business name — `lanternmedia.example` → `lantern-media`. It appears in every path this system will ever write for this client and is never renamed, so decide it deliberately and show it to the user before writing anything.
 
 Read `.blog/registry.json`. Three cases:
 

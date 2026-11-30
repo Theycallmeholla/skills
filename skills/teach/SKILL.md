@@ -130,7 +130,7 @@ If a developer needs to add to or modify this feature, what do they need to know
 ## Tone & Depth
 
 - Write for a mid-level developer who is unfamiliar with this part of the codebase
-- Assume they know TypeScript/Node/React/SQL — don't over-explain language basics
+- Assume they know the codebase's own language and stack (TypeScript/Node/React/SQL in the examples here) — don't over-explain language basics
 - Be specific and concrete. "This calls `chargeCard()` in `src/lib/stripe.ts`" is better than
   "This calls the payment function"
 - Flag anything surprising, non-obvious, or that has caused bugs before (if visible in comments/git blame)
@@ -162,6 +162,7 @@ Use grep, find, and directory tree inspection to locate relevant code.
 
 If the request is for end-user or customer-facing help docs ("explain this to a customer", "write a help
 article for X"), route to the `eli5-features` skill instead — this skill's output is developer-facing.
+If that skill isn't installed, say this one only writes developer docs and ask whether they still want one.
 
 ---
 

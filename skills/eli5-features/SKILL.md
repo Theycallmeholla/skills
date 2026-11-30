@@ -13,7 +13,7 @@ Generate plain-language, end-user feature documentation by reading the code that
 **Does:** Read the source of a feature, figure out what the feature actually *does for a user*, learn the product's UI terminology from the codebase, and produce a help-doc-shaped markdown file written in friendly plain language with mild personality.
 
 **Does not:**
-- Write developer/technical docs (use the `teach` skill).
+- Write developer/technical docs (use the `teach` skill, if it's installed).
 - Write release notes or marketing announcements.
 - Generate fake screenshots — instead, call out where screenshots would help so the user can drop real ones in later.
 - Use jargon. No "endpoint," "schema," "API," "actor," "DTO."
@@ -158,7 +158,7 @@ If `scripts/init_style_guide.sh` can't run, write the style guide directly using
 
 ## Redirects
 
-User asks for developer docs → "This skill writes for end users. For technical docs aimed at engineers reading the codebase, the `teach` skill is the right tool."
+User asks for developer docs → "This skill writes for end users. For technical docs aimed at engineers reading the codebase, the `teach` skill is the right tool." (If `teach` isn't installed, drop that pointer and just say this skill writes for end users.)
 
 User asks for release notes / announcements → "This skill produces reference docs users land on later. For announcements ('we just shipped X, here's why you'd care'), that's a different shape — want me to draft one anyway, or just produce the help doc?"
 

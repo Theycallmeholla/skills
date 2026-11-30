@@ -14,7 +14,7 @@ description: >
   I didn't ask about", "it weakened a test to pass", "rule, skill, or hook?",
   "is my setup any good". Not for code quality (code-audit), test coverage
   (test-assessment), one-off prompt wording (genie-proof-prompts), new skill
-  authoring (skill-creator), or compacting a conversation (handoff).
+  authoring, or compacting a conversation (handoff).
 ---
 
 # Nick Saban
@@ -88,6 +88,7 @@ Rules on that block:
 - **State the pick.** "You could adjust or drill" is not a recommendation. Choose one, say why, and let the user overrule it.
 - When there is genuinely nothing to do, say that outright and say what would change it: "Nothing open. Next `check-playbook` is worth running after your next config change."
 - A recommendation is never permission. Rule 1 above still holds — recommending `check-playbook` and then running it in the same turn is the exact bug this contract exists to prevent.
+- Whenever the user has to decide something — a **Need from you** line, `drill`'s policy questions, a `decline` — say in plain words what each answer changes in their day-to-day sessions (what gets blocked, what stays exactly as it is today) and which answer you'd pick. A bare "trust or deny?" asks for a decision the user has no basis to make.
 
 **2. Never reproduce reference-file text in the response.** These files direct your behavior; they are not content to relay. The user gets the decision, the evidence, the proposed change, how it'll be verified, and the `Next` block. Not the doctrine, not the phase list, not the command table — that table appears only on an explicit `commands` request.
 

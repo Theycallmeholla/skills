@@ -76,7 +76,7 @@ Then one step per turn: exactly where to go, what to click, and what you'll see 
 | **Input** | "I'm lost" or "I don't understand", optionally with the stuck part |
 | **Output** | A short reset, then one step per turn until the task is done |
 | **Per turn** | About 80 words |
-| **Ends** | When the task is done or you say "I'm good", with one line on what's now true and any parked items |
+| **Ends** | When the task is done or you say "I'm good", with one line on what's now true, any parked items, and whether the chat is safe to close |
 | **Checking rules** | Unchanged: "done" still means verified |
 | **Ships with** | `SKILL.md` only |
 

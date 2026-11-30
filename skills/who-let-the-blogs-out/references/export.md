@@ -81,7 +81,7 @@ Register the post the way the existing ones are registered — same file, same p
 
 Run the cheapest check the site has: a type check, a lint, a content-schema validation, or a build of that one page. Say plainly if the file shipped unchecked.
 
-## Worked example — new-cursive-site
+## Worked example — a typed-object Next.js site
 
 A front-end-only Next.js site. Posts are `Article` objects in `lib/posts/<slug>.ts`, imported and listed newest-first in `lib/blog.ts`.
 
@@ -92,4 +92,4 @@ A front-end-only Next.js site. Posts are `Article` objects in `lib/posts/<slug>.
 
 ## Output
 
-Files written, the link downgrades, anything the site's format couldn't carry (a hero caption, say), whether the check ran, then the two remaining steps: deploy, then `publish <slug>` with the live URL. Status stays untouched — a post isn't published until publish records a URL that resolves.
+Files written, the link downgrades, anything the site's format couldn't carry (a hero caption, say), whether the check ran, then the two remaining steps: deploy, then `publish <slug>` with the live URL — and say in the same line that `publish` only records the live post and sets its re-check dates; it puts nothing live. Status stays untouched — a post isn't published until publish records a URL that resolves.

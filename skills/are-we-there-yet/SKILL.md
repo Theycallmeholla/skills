@@ -1,6 +1,6 @@
 ---
 name: are-we-there-yet
-description: "Session checkpoint: checks the work still serves the original goal, sorts verified vs reported progress, flags drift and loops, names user decisions, next step and closeout. Reports only."
+description: "Session checkpoint: checks the work still serves the original goal, sorts verified vs reported progress, flags drift and loops, names user decisions, next step and closeout. Reports only. Use when the user types /are-we-there-yet, or asks for a checkpoint on the session: \"are we there yet\", \"are we on track\", \"are we going in circles\", \"are we drifting\", \"is this scope creep\". Not for an everyday \"what's left?\" or \"what's next?\"; just answer those."
 ---
 
 # Are We There Yet
@@ -99,7 +99,7 @@ Give one or two of the strongest challenges, not a pile of nitpicks. If nothing 
 Only list what the user must decide: scope, priorities, tradeoffs with business or taste consequences, accepting a risk, ambiguous requirements, and anything irreversible. Leave out anything the agent can settle by just doing the work.
 
 For each decision, give:
-- **Question:** one line.
+- **Question:** one line, answerable as written: name the thing in plain words and say what it is for. No ticket numbers, labels or shorthand the user hasn't used themselves.
 - **Why it's your call:** one line.
 - **Options:** two or three at most, each with its tradeoff. Put the recommended one first.
 - **Recommendation:** which option, and why.
@@ -111,7 +111,7 @@ For each decision, give:
 
 **Next action:** name one concrete step and who does it (the agent or the user). If a decision blocks progress, the decision is the next action.
 
-**Closeout criteria:** a short checklist of testable conditions taken from the objective and any authorized changes. Mark each one Met (verified), Not met, or Unverified. Don't add criteria the user never asked for.
+**Closeout criteria:** a short checklist of testable conditions taken from the objective and any authorized changes. Mark each one Met (verified), Not met, or Unverified. For Not met or Unverified, add a few words on what is missing or what would prove it. Don't add criteria the user never asked for.
 
 Use **Ready to close** only when every criterion is met *and* verified.
 
@@ -165,7 +165,7 @@ Pushback: [only if warranted, aimed at the user or the agent, with evidence]
 [One step]. Who: [agent / you]
 
 **8. Closeout criteria**
-- [ ] [criterion]: [Met / Not met / Unverified]
+- [ ] [criterion]: [Met / Not met / Unverified] ([what is missing or what would prove it, unless Met])
 ```
 
 ---

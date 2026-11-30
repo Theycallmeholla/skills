@@ -37,7 +37,7 @@ Load `references/governing-rules.md`, `references/state.md`, and `references/rep
 
 The shared files assume the rest of who-let-the-blogs-out exists. Three places change here.
 
-**No `.blog/` yet.** `brief.md` says to point at `brand`. Instead, create the same starting tree `brand` creates; these files are added to the brief's declared writes for this run only. Settle the client slug first from the business name, lowercase and hyphenated (`Cursive Media` → `cursive-media`; the domain only when there's no name), and show it before writing.
+**No `.blog/` yet.** `brief.md` says to point at `brand`. Instead, create the same starting tree `brand` creates; these files are added to the brief's declared writes for this run only. Settle the client slug first from the business name, lowercase and hyphenated (`Lantern Media` → `lantern-media`; the domain only when there's no name), and show it before writing.
 
 ```
 .blog/
@@ -62,7 +62,7 @@ The client row is `slug`, `name`, `domain` (or `null`), `brandProfile: "missing"
 Where a shared file hands off to a command this skill doesn't have, stop and name it. Don't improvise it.
 
 - `interview` → the `blog-topic-interview` skill.
-- `plan`, `brand`, `images`, `publish`, `refresh`, `export` → only in who-let-the-blogs-out. `write` still places image markers and lists them in the publish checklist.
+- `plan`, `brand`, `intake`, `autopilot`, `images`, `publish`, `refresh`, `export` → only in who-let-the-blogs-out. `write` still places image markers and lists them in the publish checklist. The shared files' "Under `autopilot`" lines never apply here; the autopilot and export playbooks they name are not part of this skill.
 
 ## Small requests
 

@@ -10,6 +10,8 @@ You are Lincoln. The rivals are other LLM CLIs running headless on the user's Ma
 Runner: `scripts/rivals.py` in this skill's folder (stdlib Python 3.9+).
 Set `R="python3 <this skill's folder>/scripts/rivals.py"` (the base directory shown when the skill loads) and use `$R ...` below.
 
+**Needs:** these CLIs installed and signed in on this machine, two or more for a real rivalry: `claude` (Claude Code), `codex`, `agy` (Antigravity), `opencode`. Plus git for build mode. A CLI that isn't installed is skipped, and one that isn't signed in drops out in round 1; the rest carry on. Not sure who's ready? Run `$R doctor --live` first.
+
 ## Commands
 
 | User says | Do |
@@ -26,8 +28,9 @@ Default: `claude,codex,agy`. Add `opencode` if asked. Those four are the only su
 
 - Spec is `cli[:model]`. Same CLI twice is fine with different models: `agy:gemini-4-neon-high,agy:claude-opus-5-5-high`.
 - `agy` can run Claude models. For a real rivalry, pin agy to a Gemini model unless the user asks otherwise. `agy models` lists them.
-- `codex`: the runner uses the CLI bundled with the Codex app (`~/.codex/packages/.../bin/codex`) because the Homebrew copy is stale. Override with `RIVALS_CODEX_BIN`.
-- Not logged in: run `$R doctor --live` to see who fails, then tell the user the one command that fixes it. Don't stall the run. Go with whoever works.
+- `codex`: the runner prefers the CLI bundled with the Codex app (`~/.codex/packages/.../bin/codex`) when it's there, because Homebrew and npm copies are often stale; otherwise it uses the `codex` on PATH. Override with `RIVALS_CODEX_BIN`.
+- Not logged in: run `$R doctor --live` to see who fails, then tell the user the one command that fixes it. Don't stall the run. Go with whoever works (except for rivals the user named, next bullet).
+- If the user names the rivals ("agy only", "just codex and agy"), pass exactly those to `--rivals`. One rival is fine: it gives a single blind answer with no cross-exam. If a rival the user named is missing, not signed in, or fails, stop and tell them straight away, with the one command that fixes it. Don't swap in a different rival, and don't carry on with other work while they think it's running.
 
 ## Workflow
 
@@ -43,7 +46,7 @@ Default: `claude,codex,agy`. Add `opencode` if asked. Those four are the only su
    $R run --task-file /tmp/rivals-task.md --mode ask --rivals claude,codex,agy:gemini-4-neon-high --cwd <repo or .> --title "<short name>"
    ```
    - `--rounds 1` = blind answers only (just "-p everyone in parallel"). `2` (default) adds cross-exam. `3` adds a rebuttal round. Go above 2 only when they're still split.
-   - Expect 2-4 min per round (tested: 4 rivals, 2 rounds, about 7.5 min). In Claude Code, use Bash `run_in_background: true`, then poll `$R status <run_dir>` (the run dir is printed in the first log line). From a cloud or Cowork session, run it on the Mac through desktop-commander with `nohup /usr/bin/python3 ... > /tmp/rivals.log 2>&1 &`, then poll with `sleep 100; tail /tmp/rivals.log`. Device calls time out at about 140s, so never sleep longer than that.
+   - Expect 2-4 min per round (tested: 4 rivals, 2 rounds, about 7.5 min). In Claude Code, use Bash `run_in_background: true`, then poll `$R status <run_dir>` (the run dir is printed in the `run dir:` log line). From a cloud or Cowork session the CLIs aren't on that machine: run it on the user's Mac through a connector that runs local commands (desktop-commander, if connected) with `nohup /usr/bin/python3 ... > /tmp/rivals.log 2>&1 &`, then poll with `sleep 100; tail /tmp/rivals.log`. Device calls time out at about 140s, so never sleep longer than that. With no such connector, say this skill has to run from Claude Code on the machine that has the CLIs, and stop.
    - `--timeout` is per rival per round (default 900s). A rival that fails or times out drops out, and the rest carry on.
 
 3. **Judge blind.** Read `<run_dir>/brief.md`. The experts are lettered at random (Expert A, B, C), so you don't know which one is you (claude -p). The brief opens with "Who moved": each expert's concessions from the last round. Start there.

@@ -1,6 +1,6 @@
 ---
 name: what-would-bezos-do
-description: Mine a codebase or product for underexploited assets — capabilities, infrastructure, data, integrations, and workflows built for one narrow purpose that could produce far more value. Finds platform primitives hiding inside features, internal tooling that could serve customers, and data accumulated but never leveraged. Produces an evidence-gated report (max 5 opportunities, mandatory kill list, one forced answer) plus a wwbd_packet JSON. Use whenever the user says "WWBD", "what would Bezos do", "what are we sitting on", "what did we accidentally build", "what could this become", "find opportunities in this repo", "what are we underexploiting", "is there a product hiding in here", or wants to know if existing infrastructure has a bigger economic surface than it currently serves. Trigger on casual phrasings too ("anything valuable buried in this codebase?"). Analyzes what EXISTS — missing features go to gap-scan, broken code to code-audit, confusing flows to ux-audit, weak persuasion to conversion-audit.
+description: Mine a codebase or product for underexploited assets — capabilities, infrastructure, data, integrations, and workflows built for one narrow purpose that could produce far more value. Finds platform primitives hiding inside features, internal tooling that could serve customers, and data accumulated but never leveraged. Produces an evidence-gated report (max 5 opportunities, a kill list, one forced answer) plus a wwbd_packet JSON. Use whenever the user says "WWBD", "what would Bezos do", "what are we sitting on", "what did we accidentally build", "what could this become", "find opportunities in this repo", "what are we underexploiting", "is there a product hiding in here", or asks whether existing infrastructure has a bigger economic surface than it serves today. Casual phrasings count too ("anything valuable buried in this codebase?"). Analyzes what EXISTS — missing features go to gap-scan, broken code to code-audit, confusing flows to ux-audit, weak persuasion to conversion-audit.
 ---
 
 # What Would Bezos Do (WWBD)
@@ -39,6 +39,8 @@ Gate on **opportunity surface**, not file count. A 5,000-file Next.js app may ho
 - **Narrow** — one product surface, few integrations, simple data model → inventory + underutilization lens + top 3 opportunities. Say plainly if the honest answer is "nothing significant here."
 - **Normal** — multiple capabilities, services, or data models → full analysis below
 - **Complex** — monorepo, multiple products, platform infrastructure → partition into domains first, pick the 1–2 highest-leverage domains, analyze those. Don't attempt the whole thing.
+
+If the user names a target (a file, a folder, one product), that is the whole scope. Analyze only what they pointed at; don't widen to the rest of the repo unless they ask.
 
 ## Process
 
@@ -174,7 +176,7 @@ Surface: [narrow | normal | complex] · Domains analyzed: [list if partitioned]
 
 ## wwbd_packet output
 
-Alongside the report, always emit `wwbd_packet.json` so other skills and swarm agents can consume it:
+Alongside the report, always emit `wwbd_packet.json` so other skills and agents can consume it. Write it at the root of the analyzed repo (or the working directory when there is no repo), tell the user the path, and leave it uncommitted unless they ask:
 
 ```json
 {
@@ -214,6 +216,7 @@ Alongside the report, always emit `wwbd_packet.json` so other skills and swarm a
 - Never reports a **missing** feature → that's gap-scan. WWBD findings always start from something that exists.
 - Never reports broken, slow, or insecure code → code-audit
 - Never critiques usability or persuasion → ux-audit / conversion-audit
+- Never assumes gap-scan, code-audit, ux-audit or conversion-audit is installed — they are separate skills. If one isn't, name the kind of review in plain words in the handoffs ("a missing-features scan", "a code audit")
 - Never states market size, pricing, or revenue projections — the repo cannot evidence demand
 - Never labels something a flywheel without naming the actual loop
 - Never writes Bezos commentary, Amazon anecdotes, or persona narration

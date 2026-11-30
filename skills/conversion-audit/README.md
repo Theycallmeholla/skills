@@ -103,7 +103,7 @@ Each one returns the same fields: `first_impression`, `would_do_next`, `bail_poi
 
 ## Not for
 
-Flow usability and friction (use [ux-audit](../ux-audit/)) or visual and aesthetic quality (the SKILL.md points to the impeccable critique and audit skills, which aren't in this repo). The output is a verdict and a list of moves, not a redesign.
+Flow usability and friction (use [ux-audit](../ux-audit/)) or visual quality (on-page oddities are [ui-oddity-scan](../ui-oddity-scan/); the AI-made look is [slop-scan](../slop-scan/)). The output is a verdict and a list of moves, not a redesign.
 
 ---
 

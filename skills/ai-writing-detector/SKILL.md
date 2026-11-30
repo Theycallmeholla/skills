@@ -11,9 +11,9 @@ The scoring model inverts the usual detector logic: the strongest tells are **ab
 
 ## Workflow
 
-**1. Ingest.** Accept pasted text, a file path, or a URL (fetch it). Strip navigation/boilerplate if fetched. If the text is under ~150 words, warn that scores on short texts are noisy and skip the rhythm category (weights renormalize).
+**1. Ingest.** Accept pasted text, a file path, or a URL (fetch it; if no fetch tool is available, ask for the text pasted in). Strip navigation/boilerplate if fetched. If the text is under ~150 words, warn that scores on short texts are noisy and skip the rhythm category (weights renormalize).
 
-**2. Mechanical pass.** Run `scripts/tells_metrics.py <file>` (write pasted text to a temp file first). It returns JSON: lexicon hits, signpost phrases, hedge density, em-dash/triad/bold/colon densities, "not just X but Y" frames, paragraph and sentence rhythm uniformity (as coefficients of variation), and bullet share — with reference thresholds. If code execution is unavailable, estimate these by reading; say so in the report.
+**2. Mechanical pass.** Run `python3 scripts/tells_metrics.py <file>` (write pasted text to a temp file first). It returns JSON: lexicon hits, signpost phrases, hedge density, em-dash/triad/bold/colon densities, "not just X but Y" frames, paragraph and sentence rhythm uniformity (as coefficients of variation), and bullet share — with reference thresholds. If code execution is unavailable, estimate these by reading; say so in the report.
 
 **3. Judgment pass.** Read the full text and score what no script can:
 

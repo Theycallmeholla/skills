@@ -28,6 +28,11 @@ this turn whose output proves it. Not last turn. Not from memory. This turn.
 `scripts/verify.sh` (in this skill's folder) runs every layer a script can run, the
 same way every time, on any site and any host. Run it before you write a word of status.
 
+It needs `bash` and `curl`, plus `git` for the code layer. The CI layer reads GitHub Actions
+through the `gh` CLI: when `gh` is missing or signed out, or CI runs somewhere else, that
+layer comes back UNVERIFIED. Check the pipeline for the commit by hand, or declare `na ci`
+if the project has none.
+
 ```bash
 # project has a .prove-it file (see below): no arguments needed
 bash <this-skill>/scripts/verify.sh

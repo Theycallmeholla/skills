@@ -49,6 +49,6 @@ One JSON file per plan at `.agent-smiths/<plan-slug>.json` in the user's project
 
 ## Boundaries with other skills
 
-- Plan not decided yet (open questions, TBDs) → that's whiteboard or hot-seat work. split says which tasks are blocked and stops short of guessing.
+- Plan not decided yet (open questions, TBDs) → that's whiteboard or hot-seat work (if either skill is installed; otherwise the user settles it). split says which tasks are blocked and stops short of guessing.
 - After land says "landed", correctness is still unproven. Point to tests, review, or the prove-it skill if it's installed.
 - Launching the agents is outside this skill. If the user asks for it after split, treat it as a separate request and confirm first.

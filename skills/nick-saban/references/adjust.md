@@ -4,7 +4,7 @@ Works the findings whose remedy sits on the `prose`, `scoped-rule`, or `skill` r
 
 **Reads:** latest `audits/` record filtered to those three rungs; `notes.md`; `references/ladder.md`
 **Writes:** `CLAUDE.md`, `.claude/rules/`, `.claude/agents/`, `.claude/skills/<name>/SKILL.md` (a stub only — never a complete skill), `notes.md`
-**Stops at:** Never writes executable code, hooks, CI config, or permission rules — that's `drill`'s job, and if a finding actually needs one of those, say so and point at `drill` rather than reaching for it. Never marks a finding resolved. Never authors a full skill body — write the stub (name, draft description, the prose being relocated) and hand off to `skill-creator` for the rest. Never writes `waived.json` directly — on a decline, load `references/decline.md` and follow it.
+**Stops at:** Never writes executable code, hooks, CI config, or permission rules — that's `drill`'s job, and if a finding actually needs one of those, say so and point at `drill` rather than reaching for it. Never marks a finding resolved. Never authors a full skill body — write the stub (name, draft description, the prose being relocated) and hand the rest off to a `skill-creator` skill if one is installed, otherwise to the user. Never writes `waived.json` directly — on a decline, load `references/decline.md` and follow it.
 
 ## Phase 1: Select
 
@@ -18,7 +18,7 @@ For each finding, decide the concrete edit:
 - **Missing gotcha** → add, tersely, in the place someone would actually look for it.
 - **Duplicated instruction** → pick the one authoritative location (usually the more specific file) and delete the other copy, or replace the duplicate with a pointer if both locations genuinely need to reference it.
 - **Unscoped rule living in the root file** → move it into a new or existing file under `.claude/rules/`, scoped to the path or domain it actually applies to.
-- **Procedure that should be a skill** → write the stub only (see the stop condition), and tell the user this needs a follow-up `skill-creator` session to finish.
+- **Procedure that should be a skill** → write the stub only (see the stop condition), and tell the user this needs a follow-up session to finish (with a `skill-creator` skill, if they have one).
 - **Roleplay agent with no real isolation** → either give it genuine isolated context/tools that justify it as a subagent, or fold its instructions back into the main flow and remove the agent definition — whichever the finding's remedy actually called for.
 
 ## Phase 3: Show the diff

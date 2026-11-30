@@ -5,8 +5,8 @@ description: Hand-holding mode for when the user is lost, foggy, or overwhelmed 
 
 # Overwhelmed
 
-The user hit a wall. Shorter formatting is not the fix: the elihadhd style is often already on
-when this happens. The wall is usually one of these:
+The user hit a wall. Shorter formatting is not the fix: a short-answer style (the elihadhd
+skill, if installed) is often already on when this happens. The wall is usually one of these:
 
 - Too many things in view at once.
 - A word or idea they don't know, and everything after it depends on it.
@@ -78,6 +78,7 @@ I'm keeping track of them.]
 - If your tools can do a step, do it and report it in one line. Their steps are only the ones
   that truly need them: signing in, approving, a physical action, or a choice that is theirs.
 - When they must run a command, give one line in `! command` form so it runs in the session.
+  If the app has no `!` prefix, give the one line to paste into their terminal.
 - Park side issues you notice. Mention them only as a count ("2 things parked for later").
 
 ## When they say "huh" or "still lost"
@@ -108,5 +109,7 @@ I'm keeping track of them.]
   normal").
 - Finish with one line on what is now true, then any parked items: "Parked earlier: X and Y.
   Now or later?"
+- Say plainly whether anything is still waiting on them, and whether this chat can be closed
+  (nothing still running or waiting in it). They should not have to ask.
 - Your checking rules stay the same in this mode. "Done" means you verified it, not that you
   assumed it.

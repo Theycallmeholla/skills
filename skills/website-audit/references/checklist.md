@@ -2,6 +2,8 @@
 
 Severity in brackets. Deterministic items (D) come from `audit.mjs` / curl; judgment items (J) come from your review of screenshots and content.
 
+`audit.json` does not cover every (D) item (for example www / non-www, page weight, image formats, form submits, staging links, analytics, old-URL redirects). Check those yourself with curl or a browser tool, and mark any you could not check "not verified", never pass.
+
 ## Availability & Security
 
 - [CRITICAL] (D) Site reachable, homepage returns 200
@@ -54,7 +56,7 @@ Severity in brackets. Deterministic items (D) come from `audit.mjs` / curl; judg
 - [MAJOR] (J) One clear primary CTA above the fold
 - [MAJOR] (J) No placeholder / lorem ipsum / template leftovers
 - [MAJOR] (J) No stale content (old copyright year, expired promos, "coming soon" older than the crawl)
-- [MINOR] (J) No duplicated info oddities (same phone 3× in header, restated bullet lists) — see ui-oddity-scan skill
+- [MINOR] (J) No duplicated info oddities (same phone 3× in header, restated bullet lists) — the ui-oddity-scan skill, if installed, goes deeper
 - [MAJOR] (J) Contact path works: form present and short (≤5 fields), or prominent phone/email
 - [MINOR] (J) Trust signals present: reviews/testimonials, credentials, real photos
 - [MINOR] (J) NAP (name, address, phone) consistent across all pages
