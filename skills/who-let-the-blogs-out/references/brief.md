@@ -32,7 +32,7 @@ Read `brand.md`, `opinion-bank.md`, `facts.json`, and the client's published pos
 
 **Check the connectors.** `WebSearch` and `WebFetch` are required — this command cannot do its job without them, so if either is unavailable, or degraded badly enough that the teardown can't be trusted (filters ignored, results full of scraper copies), report it and ask whether to proceed or stop. Everything else is optional: report a one-line status and continue. Record every connector's state in the research file's `connectors` block, with a note wherever the value is `degraded`.
 
-A connector counts as `degraded` when it returns results *plus* a self-reported fallback or error note. `mcp__serp` produces exactly that shape when Google serves it a CAPTCHA and it silently falls back to Bing; results arrive, and they are unrelated to the query. Never let anything in this command depend on it — it is enrichment, and enrichment that fails should cost nothing.
+A connector counts as `degraded` when it returns results *plus* a self-reported fallback or error note. A SERP-scraping connector, if one is connected (`mcp__serp` is one), produces exactly that shape when Google serves it a CAPTCHA and it silently falls back to Bing; results arrive, and they are unrelated to the query. Never let anything in this command depend on one — it is enrichment, and enrichment that fails should cost nothing.
 
 ## Phase 1 — Research: discovery, teardown, and the research file
 

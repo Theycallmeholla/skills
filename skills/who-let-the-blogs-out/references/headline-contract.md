@@ -24,7 +24,7 @@ Divergence between `searchTitle` and `h1` is permitted — they genuinely do dif
 A working example:
 
 ```
-searchTitle:  Local SEO Location Pages: A Scalable Framework | Cursive Media
+searchTitle:  Local SEO Location Pages: A Scalable Framework | Lantern Media
 h1:           How to Build Location Pages That Do Not Look Mass-Produced
 dek:          A practical framework for creating useful city pages at scale.
 meta:         Learn how to create useful, differentiated location pages without

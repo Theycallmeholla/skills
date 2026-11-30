@@ -24,7 +24,7 @@ You don't have to run these strictly in order. If the user brain-dumps enough in
 
 ## Interview rules
 
-The user chose multiple-choice questioning on purpose — clicking an answer costs almost nothing; composing a paragraph costs a lot.
+The questioning is multiple-choice on purpose — clicking an answer costs almost nothing; composing a paragraph costs a lot.
 
 - **Use the AskUserQuestion tool** (or your environment's equivalent structured-question tool) whenever it's available. Each question gets 2-4 concrete candidate answers plus the built-in "other" for free-text.
 - **Pre-fill the options with your best guesses.** If their notes say calls went up after launch, offer "Roughly doubled", "Up 20-50%", "Not sure — I'd have to check". A good option set means the user mostly confirms rather than recalls. Guessing wrong is fine; making them type is the failure mode.
@@ -52,7 +52,7 @@ It's written for a prospect standing in the same shoes the client stood in — n
 
 ## Drafting and output
 
-Read `references/template.md` before writing the draft. Deliver two files, and actually send them to the user (SendUserFile or equivalent) rather than just describing them:
+Read `references/template.md` before writing the draft. Deliver two files, saved in the current working directory unless the user names another folder, and actually send them to the user (SendUserFile or equivalent) rather than just describing them:
 
 - `<client-slug>-case-study.md` — the web-ready copy, including the media plan section.
 - `<client-slug>-intake.md` — the accumulated facts, sources, unanswered questions, and permissions status. This is the resume point: if the session ends mid-way, this file is how the next session picks up without re-asking anything.

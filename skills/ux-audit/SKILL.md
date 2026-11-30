@@ -9,8 +9,9 @@ description: >
   flow confusing", "does this signup/onboarding/checkout make sense", "why are people dropping
   off", "audit this form", "where's the friction", or hands over a flow and asks whether it's
   user-friendly. Trigger even on casual phrasings ("is my checkout any good?") — it imposes the
-  structure ad-hoc UX opinions miss. Audits flow usability and friction; for visual polish and
-  interface quality the impeccable audit/critique skills apply instead.
+  structure ad-hoc UX opinions miss. An expert audit of one flow: for a customer's plain-words
+  walkthrough use secret-shopper, for one page's visual oddities ui-oddity-scan, for persuasion
+  conversion-audit, for a whole-site crawl website-audit.
 ---
 
 # UX Audit
@@ -207,6 +208,10 @@ Use `assets/report-template.md` as the skeleton (it's the detailed default). For
 6. **Add new UI** — only after 1–5 have been genuinely considered. New surface is the last resort, not the first idea.
 
 If scoring would help (the user asks for it, or the flow is complex enough that structure sharpens judgment), apply the optional 1–5 rubric in `references/rubric.md` and derive the verdict from the scores.
+
+**Delivering it.** Give the verdict and top issues in chat. When the report is long or cites screenshot files, also save it as a markdown file in the working folder, next to those screenshots, and tell the user the path.
+
+**If the user then asks you to fix what you found**, work in the report's priority order and end every round with which finding IDs are fixed and which are still open, so they never have to ask what's left.
 
 ### Severity guide
 

@@ -62,7 +62,7 @@ A cloud sandbox can't reach the user's `localhost`. Use a browser tool that runs
 
 - **No browser tool:** ask for screenshots or a short screen recording of the screens that matter, run the same persona over them, and list what couldn't be tested (whether buttons respond, what happens after submit, loading). Mark anything judged from a still image "(from screenshot)" so it isn't mistaken for something you actually tried.
 - **Native mobile app:** same approach — screenshots or a screen recording from the phone.
-- **Only a repo:** don't play the site from its source code; reading code hands you exactly the insider knowledge the shopper isn't supposed to have. Run it and open it in a browser, or use ux-audit's code mode instead.
+- **Only a repo:** don't play the site from its source code; reading code hands you exactly the insider knowledge the shopper isn't supposed to have. Run it and open it in a browser, or use ux-audit's code mode instead (if that skill is installed).
 
 ## Chat and command-line products (CLIs, bots, Claude Code skills)
 
@@ -73,4 +73,5 @@ The same persona rules apply. Only what counts as "the screen" changes.
 - **Run the real product in a second fresh agent (the operator)** so it behaves as it would for a real user, not the way you'd run it knowing its quirks. Point it at a throwaway copy of a realistic project: never a real client repo, and never one with real secrets. Restrict it to that folder, have it stop at every question meant for the user, and have it add private notes (errors, unclear instructions) below a marker line that you strip before relaying.
 - **Relay, don't translate.** Pass the operator's user-facing reply to the shopper word for word, and the shopper's typed reply back to the operator. The one allowed edit is to collapse a huge code block to a one-line note, the way a person scrolls past it. Say so in the report.
 - **The shopper may approve or decline in the throwaway project** if that's what the persona would do. Hard stops (rule 9) still apply to anything outside it.
+- **No sub-agents in this environment:** a blind run isn't possible once you've read the product's files. Say so, and offer to react to a pasted transcript or screenshots of a real session instead, marking those moments "(from transcript)".
 - **Report:** set Device and Browser to "terminal" / "n/a" and Clicks to "n/a (typed)". Put the operator's private notes in the Builder notes, since the shopper never saw them. State in the report that the shopper's isolation was enforced only by its instructions.

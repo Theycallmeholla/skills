@@ -13,7 +13,7 @@
 
 ## How it runs
 
-Phase 1 is a gate: nothing gets judged until the inventory exists. On repos over about 100k lines, phases 2, 3 and 5 run as parallel subagents.
+Phase 1 is a gate: nothing gets judged until the inventory exists. On repos over about 100k lines, phases 2, 3 and 5 run as parallel subagents where the environment has them.
 
 ```mermaid
 flowchart TB
@@ -42,6 +42,27 @@ flowchart TB
 <sub>Illustrative example. The project is fictional; the layout follows <a href="assets/report-template.md"><code>assets/report-template.md</code></a>.</sub>
 
 <details>
+<summary><b>What the coverage block looks like</b></summary>
+
+It sits directly under the executive summary, one row per audit area, so you never have to ask whether there is more to audit.
+
+```markdown
+**Coverage:**
+
+| Area | Status | Notes |
+|------|--------|-------|
+| Security | Full | Every route, the auth middleware and all config read; secret scan run on the tree and the last 200 commits |
+| Code quality | Sampled | The 10 largest files plus the smell scan; `legacy/` not read, about an hour to finish |
+| Performance | Sampled | Every query in `routes/` read; nothing measured under load, a query log would confirm F-03 |
+| Dependencies | Full | `npm audit` and `npm outdated` run against the lockfile |
+| Architecture | Full | Layering and module boundaries traced from every entry point |
+| Testing | Full | All test files and the CI workflow read |
+| Docs & operations | Not audited | No access to hosting or logs; needs read access to finish |
+```
+
+</details>
+
+<details>
 <summary><b>What one expanded finding looks like</b></summary>
 
 ```markdown
@@ -50,6 +71,10 @@ flowchart TB
 **Severity:** Critical
 **Category:** Security
 **Location:** `config/db.js:14`
+
+**What it is**
+The production database password is written directly in `config/db.js`
+and committed to the repository.
 
 **Why it matters**
 Anyone with read access to the repo has the production database password,
@@ -76,7 +101,7 @@ and git history keeps it even after the line is deleted.
 | | |
 |---|---|
 | **Input** | A repo path, a URL to clone, or an uploaded file tree |
-| **Output** | Executive summary, findings table, expanded findings with evidence and a fix, a "what's good" section, and a 7/30/90-day plan in priority order |
+| **Output** | Executive summary with a coverage table (what was audited in full, sampled or skipped, and why), findings table, expanded findings with evidence and a fix, a "what's good" section, and a 7/30/90-day plan in priority order |
 | **Severity scale** | Critical · High · Medium · Low · Info. Inflation is called out as a failure: a lint issue is never Critical |
 | **Rule it lives by** | Every finding cites `file:line` and gets verified first. No speculative alarms |
 | **Big repos** | Over ~100k lines or 2,000 files it samples (entry points, auth code, the 10 most-changed files) and says what it skipped |
@@ -92,7 +117,7 @@ and git history keeps it even after the line is deleted.
 
 ## Not for
 
-Reviewing a diff or pull request (use the built-in `code-review` or `security-review`), or a single function.
+Reviewing a diff or pull request (use the built-in `code-review` or `security-review` where your environment has them), or a single function.
 
 ---
 

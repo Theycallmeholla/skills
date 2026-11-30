@@ -37,7 +37,7 @@ If no arguments were passed, assume the next session continues the work where th
 Save to the **temporary directory of the user's OS** — never the current workspace, so it doesn't pollute the repo or get committed:
 
 - Detect the temp dir portably: use `$TMPDIR` if set, else `/tmp` on Linux/macOS, `%TEMP%` on Windows. In a script: Python `tempfile.gettempdir()` or Node `os.tmpdir()`.
-- Filename: `handoff-<project-or-topic-slug>-<YYYYMMDD-HHmm>.md` (e.g., `handoff-gulf-equities-site-20260708-1432.md`).
+- Filename: `handoff-<project-or-topic-slug>-<YYYYMMDD-HHmm>.md` (e.g., `handoff-invoice-export-20260708-1432.md`).
 
 ## What to tell the user
 

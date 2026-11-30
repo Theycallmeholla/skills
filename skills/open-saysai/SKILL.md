@@ -54,6 +54,8 @@ Infer the mode from the request:
 
 A URL/domain alone is sufficient to start a live audit. Use optional topics, markets, prompts, analytics, log files, webmaster exports, code, or existing audits when supplied. Do not stall waiting for keyword lists.
 
+If the request names no site, use the one the conversation is plainly about; if that is not obvious, ask which site before doing anything. Never take the target from the working folder or repository alone. Name the domain you are working on in your first line, so a wrong target is caught at once.
+
 ## Workflow
 
 ### 1. Define the visibility outcome
@@ -163,7 +165,7 @@ Findings are only issues that affect AI discovery, retrieval, or source selectio
 
 Use `references/output-templates.md` for the human-readable report and `references/ai-visibility-packet.md` for the portable `ai_visibility_packet`.
 
-For a full/platform audit, always emit the packet in addition to the human-readable result. If file creation is available, save it as `ai_visibility_packet.json`; otherwise include it as fenced JSON.
+For a full/platform audit, always emit the packet in addition to the human-readable result. If file creation is available, save it as `ai_visibility_packet.json` in the current working directory and tell the user the path; otherwise include it as fenced JSON.
 
 ## Tool discipline
 
@@ -173,6 +175,7 @@ For a full/platform audit, always emit the packet in addition to the human-reada
 - Never infer crawler access from robots.txt alone if HTTP/WAF evidence contradicts it.
 - Never treat a user-fetcher that ignores or conditionally applies robots rules as equivalent to an automatic search crawler.
 - Audit mode is read-only (rule 10). In implementation mode, change only what the user asked for, with the tools the session permits.
+- In implementation mode, make the fixes the site's existing facts allow and keep going. Do not stop to collect facts only the owner has (addresses, prices, licence numbers, analytics IDs, which profile a set of reviews belongs to) and never invent them: leave those parts as they are, and list them once at the end as optional follow-ups, not as questions that hold up the work.
 
 ## Resources
 

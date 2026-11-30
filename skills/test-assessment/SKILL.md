@@ -1,6 +1,6 @@
 ---
 name: test-assessment
-description: Assess the test suite of a codebase — where tests are missing, where they exist but are weak, and which gaps actually matter. Use this skill whenever the user asks about test coverage, test quality, "are there enough tests", "where should we add tests", testing gaps, test debt, untested code paths, flaky tests, or generally wants to know whether a codebase is well-tested. Trigger even on casual phrasings ("is this tested?", "what's the test situation?", "audit our tests"). This skill does NOT write tests — it only assesses what exists and identifies what's missing. For test generation, this is the wrong skill.
+description: Assess the test suite of a codebase — where tests are missing, where they exist but are weak, and which gaps actually matter. Use this skill whenever the user asks about test coverage, test quality, "are there enough tests", "where should we add tests", testing gaps, test debt, untested code paths, flaky tests, or generally wants to know whether a codebase is well-tested. Trigger even on casual phrasings ("is this tested?", "what's the test situation?", "audit our tests"). This skill does NOT write tests — it only assesses what exists and identifies what's missing. For test generation, this is the wrong skill. To design concrete test cases for one named file or one finding, use the test-suggest skill instead.
 license: MIT
 ---
 
@@ -150,4 +150,4 @@ The point is to deliver a useful report even with reduced tooling, not to abort.
 
 ## When the user is also asking for test generation
 
-If the user says "find gaps and write tests for them," do the assessment and then **stop**. Output the report and tell them: "I've identified the gaps. Test generation is a separate task — want me to run the test-suggest skill to design concrete test cases for the top 3 findings?" Don't silently do both.
+If the user says "find gaps and write tests for them," do the assessment and then **stop**. Output the report and tell them: "I've identified the gaps. Test generation is a separate task — want me to run the test-suggest skill to design concrete test cases for the top 3 findings?" If the test-suggest skill isn't installed, offer to design those test cases as a separate follow-up instead. Don't silently do both.

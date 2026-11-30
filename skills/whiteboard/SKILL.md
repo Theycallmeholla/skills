@@ -20,6 +20,8 @@ A big loose idea just landed — too big for one session, too many unknowns to h
 
 Tracker mechanics — creating the board, sub-issues, blocking edges, up-next query, claiming — live in [references/github-ops.md](references/github-ops.md). Read it before touching the tracker. Body templates: [references/templates.md](references/templates.md). The continue-or-stop rules: [references/run-loop.md](references/run-loop.md). First board? Skim [references/example-board.md](references/example-board.md) — one small board, full lifecycle.
 
+**Needs:** the `gh` CLI, signed in, inside a clone of a GitHub repo with Issues turned on. Run `gh auth status` before the first tracker call; if it fails, or the folder has no GitHub remote, tell the user what's missing (`gh auth login`, or which repo to open) before drawing anything.
+
 ## Ticket types
 
 Every ticket is **HITL** (worked *with* the human — never answer the human's side; a hot-seat that answers its own questions has broken the skill) or **AFK** (agent alone). This is also what decides whether a session keeps going or stops — see [run-loop.md](references/run-loop.md).
@@ -32,7 +34,7 @@ Every ticket is **HITL** (worked *with* the human — never answer the human's s
 
 ## Actually load the sub-skills
 
-Naming a skill is not using it. When a ticket's type points at hot-seat, napkin, or connotation-cop — or a mid-ticket trigger below fires — **load the skill and follow it**: invoke it with the Skill tool if available, otherwise read its SKILL.md from the skills directory (e.g. `~/.claude/skills/hot-seat/SKILL.md`). Working "in the spirit of" a sub-skill from memory is exactly how the sub-skills silently stop being used, and the user notices.
+Naming a skill is not using it. When a ticket's type points at hot-seat, napkin, or connotation-cop — or a mid-ticket trigger below fires — **load the skill and follow it**: invoke it with the Skill tool if available, otherwise read its SKILL.md from the skills directory (e.g. `hot-seat/SKILL.md`, in the folder next to this skill's own). Working "in the spirit of" a sub-skill from memory is exactly how the sub-skills silently stop being used, and the user notices.
 
 Mid-ticket triggers, any mode:
 

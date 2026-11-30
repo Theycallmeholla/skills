@@ -59,7 +59,7 @@ Every session ends with this — one line per decision:
 - **Queue tech:** existing Redis, not SQS — already deployed; scale doesn't justify a migration
 ```
 
-This log is the artifact. Calling skills (whiteboard, connotation-cop) consume it. Any line that's hard to reverse + surprising later + a real trade-off → offer to make it permanent via the connotation-cop skill's ADR.
+This log is the artifact. Calling skills (whiteboard, connotation-cop) consume it. Any line that's hard to reverse + surprising later + a real trade-off → offer to make it permanent via the connotation-cop skill's ADR (if that skill isn't installed, offer to write the decision down as a short note instead).
 
 ## Don't
 

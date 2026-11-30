@@ -87,7 +87,7 @@ Still needs the client:
 Stopped early? No.
 
 Files: .blog/posts/<slug>/draft-vN.md · <export path or paste-ready fragment>
-Next: deploy, then `wltbo publish <slug>` with the live URL.
+Next: deploy, then `wltbo publish <slug>` with the live URL (it records the post as live; it doesn't deploy).
 ```
 
 If autopilot hit a hard stop, lead with it instead: what stopped it, the recommendation, and the single command that resumes the run once the user decides (`autopilot <slug>`).

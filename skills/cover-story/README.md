@@ -79,7 +79,7 @@ The test for every sentence: **"Does this answer a question the tester should ha
 | | |
 |---|---|
 | **Input** | Full insider access (code, docs, git history, your explanation), plus the disclosure level and the tester's scenario |
-| **Output** | `cover-story.md`, the only thing the tester sees, and `sealed-envelope.md`, for the builder's eyes only |
+| **Output** | `cover-story.md`, the only thing the tester sees, and `sealed-envelope.md`, for the builder's eyes only. Saved where you say, otherwise outside the product's own folder so the tester can't stumble on the envelope |
 | **Levels** | L1 Billboard · L2 Elevator pitch (default) · L3 Box copy |
 | **Leak check strikes** | Named commands, files, buttons or screens · defined terms · sequencing · warnings and hints · explained capabilities (or any named ones at L1 and L2) |
 | **Accuracy** | Describes the honest purpose, not what the marketing wishes it were |

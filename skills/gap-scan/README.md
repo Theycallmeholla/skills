@@ -106,7 +106,7 @@ The sample entry from the SKILL.md, for a fictional contacts app. Gaps are never
 | **Evidence** | Anchored to symbols, never line numbers, so a recheck can tell "moved" from "gone" |
 | **Ranking** | User value High / Medium / Low × effort S / M / L. Hard cap of 10 |
 | **Always ends with** | `## Start here`: exactly one gap, a first action you can start in 10 minutes, and why it comes first |
-| **Packet** | `gap_packet.json` version 2, with per-gap `status`, `closed_at` and `closed_by` |
+| **Packet** | `gap_packet.json` version 2, with per-gap `status`, `closed_at` and `closed_by`. Saved at the root of the scanned repo, or the working directory for a live app |
 | **Never** | Features with no evidence anchor ("add AI", "add a mobile app") |
 | **Ships with** | `SKILL.md` only |
 

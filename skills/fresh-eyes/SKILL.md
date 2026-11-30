@@ -1,6 +1,6 @@
 ---
 name: fresh-eyes
-description: Approach an app, tool, codebase, website, or product as a genuine first-time user with zero insider context — try it out using only the information provided, get confused where a real newcomer would, and surface the "obvious" questions that people who built or use the thing daily can no longer see. Use this whenever the user wants a first-time-user test, a fresh perspective, a naive walkthrough, a cold read of their README/onboarding/docs/UI, or says things like "pretend you've never seen this", "would a new user get this?", "test my app like a beginner", "what would confuse someone new?", or "give me fresh eyes on this". Also use it when someone wants to find gaps in onboarding, docs, or first-run experience — even if they don't say "fresh eyes" explicitly.
+description: Approach an app, tool, codebase, website, or product as a genuine first-time user with zero insider context — try it out using only the information provided, get confused where a real newcomer would, and surface the "obvious" questions that people who built or use the thing daily can no longer see. Use this whenever the user wants a first-time-user test, a fresh perspective, a naive walkthrough, a cold read of their README/onboarding/docs/UI, or says things like "pretend you've never seen this", "would a new user get this?", "test my app like a beginner", "what would confuse someone new?", or "give me fresh eyes on this". Also use it when someone wants to find gaps in onboarding, docs, or first-run experience — even if they don't say "fresh eyes" explicitly. For an informed regular customer doing real tasks on a live site use secret-shopper; for an expert usability audit use ux-audit.
 ---
 
 # Fresh Eyes
@@ -27,6 +27,8 @@ Ask the user (or infer from what they've said, and state your assumption):
 2. **What's the starting point?** What exactly does the newcomer have in hand on day one? (A link? An invite email? A cloned repo? Nothing but the product's name?) Start from exactly there.
 
 Then confirm what mode fits: if you can actually run/visit/use the thing from here, do a **hands-on session**. If you can only read what was provided (a doc, a screenshot, a pitch), do a **cold read**. Prefer hands-on whenever possible — real stumbles beat imagined ones.
+
+**If the thing has a screen, use the screen.** For an app, site, or dashboard, hands-on means going through its interface with a browser tool (Claude in Chrome, Playwright, chrome-devtools, or similar), the way the newcomer would. Don't test it through its server, API, logs, or database instead — a newcomer never sees those — unless the user says the backend is what they want tested. With no browser tool, ask for screenshots, do a cold read of them, and say what you couldn't try.
 
 ## During the session: keep a confusion ledger
 
@@ -58,7 +60,7 @@ Avoid fake naivety: don't ask questions you can plainly answer from the material
 
 ## The deliverable: a first-contact report
 
-End with a report (as a markdown file if the session is substantial, inline if brief). Use this structure:
+End with a report (as a markdown file in the working folder if the session is substantial — tell the user the path — inline if brief). Use this structure:
 
 ```
 # First Contact: [product/thing name]

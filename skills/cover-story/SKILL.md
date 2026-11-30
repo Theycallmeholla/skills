@@ -41,6 +41,8 @@ Produce two separate files — never combined, because the second would contamin
 
 **2. The sealed envelope** (`sealed-envelope.md`) — for the builder's eyes only, opened after the test. It lists: every insider fact you deliberately withheld (the vocabulary, the setup steps, the gotchas you noticed while reading), and for each, the naive question you predict the tester will ask because you withheld it. After the fresh-eyes run, the builder compares this against the tester's actual questions — predictions that came true confirm the product isn't explaining itself; things the tester never hit may mean the test didn't reach them.
 
+**Where they go.** Save both where the user says. Otherwise save them outside the product's own folder (the tester may be handed that folder, and an envelope sitting in it spoils the test) and give the user both full paths.
+
 ## Leak check before delivering
 
 Reread the brief one last time as if you were the tester, and strike anything that:

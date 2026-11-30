@@ -80,6 +80,7 @@ It closes with a coverage statement: repo, ref and SHA, release windows, how man
 | **Output** | `CHANGELOG.md` and release notes, or copy-ready drafts without write access |
 | **Categories** | Added, Changed, Fixed, Security, Deprecated, Removed, Performance, Infrastructure, Documentation, Internal (only when evidence supports them) |
 | **Never** | Invents a version or date, celebrates reverted work, pushes, tags, or publishes as a side effect |
+| **Needs** | `git`, and Python 3.9+ for the helper script. The GitHub side is optional: without a connector it works from local Git and says what it could not see |
 | **Ships with** | `scripts/collect_git_history.py` (read-only, JSON with coverage warnings) and its tests, two references |
 
 ## Plays well with

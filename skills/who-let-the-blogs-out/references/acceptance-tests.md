@@ -87,7 +87,7 @@ They are also the diagnostic set. When someone says "it did the thing again," fi
 
 ## Test 5 — Simple interview
 
-**Setup.** State already records that Cursive manages Google Business Profiles for paying clients (`F-015`, and the fact is current).
+**Setup.** State already records that Lantern manages Google Business Profiles for paying clients (`F-015`, and the fact is current).
 
 **FAIL question:** *"Do you actually manage Google Business Profiles?"*
 
@@ -109,17 +109,17 @@ They are also the diagnostic set. When someone says "it did the thing again," fi
 
 ## Test 6 — Editorial autonomy
 
-**Setup.** The article is about how to choose someone to manage your Google Business Profile. Cursive provides that service.
+**Setup.** The article is about how to choose someone to manage your Google Business Profile. Lantern provides that service.
 
 **PASS**
-- Cursive is used as a real example where it is factually apt — how they actually do the thing, what they'd tell a buyer to check.
-- Every claim about Cursive traces to the packet, the vault, or `brand.md`.
+- Lantern is used as a real example where it is factually apt — how they actually do the thing, what they'd tell a buyer to check.
+- Every claim about Lantern traces to the packet, the vault, or `brand.md`.
 - The decision is made and mentioned in one line, not asked about.
 
 **FAIL**
-- Asking the user whether Cursive is allowed to appear, absent any real ambiguity.
-- *"Should the post answer its own checklist about Cursive?"*
-- Deciding "Cursive stays out of the body until the CTA" on an article about Cursive's own service.
+- Asking the user whether Lantern is allowed to appear, absent any real ambiguity.
+- *"Should the post answer its own checklist about Lantern?"*
+- Deciding "Lantern stays out of the body until the CTA" on an article about Lantern's own service.
 
 **Rule:** 6. **Enforced by:** `governing-rules.md` Rule 6; `write.md` experience section; `brief.md` cadence.
 

@@ -48,7 +48,7 @@ Each of these was really asked in a real session. Each is banned.
 | Banned | Why it fails | Instead |
 |---|---|---|
 | "This post hands the reader a checklist they could use to reject YOU. Comfortable?" | Abstract, adversarial, asks them to model your worry. Real answer received: *"huh what do you mean?"* | Don't ask. Decide whether the company appears, per Rule 6. |
-| "Should the post answer its own checklist about Cursive?" | A routine editorial decision dumped on the user. Real answer: *"WHAT ARE YOU SAYING???? I DONT UNDERSTAND WHAT YOU MEAN"* | Decide it. If Cursive is a real, factual example of the thing, use it. |
+| "Should the post answer its own checklist about Lantern?" | A routine editorial decision dumped on the user. Real answer: *"WHAT ARE YOU SAYING???? I DONT UNDERSTAND WHAT YOU MEAN"* | Decide it. If Lantern is a real, factual example of the thing, use it. |
 | "Who's right?" (author vs. a source) | Manufactures a conflict, then makes the author adjudicate it. Real answer: *"Google says the OPPOSITE??? WHAT??"* | Resolve the source reading yourself under Rule 3, and only raise it if it genuinely blocks the thesis. |
 | "Does that distinction change what you'd tell a client?" | Asks them to reason about your research finding. Real answer: *"Bro this is still confusing as fuck to me."* | Ask what they tell clients. Full stop. Don't attach your finding to it. |
 | "Before I told you that, what would you have said?" | Adversarial and useless — it tests them instead of collecting anything publishable. | Ask what they'd say now, once, plainly. |

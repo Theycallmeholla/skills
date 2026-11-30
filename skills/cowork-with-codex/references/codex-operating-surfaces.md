@@ -2,7 +2,7 @@
 
 Everything below was verified, not recalled. Two provenances:
 
-* **LOCAL** — read from `codex --help` / `codex exec --help` and a real session rollout on this machine, `codex-cli 0.147.0`, 2026-08-22.
+* **LOCAL** — read from `codex --help` / `codex exec --help` and a real session rollout on the author's machine, `codex-cli 0.147.0`, 2026-08-22.
 * **DOCS** — OpenAI's published docs at `learn.chatgpt.com/docs/prompting` and `learn.chatgpt.com/docs/agent-configuration/agents-md`, read 2026-08-22.
 
 Flags and defaults move between versions. Re-check with `codex --help` before asserting any of this to a user.

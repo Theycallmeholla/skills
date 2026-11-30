@@ -159,7 +159,7 @@ _If sampling was used:_
 
 ## Recommended next steps
 
-A 30-60-90 day plan ordered by impact. The owner should not have to re-prioritize; that's the auditor's job.
+A 7/30/90-day plan ordered by impact. The owner should not have to re-prioritize; that's the auditor's job.
 
 ### Within 7 days (Critical + active risk)
 1. Rotate any leaked credentials and remove them from source (F-01)

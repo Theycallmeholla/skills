@@ -8,8 +8,15 @@
 
 set -uo pipefail
 
+# macOS ships bash 3.2 as /bin/bash. If a newer bash is installed (Homebrew),
+# re-run under it instead of failing.
 if (( BASH_VERSINFO[0] < 4 )); then
-  echo "Error: inventory.sh requires bash >= 4 (brew install bash)" >&2
+  for newer in /opt/homebrew/bin/bash /usr/local/bin/bash; do
+    if [[ -x "$newer" ]] && "$newer" -c '(( BASH_VERSINFO[0] >= 4 ))' 2>/dev/null; then
+      exec "$newer" "$0" "$@"
+    fi
+  done
+  echo "Error: inventory.sh requires bash >= 4 (on macOS: brew install bash)" >&2
   exit 1
 fi
 

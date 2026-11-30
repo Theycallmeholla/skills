@@ -23,7 +23,8 @@ Generates a self-contained Node.js project that records a browser walkthrough an
 
 For a quick, one-off capture inside the user's live browser session (their profile, their open
 tabs, already logged in), the `claude-in-chrome` `gif_creator` tool is far simpler — no project
-scaffolding, no API keys. Reach for this skill when the user needs something gif_creator can't
+scaffolding, no API keys. (Only suggest it when the Claude in Chrome extension is connected;
+otherwise this skill is the route.) Reach for this skill when the user needs something gif_creator can't
 give them: a **re-runnable/versionable script** (re-record after every UI change), **MP4 output**,
 a **high-quality gifski GIF**, a **clean-profile recording** (no personal bookmarks/extensions in
 frame), or **CI repeatability**.
@@ -52,6 +53,12 @@ Output: walkthrough.mp4 + walkthrough.gif + walkthrough.md
 **Prerequisite — LLM API key:** Stagehand calls an LLM for every AI action. The user needs
 `ANTHROPIC_API_KEY` (or the provider key matching the configured model, e.g. `OPENAI_API_KEY`)
 available for `.env`. Confirm this upfront — without it the generated script cannot run.
+
+**Prerequisite — local tools:** Node 18+ and ffmpeg must be on the user's
+machine; `convert.sh` stops with install commands if ffmpeg is missing. gifski is
+optional: when it isn't installed, generate `convert.sh` with the ffmpeg palette fallback from
+`references/output-pipeline.md` in place of the gifski step, because the stock script exits
+before making the MP4 when gifski is absent.
 
 Before generating any code, confirm:
 

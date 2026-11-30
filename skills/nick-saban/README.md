@@ -110,7 +110,7 @@ Every command ends with a `### Next` block: one exact command to type, the reaso
 
 ## Not for
 
-Code quality ([code-audit](../code-audit/)), test coverage ([test-assessment](../test-assessment/)), one-off prompt wording ([genie-proof-prompts](../genie-proof-prompts/)), writing new skills (`skill-creator`), or compacting a conversation ([handoff](../handoff/)).
+Code quality ([code-audit](../code-audit/)), test coverage ([test-assessment](../test-assessment/)), one-off prompt wording ([genie-proof-prompts](../genie-proof-prompts/)), writing new skills (a `skill-creator` skill, if you have one), or compacting a conversation ([handoff](../handoff/)).
 
 ---
 

@@ -12,7 +12,7 @@ description: >
   the complaint is "it doesn't sound like us", "it reads AI-written", "it's generic", "we
   already wrote this one", "the facts are made up", or "it's too thin". Not for social
   posts, emails, case studies (case-study-builder), site audits (website-audit), or
-  content calendars (content-strategy).
+  content calendars.
 allowed-tools:
   - Bash(python3 scripts/tells_metrics.py *)
   - Bash(python3 scripts/check_wiring.py)
@@ -138,7 +138,7 @@ The full contract — schemas, closed enums, ID rules, write rules, opinion-bank
 
 ## Acceptance tests
 
-Before shipping any change to this skill, run `python3 scripts/check_wiring.py`. It fails if a command isn't wired into the table, routing, help and references, or if the rule count drifts.
+Before shipping any change to this skill, run `python3 scripts/check_wiring.py`. It fails if a command isn't wired into the table, routing, help and references, or if the rule count drifts. It needs PyYAML (`pip install pyyaml`).
 
 
 `references/acceptance-tests.md` holds the regression cases this system is checked against — thesis stickiness, evidence discipline, opinion-bank provenance, interview quality, editorial autonomy, proportionality, plain-language recovery, workflow adaptation, and internal-machinery containment. Run them against any change to the rules above before shipping it.

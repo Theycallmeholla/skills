@@ -4,7 +4,7 @@ You have a running app and a browser automation tool (Playwright, Claude in Chro
 
 ## Tool selection
 
-This machine typically exposes multiple browser MCP servers. Prefer **playwright-mcp** for clean-profile audits with file-based screenshot evidence (`browser_take_screenshot` saves named files). Use **claude-in-chrome** when the flow needs the user's real authenticated session — note that its screenshots land in context, not on disk, so adapt the evidence convention to descriptive notes. Load all the MCP tools you'll need in ONE batched ToolSearch call before starting.
+Use whichever browser tool is connected. When there is more than one, prefer a **Playwright MCP** for clean-profile audits with file-based screenshot evidence (`browser_take_screenshot` saves named files). Use **Claude in Chrome** when the flow needs the user's real authenticated session — note that its screenshots land in context, not on disk, so adapt the evidence convention to descriptive notes. chrome-devtools or Puppeteer MCPs work too. If the environment defers tools behind a tool search, load everything you'll need in one batch before starting. With no browser tool at all, see Prerequisites below.
 
 ## Prerequisites
 

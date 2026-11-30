@@ -105,7 +105,7 @@ If the scripts aren't usable for some reason (missing Python, sandboxed environm
 
 ## The detector registry — closed, six categories
 
-Every finding you raise must map to exactly one row below. If you find a real problem that doesn't fit any row, that's a sign the registry needs a new detector — note it as an observation rather than forcing it into the nearest category, since a bad fit is exactly how the category-overlap bug (see the skill's design history) creeps back in.
+Every finding you raise must map to exactly one row below. If you find a real problem that doesn't fit any row, that's a sign the registry needs a new detector — note it as an observation rather than forcing it into the nearest category, since a bad fit is exactly how the category-overlap bug (the false "closed" described under **signal** below) creeps back in.
 
 | Detector id | Category | Default rung | Detects |
 |---|---|---|---|

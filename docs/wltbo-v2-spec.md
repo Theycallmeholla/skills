@@ -44,7 +44,7 @@ Versioned append-only, per write rule 2. `refresh` writes v(N+1) and diffs again
 
 ```yaml
 post: local-seo-location-pages
-client: cursive-media
+client: lantern-media
 version: 1
 researchedOn: 2026-08-07
 borrowedFrom: null          # sibling post's research file, or null
@@ -399,7 +399,7 @@ Always-ask was rejected: it becomes a dialog the user clicks through, and then i
 
 ## Corrections from the first live run (2026-08-09)
 
-Steps 1-3 were tested end to end against a real client — `cursivemedia.com`, a live site with ~130 URLs — running `brand` (seeded from the site via the `import.json` seam), `plan`, and a full `brief` including teardowns. Six defects surfaced, all now fixed in the reference files. They are recorded here because five of the six came from one bad assumption, and a future session should not re-derive them.
+Steps 1-3 were tested end to end against a real client's site, a live site with ~130 URLs — running `brand` (seeded from the site via the `import.json` seam), `plan`, and a full `brief` including teardowns. Six defects surfaced, all now fixed in the reference files. They are recorded here because five of the six came from one bad assumption, and a future session should not re-derive them.
 
 **The bad assumption: that a SERP API would be available.** Four of the six defects trace to schema fields specced while `mcp__serp` was still presumed working. It isn't, and `WebSearch` sees less.
 

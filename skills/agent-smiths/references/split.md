@@ -25,7 +25,7 @@ Before Phase 2, read [write-set-analysis.md](write-set-analysis.md). Phase 2 and
 
 If the message points at a plan without containing it ("split the plan from earlier", "split the board"), find it: earlier in the conversation, the repo, or the URL. If it can't be found, ask for it. Don't reconstruct a plan from memory.
 
-**Check the plan is ready to build.** Split decides how to divide work, not what the work is. If the plan still has open decisions ("TBD: which payment provider", "decide whether to keep the old API"), the affected tasks can't get a write-set. Say which tasks are blocked and what decides them. If the source is a whiteboard with open tickets, point back at the board; if most of the plan is undecided, stop here and recommend finishing the plan first (whiteboard or hot-seat). Don't guess the decision to make the split work.
+**Check the plan is ready to build.** Split decides how to divide work, not what the work is. If the plan still has open decisions ("TBD: which payment provider", "decide whether to keep the old API"), the affected tasks can't get a write-set. Say which tasks are blocked and what decides them. If the source is a whiteboard with open tickets, point back at the board; if most of the plan is undecided, stop here and recommend finishing the plan first (with the whiteboard or hot-seat skill, if installed). Don't guess the decision to make the split work.
 
 **Extract tasks.** Number them `T1..Tn` in plan order. Keep each task's text verbatim; it goes into the lane file and the briefs unchanged so nobody loses the plan's wording. Also capture:
 

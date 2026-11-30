@@ -159,7 +159,7 @@ The file at `posts/<slug>/draft-v(N+1).md`, in this shape:
 
 ```markdown
 ---
-search_title: "Local SEO Location Pages: A Scalable Framework | Cursive Media"
+search_title: "Local SEO Location Pages: A Scalable Framework | Lantern Media"
 h1: "How to Build Location Pages That Do Not Look Mass-Produced"
 headline: "How to Build Location Pages That Do Not Look Mass-Produced"
 dek: "A practical framework for creating useful city pages at scale."

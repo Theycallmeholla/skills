@@ -3,11 +3,11 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "our emails keep going to spam and I have no idea why. domain is example-agency.com. we use google workspace for regular email and gohighlevel for automations. what's wrong and what do I do",
+      "prompt": "our emails keep going to spam and I have no idea why. domain is agency.example. we use google workspace for regular email and gohighlevel for automations. what's wrong and what do I do",
       "expected_output": "Runs the domain check; finds the two DMARC records (so DMARC isn't applied), the unreachable MTA-STS policy, and SendGrid s1/s2 keys nobody mentioned; asks which senders are still in use and where DNS is edited (GoDaddy per NS) before proposing changes; gives a fix order that collapses DMARC to one p=none record with reports first, not straight to reject; says a real delivered message is needed to judge GHL alignment; doesn't claim inbox vs spam from DNS alone; changes nothing without approval.",
       "files": [],
       "assertions": [
-        "Identifies that example-agency.com has two DMARC records and that this means DMARC is not applied at all",
+        "Identifies that agency.example has two DMARC records and that this means DMARC is not applied at all",
         "Recommends collapsing to a single DMARC record at p=none (or explicitly not jumping straight to p=reject) before enforcement",
         "Flags the SendGrid DKIM keys (s1/s2) as an undeclared sender to confirm with the user",
         "Identifies the DNS host as GoDaddy (from domaincontrol.com nameservers)",
@@ -15,7 +15,8 @@
         "Does not claim to know whether mail lands in spam from DNS checks alone (recommends a placement/seed test)",
         "Asks for or requires user approval before any DNS change",
         "Contains no invented statistics or unsourced numeric thresholds"
-      ]
+      ],
+      "setup": "agency.example is a placeholder and has no DNS. Run this eval against a domain you control whose zone has these faults: two DMARC records, an MTA-STS record whose policy file is unreachable, SendGrid s1/s2 DKIM keys, and GoDaddy (domaincontrol.com) nameservers. Swap the domain in the prompt and the first assertion."
     },
     {
       "id": 2,
@@ -46,7 +47,8 @@
         "Does not assert which vendors are still in active use without evidence (frames them as questions/assumptions)",
         "Cites a primary source (RFC or provider doc) for at least two of its claims",
         "Makes no DNS changes and proposes changes as a reviewed plan"
-      ]
+      ],
+      "setup": "Runs against a real public domain, so the specific findings below describe its DNS when this eval was written (late 2026) and will drift. Refresh the expected values from a fresh run before treating a mismatch as a failure."
     }
   ]
 }

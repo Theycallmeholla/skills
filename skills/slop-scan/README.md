@@ -92,6 +92,7 @@ Every replacement is checked against `references/banned-replacements.md`, so a g
 | **Output** | A verdict, the present/partial/not-checked list, and a fix order |
 | **Fixes** | Only when asked. Touches fingerprints only, then re-renders and reports before → after |
 | **Never judges** | Whether photos, reviews or stats are real, whether the design fits the business, copy beyond em dashes, or UX and conversion |
+| **Needs** | Node.js with npm (the first run installs Playwright into `~/.cache/slop-scan` and downloads Chromium), plus Python 3 for local folders and files and for `scan.py`. If the render won't run, it falls back to Claude in Chrome or your screenshots |
 | **Ships with** | `scripts/render.sh`, `render-scan.cjs`, `scan.py` (finds the source line for each tell), `references/tells.md`, `banned-replacements.md` |
 
 ## Plays well with

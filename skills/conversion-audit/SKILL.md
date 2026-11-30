@@ -10,8 +10,8 @@ description: >
   would someone book/buy/sign up here", "audit the funnel on X page", or wants strategic critique
   of page content and structure (not visual polish). Works from frontend code in a repo, a live
   URL via browser tools, or pasted copy/screenshots. Judges persuasion and intent-alignment; for
-  flow usability and friction use ux-audit, for visual and aesthetic quality use the impeccable
-  critique/audit skills.
+  flow usability and friction use ux-audit, for on-page visual oddities ui-oddity-scan, for a
+  whole-site crawl website-audit.
 ---
 
 # Conversion Audit
@@ -38,21 +38,21 @@ Before reading a single section, determine the page's intended action:
 - Otherwise infer from the page itself: the primary CTA, where CTAs point, the funnel position. State your inference explicitly ("This page appears to exist to get a strategy call booked") so the user can correct it.
 - If you genuinely cannot tell — multiple CTAs with equal weight, no CTA, contradictory asks — **stop and report that as the headline finding.** A page with no discernible goal cannot be optimized, only decided.
 
-Also establish the **arrival context**: enumerate the realistic entry paths (nav from home? Google search for what query? paid ad with what promise? backlink?) and what each arriving visitor already believes. A visitor from a "web design Houston" search and one clicking from the pricing nav item need different first sentences; note when the page can only serve one of them.
+Also establish the **arrival context**: enumerate the realistic entry paths (nav from home? Google search for what query? paid ad with what promise? backlink?) and what each arriving visitor already believes. A visitor from a "roof repair near me" search and one clicking from the pricing nav item need different first sentences; note when the page can only serve one of them.
 
 ## Phase 1 — Gather the Evidence
 
 Pick per what's available; combine when possible:
 
 - **Code in repo**: read the page component(s) top-to-bottom in render order. Extract the actual copy — headlines, subheads, CTA labels, section order. Note what's above the likely fold. Follow every link/CTA target to know where it actually goes.
-- **Live page**: use browser tools to load it, screenshot the initial viewport (the real five-second view), scroll and capture the full page, click the primary CTA to verify the next step works and matches the promise.
+- **Live page**: use browser tools to load it, screenshot the initial viewport (the real five-second view), scroll and capture the full page, click the primary CTA to verify the next step works and matches the promise. Any connected browser tool works (Claude in Chrome, Playwright, chrome-devtools, Puppeteer). With none, fetch the page's text (WebFetch or curl), ask the user for a screenshot of the first screen, and list fold position and post-click behavior under "What I couldn't verify".
 - **Pasted copy/screenshots**: work from what's given; flag what you can't verify (fold position, link targets).
 
 Record the raw material as a **section inventory**: for each section in order — its message in one sentence, the belief it serves (or "none"), and its CTA if any.
 
 ## Phase 2 — Cold-Visitor Persona Swarm
 
-Your own read is contaminated: you know what the page is trying to say. Spawn parallel agents (Agent tool, one message, concurrent) who don't. Give each agent ONLY the page content/screenshots and its persona — **do not tell them the page's goal or your hypotheses.**
+Your own read is contaminated: you know what the page is trying to say. Spawn parallel agents (Agent tool, one message, concurrent) who don't. If this environment has no sub-agents, run the quick pass under Scaling instead and say in the report that the cold-visitor reactions are missing. Give each agent ONLY the page content/screenshots and its persona — **do not tell them the page's goal or your hypotheses.**
 
 Default panel (adjust to the site's audience):
 

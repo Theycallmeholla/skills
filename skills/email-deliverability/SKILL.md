@@ -33,7 +33,7 @@ These exist because email mistakes are either invisible (mail silently junked fo
 
 ## 1. Discover
 
-Run both, from the skill's `scripts/` folder:
+Run both, from the skill's folder (the one that holds `scripts/`). The scripts need `python3` and the `dig` command on the PATH. Without `dig`, `check_domain.py` gets no DNS answers and reports every record as missing; `access_inventory.py` lists whether `dig` is there, so if it says `no`, get it installed before trusting any result.
 
 ```bash
 python3 scripts/check_domain.py <domain>            # add --json for machine-readable
@@ -62,7 +62,7 @@ What each kind of access unlocks:
 
 ## 2. Interview
 
-Use AskUserQuestion prompts, batched (up to four questions at once), with options pre-filled from discovery. Never bury a blocking question in paragraph text. Ask only what's still unknown:
+Use AskUserQuestion prompts (or your environment's equivalent question tool; if there is none, a short numbered list of questions), batched (up to four questions at once), with options pre-filled from discovery. Never bury a blocking question in paragraph text. Ask only what's still unknown:
 
 - **The goal.** New domain setup, "our emails go to spam", audit before a campaign, cold email/outreach setup, spoofing/phishing complaint, moving mailbox providers, a specific bounce.
 - **Every service that sends as the domain.** Offer what discovery found (SPF includes, DKIM selectors, MX provider) as options, then ask what's missing. People forget: the CRM, the website's contact form, invoicing (QuickBooks, Stripe receipts), help desk, scheduling tool, newsletter tool, the office copier, the old website host. Each one that sends as `@theirdomain` needs to authenticate, or it fails DMARC once DMARC is enforced.
@@ -172,7 +172,7 @@ If the user runs outreach anyway, isolating it on a separately registered domain
 - `scripts/check_blocklists.py`: blocklist lookups that tell a listing from a refused query.
 - `scripts/access_inventory.py`: which keys (names only), CLIs and MCP servers exist.
 - `references/sources.md`: mailbox-provider requirements and RFC rules, quoted with links and dates. Read before citing any rule.
-- `references/senders.md`: per-platform DNS records and where each platform's setup screen is.
+- `references/senders.md`: per-platform DNS records and where each platform's setup screen is. (HighLevel/LC Email is not in it; its setup screen and records are in `references/sources.md` §12.)
 - `references/dns-hosts-and-tools.md`: per-DNS-host editing notes and APIs, testing/monitoring services, blocklists.
 - `references/playbooks.md`: the fix recipes and why they're ordered that way.
 - `tests/`: sample inputs for the scripts.

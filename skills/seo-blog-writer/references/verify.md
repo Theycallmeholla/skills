@@ -142,7 +142,7 @@ C-009  audit turnaround in business days  → publish checklist, client evidence
 ### Expiring soonest
 F-018  $6,000 rebuild floor  ·  2026-11-14  (3 months)
 
-Written: posts/local-seo-location-pages/claims.json · clients/cursive-media/facts.json
+Written: posts/local-seo-location-pages/claims.json · clients/lantern-media/facts.json
          registry.json (staleClaims: 1)
 Next: wltbo write local-seo-location-pages — C-007 is out; the outline section it
       supported needs a different piece of evidence.

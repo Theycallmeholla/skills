@@ -16,7 +16,7 @@ Big fuzzy idea → put it on the **whiteboard** → work the tickets, stopping o
 ## The flow
 
 **1. Draw** — one session, run once per effort
-Say: **"whiteboard this: [your idea]"** (in a repo with GitHub Issues)
+Say: **"whiteboard this: [your idea]"** (in a repo with GitHub Issues, with the `gh` CLI signed in)
 What happens: Claude hot-seats you to pin the destination, creates the board issue + tickets, parks the blurry stuff in the parking lot. Then stops.
 
 **2. Work** — repeat until nothing's left to decide

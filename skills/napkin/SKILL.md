@@ -13,7 +13,7 @@ Before any code, one sentence at the top of the entry file or README:
 
 > QUESTION: Does a three-state model (draft → active → archived) survive the "un-archive with pending edits" case?
 
-Can't phrase a single question? You're not sketching — you're building without a plan. Stop and run a hot-seat pass to find the question. Napkins that answer the wrong question are pure waste, and "wrong question" only becomes visible after the code exists — the written line is what makes it visible.
+Can't phrase a single question? You're not sketching — you're building without a plan. Stop and run a hot-seat pass to find the question (no hot-seat skill installed? ask one question at a time until the question fits in one sentence). Napkins that answer the wrong question are pure waste, and "wrong question" only becomes visible after the code exists — the written line is what makes it visible.
 
 ## Pick a branch
 

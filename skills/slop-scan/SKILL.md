@@ -17,7 +17,7 @@ description: Look at a rendered website and answer "does this visually have the 
 bash scripts/render.sh <url | folder | file.html> <outdir>
 ```
 
-It loads the page in Chromium (serving a local folder itself), measures every fingerprint from computed styles and visible text, and saves `desktop-top.png`, `desktop-full.png`, `mobile-full.png` and `render-scan.json`. The first run installs Playwright into `~/.cache/slop-scan`. If it fails twice, stop fighting tooling: use Claude in Chrome or ask for screenshots.
+It loads the page in Chromium (serving a local folder itself), measures every fingerprint from computed styles and visible text, and saves `desktop-top.png`, `desktop-full.png`, `mobile-full.png` and `render-scan.json`. It needs Node.js with npm, plus Python 3 when the target is a local folder or file (and for `scan.py` in step 5). The first run installs Playwright into `~/.cache/slop-scan`. If it fails twice, stop fighting tooling: use Claude in Chrome or ask for screenshots.
 
 For a repo with a dev server, start it and pass the localhost URL.
 

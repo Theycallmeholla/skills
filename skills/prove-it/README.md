@@ -106,6 +106,7 @@ Committed at the repo root, it makes the whole run take no arguments. A layer is
 | **Deploy check** | `stamp-version.sh` writes the built commit into `version.json`; `--wait 600` polls until the live commit is HEAD and CI has finished |
 | **Page check** | Literal match against the saved response body, cache-busted. A 200 alone proves nothing |
 | **Also covers** | Claims that something is absent (search the whole repo first) and "I can't" (try the underlying API first) |
+| **Needs** | `bash` and `curl`, plus `git` for the code layer. The CI layer uses the GitHub `gh` CLI; without it that layer reads UNVERIFIED and you check CI by hand |
 | **Ships with** | `scripts/verify.sh`, `scripts/stamp-version.sh` |
 
 ## Plays well with

@@ -30,7 +30,7 @@ If someone genuinely out-swipes a 100-card pool before the meter fills, you'll g
 
 **1 — Name the facets.** Pick the 5–7 dimensions that actually matter for *this* topic and name them in the topic's own vocabulary. `references/question-craft.md` has the lens set and worked examples. Facets drive the coverage meter the user sees, so they should read like plain nouns: `budget`, `vibe`, `who it's for` — not `dimension_3`.
 
-**2 — Build the pool** — 60–100 cards. Every facet gets a full ladder: several broad `depth: 1` cards, then `depth: 2` and `depth: 3` cards underneath them for when that facet turns out to be where the heat is. The engine surfaces the deep ones only if the shallow ones land, so writing them costs you nothing when they aren't needed. Then:
+**2 — Build the pool** — 70–110 cards. Every facet gets a full ladder: several broad `depth: 1` cards, then `depth: 2` and `depth: 3` cards underneath them for when that facet turns out to be where the heat is. The engine surfaces the deep ones only if the shallow ones land, so writing them costs you nothing when they aren't needed. Then:
 
 ```
 Read assets/deck.html, replace __DECK_JSON__ with your deck JSON,
@@ -95,11 +95,11 @@ Two signals outrank everything else in the message, because both mean someone st
 - **An edited card** (the `EDITED CARDS` section). They tapped a word, rewrote it, and answered *their* version — "Under $5k" became "Under $15k", then YES. The rewrite is a correction of your assumption and the swipe is their answer to the corrected statement. Build the brief on their wording, never yours, and note that the widget already counted your prediction on that card as a miss — an edit is by definition a surprise.
 - **A note** (the `NOTES` section). A direct statement. Act on it and quote it in the brief.
 
-Contradictions are information, not noise. If someone swipes up on "ship it in three weeks" and up on "it should feel handcrafted," don't average them — write a card that forces the tradeoff and see which way it falls.
+Contradictions are information, not noise. If someone swipes up on "ship it in three weeks" and up on "it should feel handcrafted," don't average them — when you can see the collision coming, put a card in the pool that forces the tradeoff and see which way it falls (a refill batch is the other place for one). If it only shows up in the final message, name it under "The tension I'm reading" instead of sending another deck.
 
 ## Writing cards
 
-Two references carry the detail. Read **`references/question-craft.md`** before building deck 1 — it has the facet lens set, the eight card styles, deck composition ratios, and a table of weak cards rewritten into strong ones. Read **`references/worked-example.md`** if you haven't run this loop before — it's one complete trace from a vague prompt through two decks to the finished brief, including how to reason from a handoff message to the next deck.
+Two references carry the detail. Read **`references/question-craft.md`** before building the pool — it has the facet lens set, the eight card styles, pool composition ratios, and a table of weak cards rewritten into strong ones. Read **`references/worked-example.md`** if you haven't run this loop before — it's one complete trace from a vague prompt through the pool and the handoff message to the finished brief, including what to do if the pool runs dry first.
 
 The rules that matter most:
 
@@ -109,7 +109,7 @@ The rules that matter most:
 - **Concrete beats abstract.** "Under $5k" beats "budget-conscious." "Like Linear's onboarding" beats "clean and modern."
 - **Half the deck should be capable of a no.** Write cards you genuinely expect to be rejected. If you can predict every swipe, the deck is decoration.
 - **Never ask for a number** — offer a threshold to react to. They can tap the number and counter-offer their own ("$5k" → "$15k"), which is exactly the answer you wanted, so make thresholds concrete enough to be worth correcting.
-- **Spread the facets.** Every facet gets a card in deck 1; no facet gets more than three cards in one deck. Tunnel vision on one dimension is the most common way this goes wrong.
+- **Spread the facets.** Every facet gets its own full ladder; no single facet should swallow the pool. Tunnel vision on one dimension is the most common way this goes wrong.
 
 ## Knowing when to stop
 

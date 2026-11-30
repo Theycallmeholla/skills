@@ -112,7 +112,7 @@ bash scripts/convert.sh
 
 ## Not for
 
-Quick one-off captures in your own logged-in browser. The `claude-in-chrome` `gif_creator` tool is far simpler for that. Use this skill when you need a re-runnable script, MP4, a high-quality GIF, a clean-profile recording or CI repeatability.
+Quick one-off captures in your own logged-in browser. The `claude-in-chrome` `gif_creator` tool is far simpler for that, if you have the Claude in Chrome extension. Use this skill when you need a re-runnable script, MP4, a high-quality GIF, a clean-profile recording or CI repeatability.
 
 ---
 

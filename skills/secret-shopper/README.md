@@ -21,7 +21,8 @@ flowchart TB
     M -->|tasks given| T["Tasks<br/><i>rewritten in the shopper's words</i>"]
     M -->|no tasks| E["Explore<br/><i>2 to 3 obvious jobs, then a short wander</i>"]
     M -->|after fixes| RR["Re-run<br/><i>same shopper and tasks, run blind</i>"]
-    T & E & RR --> F["First look<br/><i>before scrolling or tapping</i>"]
+    T & E & RR --> N["Say what's being tested<br/><i>target and tasks, before the first click</i>"]
+    N --> F["First look<br/><i>before scrolling or tapping</i>"]
     F --> L["Every step<br/><i>screenshot, predict, tap, log</i>"]
     L --> K["Leak check<br/><i>did insider knowledge slip in?</i>"]
     K --> O["Report<br/><i>TL;DR in chat, full file saved</i>"]
@@ -29,7 +30,7 @@ flowchart TB
     classDef step fill:#FBEAD5,stroke:#1D1A16,color:#1D1A16
     classDef you fill:#3D2410,stroke:#1D1A16,color:#FF9F43
     classDef out fill:#F6F1E7,stroke:#1D1A16,color:#1D1A16,stroke-width:3px
-    class S,T,E,RR,F,L,K step
+    class S,T,E,RR,N,F,L,K step
     class M you
     class O out
 ```
@@ -40,7 +41,7 @@ Tasks are always rewritten as the shopper's goal. If the button says "Request Se
 
 ```markdown
 # Secret Shopper: [site or app] — [date]
-**Shopper:** [one line] · **Device:** [phone 390 / desktop 1440] · **Browser:** [Chrome / Firefox] · **Mode:** [tasks / explore / re-run] · **Clicks:** [coordinates / snapshot]
+**Shopper:** [one line] · **Device:** [phone 390 / desktop 1440] · **Browser:** [Chrome / Firefox] · **Mode:** [tasks / explore / re-run] · **Clicks:** [coordinates / snapshot] · **Data:** [real / demo]
 
 ## TL;DR
 - **Verdict:** [one sentence, in the shopper's voice]
@@ -61,12 +62,17 @@ I thought it was… / for… / I'd tap… → Reality: [right or wrong, one line
 3. **WHERE'S…? · Blocker** — Looking for prices: "Checked Services, then About, then the bottom of the page. Nothing." → GAVE UP, would call the next plumber.
 
 ## Questions I'd ask someone who works here
+## Things I expected to find and didn't
 ## What was easy (don't break these)
+## Not covered this run
+- [areas, menus or kinds of user this run didn't touch]
+- **Next run I'd suggest:** [the shopper and 2–4 tasks, ready to go]
+
 ## Builder notes (out of character)
 [Top 3–5 fixes, one line each, pointing to moment numbers]
 ```
 
-<sub>Format from <a href="SKILL.md">the SKILL.md</a> (last three sections shortened here), including its sample moments for a fictional plumber's site. Saved as <code>secret-shopper-&lt;site&gt;-&lt;YYYY-MM-DD&gt;.md</code>. Task results use ✅ easy · ⚠️ struggled · ❌ gave up · 🚫 blocked · ⏸ hard stop.</sub>
+<sub>Format from <a href="SKILL.md">the SKILL.md</a> (the sections after Moments are shortened here), including its sample moments for a fictional plumber's site. On demo or staging data the header says so, and moments that real data would make disappear are tagged "(demo data)" and kept out of the blocker count. Saved as <code>secret-shopper-&lt;site&gt;-&lt;YYYY-MM-DD&gt;.md</code>. Task results use ✅ easy · ⚠️ struggled · ❌ gave up · 🚫 blocked · ⏸ hard stop.</sub>
 
 <details>
 <summary><b>What a re-run adds</b></summary>
@@ -113,7 +119,7 @@ Each one is rated from the shopper's side: **Blocker** (couldn't do it, or I'd l
 | **Patience** | Low gives up after about 3 dead ends, medium about 5. Then GAVE UP is logged and a determined mode tests the rest |
 | **Device** | Phone-size (about 390 wide) for public and local-business sites; desktop for web apps and dashboards |
 | **Hard stops** | Passwords, card numbers, account creation, payments and deletes stay with you. A final submit happens only if you asked, once, with fake data |
-| **Scope** | First look, 2 to 4 tasks and a short wander. Not a site crawl |
+| **Scope** | First look, 2 to 4 tasks and a short wander. Not a site crawl. The report lists what the run didn't cover and proposes the next one |
 | **Ships with** | `references/browser-playbook.md`, `references/rerun.md`, `agents/openai.yaml` |
 
 ## Plays well with

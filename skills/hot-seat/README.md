@@ -32,6 +32,7 @@ Or just drop a plan and ask for it to be challenged.
 | **Facts are Claude's job** | Anything findable in the code or docs gets looked up, not asked |
 | **Decisions are yours** | Every real choice goes to you, even when Claude is sure |
 | **Every question has a pick** | Disagree and it moves on. It only pushes back if you contradict yourself |
+| **Asked so you can answer** | Plain words, no shorthand, and what each option changes for you. If you still can't weigh it after one plain re-ask, it takes its pick, tells you in one line, and logs it that way |
 | **Upstream first** | It never asks B while pretending A is settled |
 
 ## How it runs
@@ -65,7 +66,7 @@ flowchart LR
 - **Queue tech:** existing Redis, not SQS — already deployed; scale doesn't justify a migration
 ```
 
-One line per decision, with the reason. Any line that's hard to reverse and a real trade-off gets offered as a permanent ADR through [connotation-cop](../connotation-cop/).
+One line per decision, with the reason. Any line that's hard to reverse, surprising later and a real trade-off gets offered as a permanent ADR through [connotation-cop](../connotation-cop/).
 
 ## Stat sheet
 

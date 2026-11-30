@@ -27,7 +27,7 @@ Both are ineligible, not errors. Skip, list under *Waiting on you* with what's m
 Work mode steps 1–5 unchanged. After step 5 (tend the board), before step 6:
 
 1. **Re-fetch the board body.** Not cached — another session may have moved it (`github-ops.md:22`). Re-read *Destination* while it's in hand.
-2. **Re-query up-next** (`github-ops.md:50`). Open, unblocked, unclaimed, in board order.
+2. **Re-query up-next** (`github-ops.md`, "Up-next query"). Open, unblocked, unclaimed, in board order.
 3. **Run the stop checks below.** Any one fires → terminal sign-off, done.
 4. **Take the first eligible ticket.** Print one line — `✓ <resolved ticket> — <gist> · taking <next ticket>` — and go back to Work step 2. No sign-off between tickets; the sign-off is a stopping artifact.
 5. **Skip, don't stall.** First up-next ticket ineligible but a later one eligible? Take the later one. The skipped ticket goes on *Waiting on you*. It is not claimed, not closed, not reordered.
@@ -79,7 +79,7 @@ Template: [templates.md](templates.md#run-sign-off).
 ## Never, during a run
 
 - **Never unclaim.** A stale claim is skipped, full stop. Hard rule 4 requires asking the human first, and there's no human to ask.
-- **Never contest a claim.** Assignee appeared between check and claim → next eligible ticket (`github-ops.md:74`).
+- **Never contest a claim.** Assignee appeared between check and claim → next eligible ticket (`github-ops.md`, "Concurrency etiquette").
 - **Never guess a `Runs:`.**
 - **Never answer the human's side of a hot-seat.** A run that resolves a hot-seat ticket alone has broken the skill.
 - **Never roll into Snapshot.**

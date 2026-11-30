@@ -25,7 +25,7 @@ Two or three questions per round, not a form. Cover:
 - What are the constraints (no new dependencies, must reuse existing X, must not change public API shape, etc.)?
 - What would make this obviously wrong if it happened (edge cases, the failure mode the user is actually worried about)?
 
-If the user can't yet answer what "done" looks like in checkable terms, stop and say this belongs on a `whiteboard` first — `gameplan` is for a change whose shape is already known well enough to contract, not for open-ended exploration.
+If the user can't yet answer what "done" looks like in checkable terms, stop and say the change needs shaping first (on a `whiteboard`, if that skill is installed) — `gameplan` is for a change whose shape is already known well enough to contract, not for open-ended exploration.
 
 ## Phase 3: Draft numbered criteria
 

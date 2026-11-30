@@ -107,7 +107,7 @@ A chat response in this order. No file artifact beyond the three state writes an
 Recorded, not deployed — blog wrote the record; the post was published by you/your CMS.
 
 ## <slug> — published
-https://cursivemedia.com/blog/local-seo-location-pages · 2026-08-01 · draft-v3
+https://lanternmedia.example/blog/local-seo-location-pages · 2026-08-01 · draft-v3
 
 ### Gate
 No open boundary or fabrication findings.        ← or: BLOCKED, with IDs
