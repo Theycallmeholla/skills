@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" role="img" aria-label="Example code audit report for a fictional project: severity chart, findings table, and a 7/30/90-day plan">
-  <rect x="14" y="14" width="1172" height="672" rx="14" fill="#1D1A16"/>
-  <rect x="4" y="4" width="1172" height="672" rx="14" fill="#F6F1E7" stroke="#1D1A16" stroke-width="3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 810" width="1200" height="810" role="img" aria-label="Example code audit report for a fictional project: severity chart, findings table, a coverage strip showing what was audited in full, sampled or not audited, and a 7/30/90-day plan">
+  <rect x="14" y="14" width="1172" height="782" rx="14" fill="#1D1A16"/>
+  <rect x="4" y="4" width="1172" height="782" rx="14" fill="#F6F1E7" stroke="#1D1A16" stroke-width="3"/>
 
   <!-- header -->
   <rect x="4" y="4" width="1172" height="76" rx="14" fill="#0F7C8C"/>
@@ -52,7 +52,33 @@
     <text x="36" y="472">✓ README gets you running</text>
   </g>
 
+  <!-- coverage -->
+  <line x1="36" y1="500" x2="1144" y2="500" stroke="#1D1A16" stroke-width="2"/>
+  <text x="36" y="532" font-family="Display700" font-size="18" fill="#0F7C8C" letter-spacing="3">COVERAGE: WHAT WAS AND WASN'T AUDITED</text>
+  <rect x="36.0" y="548" width="150" height="46" fill="#DDEFD9" stroke="#1D1A16" stroke-width="2"/>
+  <text x="46.0" y="567" font-family="Body700" font-size="15" fill="#1D1A16">Security</text>
+  <text x="46.0" y="586" font-family="Body400" font-size="14" fill="#1D1A16">Full</text>
+  <rect x="195.7" y="548" width="150" height="46" fill="#FBEAD5" stroke="#1D1A16" stroke-width="2"/>
+  <text x="205.7" y="567" font-family="Body700" font-size="15" fill="#1D1A16">Code quality</text>
+  <text x="205.7" y="586" font-family="Body400" font-size="14" fill="#1D1A16">Sampled</text>
+  <rect x="355.3" y="548" width="150" height="46" fill="#FBEAD5" stroke="#1D1A16" stroke-width="2"/>
+  <text x="365.3" y="567" font-family="Body700" font-size="15" fill="#1D1A16">Performance</text>
+  <text x="365.3" y="586" font-family="Body400" font-size="14" fill="#1D1A16">Sampled</text>
+  <rect x="515.0" y="548" width="150" height="46" fill="#DDEFD9" stroke="#1D1A16" stroke-width="2"/>
+  <text x="525.0" y="567" font-family="Body700" font-size="15" fill="#1D1A16">Dependencies</text>
+  <text x="525.0" y="586" font-family="Body400" font-size="14" fill="#1D1A16">Full</text>
+  <rect x="674.7" y="548" width="150" height="46" fill="#DDEFD9" stroke="#1D1A16" stroke-width="2"/>
+  <text x="684.7" y="567" font-family="Body700" font-size="15" fill="#1D1A16">Architecture</text>
+  <text x="684.7" y="586" font-family="Body400" font-size="14" fill="#1D1A16">Full</text>
+  <rect x="834.3" y="548" width="150" height="46" fill="#DDEFD9" stroke="#1D1A16" stroke-width="2"/>
+  <text x="844.3" y="567" font-family="Body700" font-size="15" fill="#1D1A16">Testing</text>
+  <text x="844.3" y="586" font-family="Body400" font-size="14" fill="#1D1A16">Full</text>
+  <rect x="994.0" y="548" width="150" height="46" fill="#F9D9D6" stroke="#1D1A16" stroke-width="2"/>
+  <text x="1004.0" y="567" font-family="Body700" font-size="15" fill="#1D1A16">Docs &amp; ops</text>
+  <text x="1004.0" y="586" font-family="Body400" font-size="14" fill="#1D1A16">Not audited</text>
+
   <!-- plan -->
+  <g transform="translate(0,110)">
   <line x1="36" y1="500" x2="1144" y2="500" stroke="#1D1A16" stroke-width="2"/>
   <text x="36" y="534" font-family="Display700" font-size="18" fill="#0F7C8C" letter-spacing="3">THE PLAN, ALREADY PRIORITIZED</text>
   <g stroke="#1D1A16" stroke-width="2.5">
@@ -70,5 +96,6 @@
     <text x="422" y="636">Fix the orders N+1 (F-03)</text>
     <text x="790" y="612">Empty catches + error style (F-04, F-06)</text>
     <text x="790" y="636">Add a data layer (F-07)</text>
+  </g>
   </g>
 </svg>

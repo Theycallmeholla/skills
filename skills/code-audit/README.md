@@ -37,7 +37,7 @@ flowchart TB
 ## What you get
 
 <p align="center">
-  <img src="../../docs/media/code-audit/report.svg" alt="Example report for a fictional project: 1 critical, 2 high, 2 medium, 1 low, 1 info finding, a findings table with file locations, and a 7/30/90-day plan" width="100%">
+  <img src="../../docs/media/code-audit/report.svg" alt="Example report for a fictional project: 1 critical, 2 high, 2 medium, 1 low, 1 info finding, a findings table with file locations, a coverage strip (what was audited in full, sampled or not audited), and a 7/30/90-day plan" width="100%">
 </p>
 <sub>Illustrative example. The project is fictional; the layout follows <a href="assets/report-template.md"><code>assets/report-template.md</code></a>.</sub>
 
