@@ -31,7 +31,7 @@ flowchart LR
     class O out
 ```
 
-Stagehand needs an LLM key (`ANTHROPIC_API_KEY`, or the key for whichever model is configured), so that's confirmed first. If you agree, Claude Code runs the whole pipeline itself and checks the MP4's duration and both file sizes before calling it done.
+Stagehand needs an LLM key (`ANTHROPIC_API_KEY`, or the key for whichever model is configured), so that's confirmed first. With no key, it writes plain Playwright steps against the real on-screen labels instead. If you agree, Claude Code runs the whole pipeline itself and checks the MP4's duration and both file sizes before calling it done.
 
 ## What you get
 

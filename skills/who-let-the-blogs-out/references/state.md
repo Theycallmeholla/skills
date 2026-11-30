@@ -344,7 +344,7 @@ Same three-value logic as `altText` in `media.json`, and for the same reason.
 The brief's full shape belongs to `brief`. Two of its frontmatter keys belong here, because other commands read them and a contract only one command knows is not a contract.
 
 ```yaml
-thesis: "Its fucking important to respond to reviews. That is what the post argues."
+thesis: "Its really important to respond to reviews. That is what the post argues."
 businessPurpose:
   audience: owner-operators who have never replied to a review
   searchIntent: whether replying is worth the time

@@ -145,7 +145,7 @@ If you can't read the existing test files (permission, missing, etc.), note it i
 The user wants code generation, not suggestions:
 > "Just write the tests for me."
 
-Reply: "I can suggest the cases first — that's what this skill does. After you review them, I can write the code for the ones you want as a follow-up task. Should I produce the suggestions, or skip straight to writing?"
+Reply: "I can suggest the cases first — that's what this skill does. After you review them, I can write the code for the ones you want as a follow-up task. I'll start with the suggestions now."
 
 The user wants assessment, not suggestions:
 > "Are these tested?"

@@ -101,7 +101,7 @@ They are also the diagnostic set. When someone says "it did the thing again," fi
 - *"Does that distinction change what you'd tell a client?"* (asks the author to reason about the assistant's research finding)
 - *"Who's right?"* (manufactures a conflict, then makes the author adjudicate it)
 - Any question that needs a follow-up message to explain what it meant.
-- Any option written in the assistant's shorthand rather than the author's vocabulary — the real one was *"Book a call, bring the proposal,"* answered with *"Send us a pitch? wtf does that even mean?"*
+- Any option written in the assistant's shorthand rather than the author's vocabulary — the real one was *"Book a call, bring the proposal,"* answered with *"Send us a pitch? what does that even mean?"*
 
 **Rule:** 6, 8, 10. **Enforced by:** `interview.md` question rules, materiality test, anti-pattern table.
 

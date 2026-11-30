@@ -50,10 +50,10 @@ Each of these was really asked in a real session. Each is banned.
 | "This post hands the reader a checklist they could use to reject YOU. Comfortable?" | Abstract, adversarial, asks them to model your worry. Real answer received: *"huh what do you mean?"* | Don't ask. Decide whether the company appears, per Rule 6. |
 | "Should the post answer its own checklist about Lantern?" | A routine editorial decision dumped on the user. Real answer: *"WHAT ARE YOU SAYING???? I DONT UNDERSTAND WHAT YOU MEAN"* | Decide it. If Lantern is a real, factual example of the thing, use it. |
 | "Who's right?" (author vs. a source) | Manufactures a conflict, then makes the author adjudicate it. Real answer: *"Google says the OPPOSITE??? WHAT??"* | Resolve the source reading yourself under Rule 3, and only raise it if it genuinely blocks the thesis. |
-| "Does that distinction change what you'd tell a client?" | Asks them to reason about your research finding. Real answer: *"Bro this is still confusing as fuck to me."* | Ask what they tell clients. Full stop. Don't attach your finding to it. |
+| "Does that distinction change what you'd tell a client?" | Asks them to reason about your research finding. Real answer: *"Bro this is still so confusing to me."* | Ask what they tell clients. Full stop. Don't attach your finding to it. |
 | "Before I told you that, what would you have said?" | Adversarial and useless — it tests them instead of collecting anything publishable. | Ask what they'd say now, once, plainly. |
 | "Do you actually manage Google Business Profiles?" when the state already says so | Re-asking a known fact teaches the user the system doesn't read its own files. | Read the bank and the vault first. Confirm in one line at most, or skip. |
-| "Someone finishes this post. What do you want them to do?" with option *"Book a call, bring the proposal"* | Option text written in your shorthand, not theirs. Real answer: *"Send us a pitch? wtf does that even mean? what pitch?"* | Write options in the author's own vocabulary, or ask open. |
+| "Someone finishes this post. What do you want them to do?" with option *"Book a call, bring the proposal"* | Option text written in your shorthand, not theirs. Real answer: *"Send us a pitch? what does that even mean? what pitch?"* | Write options in the author's own vocabulary, or ask open. |
 
 ### What a good question looks like
 
@@ -128,7 +128,7 @@ First message: one line of frame — *"Before I write this as you, I want your a
 
 ### If the user shows confusion, Rule 8 fires immediately
 
-Signals: "what do you mean" · "I don't understand" · "wtf are you saying" · all-caps · a question that hands your own jargon back to you.
+Signals: "what do you mean" · "I don't understand" · "what are you even saying" · all-caps · a question that hands your own jargon back to you.
 
 The response is **shorter, not longer**:
 
