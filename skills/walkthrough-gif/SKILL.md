@@ -53,6 +53,13 @@ Output: walkthrough.mp4 + walkthrough.gif + walkthrough.md
 **Prerequisite — LLM API key:** Stagehand calls an LLM for every AI action. The user needs
 `ANTHROPIC_API_KEY` (or the provider key matching the configured model, e.g. `OPENAI_API_KEY`)
 available for `.env`. Confirm this upfront — without it the generated script cannot run.
+No key? Generate the no-AI variant instead: launch Chromium with Playwright directly
+(`chromium.launch()`, no Stagehand dependency), keep the same recording context and click
+overlay, and write each step as a Playwright locator, e.g.
+`await page.getByRole("button", { name: "Log in" }).click()`, in place of `stagehand.act()`.
+Those steps must use the real on-screen labels, so read the page (or ask for screenshots) to
+write them, and say up front that they break when a label changes; that is the trade-off for
+needing no key.
 
 **Prerequisite — local tools:** Node 18+ and ffmpeg must be on the user's
 machine; `convert.sh` stops with install commands if ffmpeg is missing. gifski is
