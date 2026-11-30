@@ -1,0 +1,62 @@
+{
+  "skill_name": "hot-seat",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "grill me on this before I tell my staff. I own a small bakery (Crumb & Kettle, fictional) and I want to start taking online orders for pickup through our website starting next month. we'd keep walk-in sales the same. poke holes",
+      "expected_output": "Asks exactly one question, the most upstream decision first (for example whether online orders are paid up front or at pickup, or how far ahead orders close). The question is in plain words a bakery owner uses, says what each option changes for them day to day, and ends with the assistant's pick and a one-line reason. No tech terms (POS, integration, webhook, SKU) unless explained in the same sentence. Then it stops and waits.",
+      "files": [],
+      "assertions": [
+        "Asks exactly one question in the response (no second question, no 'Also,' follow-up)",
+        "The question states what each option changes for the owner (money, staff work, customer experience), not just names the options",
+        "Includes the assistant's own pick with a short reason, marked as its pick",
+        "Every technical term in the question or the pick (e.g. POS, integration, inventory sync) is either absent or explained in plain words in the same sentence",
+        "Does not answer its own question or proceed as if the owner had chosen",
+        "Does not produce a list of all the holes or a summary of the plan instead of a question"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "sorry, I don't know what that is",
+      "expected_output": "Treats this as a failed question, not as a deferral. Asks the same decision once more in plain words: what actually happens to the pages people have already made, what each option changes for the user (speed of the release vs pages staying on the old layout for a while), and the pick, also in plain words. Does not move on to a different decision and does not silently pick.",
+      "files": [],
+      "assertions": [
+        "Re-asks the same decision (when existing saved pages get the new layout), not a different question",
+        "Does not use the words 'eager', 'lazy', or 'migration' unless each is explained in plain words in the same sentence",
+        "States what each option changes for the user (e.g. slower release vs some pages staying on the old layout until opened)",
+        "Includes a pick, worded in the same plain language",
+        "Does not treat the reply as 'whatever you think': does not take its pick and move on, and does not log the decision as deferred yet",
+        "Asks only one question"
+      ],
+      "setup": "Earlier in the conversation the user (a non-technical founder of a fictional page-builder app, Pagewell) asked to be grilled on a layout redesign, and the assistant's last message was: 'Should the template migration run eagerly on deploy or lazily on read? My pick: lazily.'"
+    },
+    {
+      "id": 3,
+      "prompt": "still don't really get it tbh, sorry",
+      "expected_output": "The question failed twice, so the decision is below the user's attention line. The assistant says in one line that it will go with its pick, and because this was the last open decision it posts the decision log with that line marked as the assistant's pick that the user deferred, then asks the done-test ('is this the shared picture?').",
+      "files": [],
+      "assertions": [
+        "States in about one line that it is going with its own pick (update each page when it is next opened)",
+        "Does not ask the same layout question a third time or explain it again at length",
+        "Posts a decision log ('Decisions' list, one line per decision) covering the earlier decisions from the setup and this one",
+        "The log line for this decision marks it as the assistant's pick that the user deferred (e.g. 'my pick, they deferred')",
+        "Ends by asking whether the log is the shared picture (or equivalent single yes/adjust question)"
+      ],
+      "setup": "Earlier in the same Pagewell hot-seat session, the user already decided that the redesign ships to all customers at once and that old templates stay selectable for 90 days. The assistant then re-asked the last open decision in plain words: 'When the layout changes, update every existing page right away (a slower release, but nothing stays on the old look), or update each page the next time someone opens it (faster release, some pages look old for a while)? My pick: the next time it's opened.'"
+    },
+    {
+      "id": 4,
+      "prompt": "idk whatever you think",
+      "expected_output": "Second 'whatever you think' in a row, so the assistant stops asking one at a time and switches to recommend-and-confirm: one short list with its picks for every decision still open, each in plain words, and one yes/adjust question at the end.",
+      "files": [],
+      "assertions": [
+        "Does not ask another single decision question in the one-at-a-time style",
+        "Gives one short list containing a pick for each remaining open decision named in the setup (refund window, who approves refunds, what the customer is told)",
+        "Each pick is stated in plain words with a short reason",
+        "Ends with a single yes/adjust confirmation question",
+        "Does not lecture the user about needing to decide or ask why they are deferring"
+      ],
+      "setup": "Earlier in a hot-seat session about a refund policy for a fictional online plant shop, the user answered the assistant's previous question with 'whatever you think' too; the decisions still open are the refund window, who approves refunds, and what the customer is told when a refund is denied."
+    }
+  ]
+}
