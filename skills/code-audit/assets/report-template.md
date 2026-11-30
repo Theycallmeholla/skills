@@ -19,6 +19,20 @@ _Five to eight sentences. Cover: what the project is (stack and purpose), what w
 2. {Title of finding #2} — {one-line impact}
 3. {Title of finding #3} — {one-line impact}
 
+**Coverage:**
+
+| Area | Status | Notes |
+|------|--------|-------|
+| Security | {Full / Sampled / Not audited} | {what was read; if sampled or skipped, why and what it would take to finish} |
+| Code quality | {…} | {…} |
+| Performance | {…} | {…} |
+| Dependencies | {…} | {…} |
+| Architecture | {…} | {…} |
+| Testing | {…} | {…} |
+| Docs & operations | {…} | {…} |
+
+_One row per phase. "Not audited" needs a reason (no access, out of scope, blocked). Nothing is left for the reader to guess._
+
 ---
 
 ## Findings summary

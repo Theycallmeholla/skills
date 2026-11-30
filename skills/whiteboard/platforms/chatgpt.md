@@ -14,7 +14,7 @@ Plan work too large for one session as a GitHub Issues decision map. Use ChatGPT
 
 When another skill is required, invoke it through ChatGPT's skill system before continuing. If it is unavailable, reproduce only its essential behavior:
 
-- hot-seat -- ask one decision question at a time and include a recommended answer
+- hot-seat -- ask one decision question at a time, in plain words that say what each option changes for the user, and include a recommended answer
 - napkin -- create the cheapest concrete artifact that can settle one question
 - connotation-cop -- settle conflicting terminology or record a hard-to-reverse decision
 

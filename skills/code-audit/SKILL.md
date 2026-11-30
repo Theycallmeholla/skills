@@ -122,6 +122,7 @@ Brief check, often surfaces real issues:
 Use `assets/report-template.md` as the skeleton. The structure:
 
 1. **Executive summary** (5–8 lines). Stack, scope audited, top 3 findings, overall health verdict.
+   Directly under it, a **Coverage** block: which phases ran in full, which were sampled or skipped and why (no access, too large, out of scope), and what it would take to finish them. The owner should never have to ask "is there more to audit?". Finish every phase you can reach before reporting; stopping early is only for a real blocker, and the block names it.
 2. **Findings table.** Every finding gets: ID, severity (Critical/High/Medium/Low/Info), category, title, file:line, one-line description.
 3. **Detailed findings.** Each finding expanded with: what it is, why it matters, evidence (code excerpt + file:line), recommended fix, effort estimate (S/M/L).
 4. **What's good.** Genuine strengths. Audits that only criticize get tuned out — the positive section calibrates and earns trust on the negatives.

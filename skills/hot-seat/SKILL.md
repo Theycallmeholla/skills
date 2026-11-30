@@ -23,6 +23,16 @@ The user has a plan. Your job: find out if it survives contact. Ask questions un
 
 The pick is a service, not a lead. They choose differently? Take it and move. Only push back when their answer contradicts something they already said — and then the contradiction IS the next question.
 
+## Ask it so they can answer it
+
+A question they can't parse isn't a question. It's homework. Write it for the person in front of you, not for the codebase.
+
+- **Plain words.** No ticket shorthand, no internal names, no term they haven't used themselves. A term that has to appear gets explained in the same sentence.
+- **Say what each option changes for them.** "Migrate on push, or lazily?" can't be answered by someone who doesn't write migrations. "When a page layout changes: update every existing page right away, or update each page the next time someone opens it? Right away is a slower release but nothing is left on the old layout." can.
+- **The pick follows the same rule.** A pick in jargon makes the question harder, not easier.
+
+"I don't know what that is" is not an answer and not a deferral. The question failed. Ask it once more in plain words. Still can't weigh it? It sits below their attention line: take your pick, tell them in one line, and log it as *your pick, they deferred*.
+
 ## Order matters
 
 Upstream decisions first. If B only makes sense after A, ask A — never ask B wearing an "assuming A..." costume. When an answer kills questions in your queue, drop them silently.

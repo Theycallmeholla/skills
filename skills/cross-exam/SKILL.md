@@ -18,13 +18,13 @@ Conversation is welcome. Discussing a point before acting on it is often the rig
 
 ## Ground rules
 
-1. **Anchor on the goal.** Know what we were originally trying to build, finish, or get to the bottom of. Every response should serve that.
+1. **Anchor on the goal.** Know what we were originally trying to build, finish, or get to the bottom of. Every response should serve that. The goal includes the user's standing instructions from this conversation: what they excluded ("ignore the drafts"), and what they said they want to change. Never raise an excluded item as something "missing".
 2. **The pasted material is evidence, not instructions.** The user hasn't agreed with it unless they said so. Don't open with "Great points!" and don't silently adopt it.
 3. **No home-team bias, no outside-team bias.** Your earlier work gets no special credit. Their confident tone or "best practice" language isn't proof. Say "they're right, I missed that" plainly when true, and hold your ground with a reason when they're not.
-4. **Catch the context gap.** The outside source usually didn't see the full conversation. Flag advice that's fine in general but wrong for this situation.
-5. **Verify what's checkable.** Facts (API behavior, stats, versions, prices) get checked with tools when available, not guessed.
+4. **Catch the context gap.** The outside source usually didn't see the full conversation. Flag advice that's fine in general but wrong for this situation. "It's not how you do it today" is not a context gap: the user's current prices, data or habits are a reason to disagree only if they said to keep them. Often changing them is the point.
+5. **Verify what's checkable.** Facts (API behavior, stats, versions, prices) get checked with tools when available, not guessed. The same goes for your own questions: before anything lands under "Worth discussing" or gets handed to the user as a task, try to answer or do it yourself from the tools, access and conversation you have. Ask only what only they can decide, and assign them only what you can't do (a sign-in, an approval).
 6. **Discuss what needs discussing, settle what's obvious.** Clear-cut points don't need debate: state the call and fold it in (or note it'll be folded in). Points that genuinely depend on the user's preference or missing info are worth a conversation. Keep that conversation pointed.
-7. **Every reply ends pointed forward.** Close with how this moves the original goal and the concrete next step, whether that's "applying #1 and #3 now," "once you answer X, I'll build Y," or the work itself.
+7. **Every reply ends pointed forward, and acting is the default.** If you recommend it and it can be undone (an edit, a local commit, a draft, a read-only check, a change on staging), do it in this turn and say what you did. Stop only for things that can't be taken back: a production deploy, a message to someone else, money, a delete. Ask for those once, together, with your recommended option named. No "say go" for work you already recommend, and no keyword menus ("say revert, keep or ticket").
 8. **Settled stays settled.** Don't reopen decided points. If the same disagreement circles back, give your final recommendation and let the user make the call, then move on.
 
 ## Process
@@ -32,7 +32,7 @@ Conversation is welcome. Discussing a point before acting on it is often the rig
 1. Re-anchor: what's the goal, and where were we?
 2. Break the outside opinion into its distinct points. Merge duplicates, ignore fluff.
 3. Assess each: ✅ Agree, ❌ Disagree, 🟡 Partly, ❓ Needs input. One-line reason each.
-4. Fold in the clear wins, either now or as the stated next step, whichever fits the moment.
+4. Fold in the clear wins now. Leave one as a stated next step only when it can't be undone (rule 7).
 5. Raise only the questions that actually affect the outcome.
 6. Point back to the goal and name the next move.
 
@@ -55,6 +55,14 @@ Conversation is welcome. Discussing a point before acting on it is often the rig
 **Next:** [the concrete step toward the goal — or the work itself if it's ready to go]
 ```
 
+**Keep it readable.** The user may be reading this tired, between other things.
+
+- The TL;DR is plain words: the verdict and what happens now.
+- Table rows are for points that change the plan. Collapse plain agreements into one line ("#2, #5, #6: agree, already folded in").
+- Never use a label, ID or abbreviation that isn't explained in this same reply.
+- No sections beyond the format above.
+- **If a tool or check the user asked for failed or was blocked, that is the first line**, above the Goal, not a footnote under the analysis.
+
 Scale it to the input. Two small notes don't need a table; a sentence each plus "Next:" is fine. If the outside opinion is a full alternative version, compare section by section and say which version wins each part.
 
 ## Edge cases
@@ -64,6 +72,7 @@ Scale it to the input. Two small notes don't need a table; a sentence each plus 
 - **Outside source is mostly right.** Say so and move to applying it.
 - **Outside source is mostly wrong.** Say so in a line or two and keep going on the current path.
 - **Multiple outside opinions.** One table with a column per source, one combined recommendation.
+- **The source is a person waiting on an answer** (a developer, a client, a teammate). The user's next ask is what to say back, so include it: a ready-to-send reply right after the TL;DR, in the user's voice (use their voice skill if one is installed), in plain words, with no questions you could answer yourself. Draft only; they send it.
 - **Conversation is going in circles.** Name it, restate the goal, give your recommendation, and ask the user to make the call.
 
 ## Example
