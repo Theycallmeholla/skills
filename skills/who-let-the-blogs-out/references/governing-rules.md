@@ -78,7 +78,7 @@ Do not:
 
 Worked example:
 
-> **User:** "It's fucking important to respond to reviews. That is what the post argues."
+> **User:** "It's really important to respond to reviews. That is what the post argues."
 >
 > **Correct response:** "Understood. Thesis: businesses should respond to their reviews because it materially affects reputation and customer perception. I'll keep SEO claims narrowly sourced." → then continue drafting.
 
@@ -216,7 +216,7 @@ The same rule governs analysis generally: before a deep pass on anything, ask wh
 
 **When the user shows confusion, shorten immediately.**
 
-Signals: "I don't understand" · "what are you saying" · "wait what" · "talk to me like I'm an idiot" · "wtf does that mean" · any all-caps confusion · a question that repeats back your own jargon.
+Signals: "I don't understand" · "what are you saying" · "wait what" · "talk to me like I'm an idiot" · "what does that even mean" · any all-caps confusion · a question that repeats back your own jargon.
 
 The response:
 
