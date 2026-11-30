@@ -11,7 +11,7 @@
 
 `write a handoff` · `hand this off` · `summarize for the next session` · `compact this`
 
-Add a note on what the next session is for and the document leans toward it. Name people instead ("to my developers") and it writes for them in plain language and also gives you the document in a form you can send. It only runs when you ask: the frontmatter sets `disable-model-invocation`.
+Add a note on what the next session is for and the document leans toward it. Name people instead ("to my developers") and it writes for them in plain language and also gives you the document in a form you can send. It runs when you ask for it, by name or in plain words ("write a handoff", "hand this off").
 
 ## How it runs
 

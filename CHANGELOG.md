@@ -1,0 +1,63 @@
+# Changelog
+
+Notable changes to the skills in this repo. Versions are git tags; install a fixed one with
+`git clone --branch <version> https://github.com/Theycallmeholla/skills.git`.
+
+A **breaking** change is one that can stop something working the way it did: a renamed skill,
+command or trigger phrase, a renamed output file or field, or a removed safety stop. Breaking
+changes are marked as such.
+
+## [1.1.0] - 2026-11-30
+
+### Added
+- **Test prompts** (`evals/evals.json`) for secret-shopper, cross-exam, whiteboard, hot-seat and
+  handoff. Each one checks a specific rule, including the rules added in 1.0.0.
+- **genie-proof-prompts:** a check-only mode. Point it at an existing prompt, spec or instruction
+  file and ask whether it's clear enough; you get a verdict, the loopholes that matter with the
+  exact line and the smallest fix, and what's already solid. Rewriting is still the default.
+- **prove-it:** on a FAIL, names the likely fix for each failure and offers to fix and re-run.
+  It still never fixes on its own.
+- **nick-saban:** when a command wrote files, its closing block offers to commit them. It still
+  never commits on its own.
+
+### Changed
+- **secret-shopper (breaking: a safety stop is now opt-in):** on your own app or its staging copy,
+  it signs in or creates a test account when you give it a test login in the conversation or tell
+  it to create one. The login is never written into the report or any file. It still never signs
+  in or signs up on anyone else's site, and card numbers, payments and deletes stay with you.
+- **elihadhd (breaking: two trigger phrases moved):** "overwhelmed" and "I'm lost" now go to the
+  overwhelmed skill when it's installed. Without it, elihadhd still handles them.
+
+### Fixed
+- **handoff:** removed a `disable-model-invocation` setting that sat inside `metadata`, where
+  Claude Code ignores it. The skill behaves exactly as before (it runs when you ask, by name or in
+  plain words); its page no longer claims otherwise. The README's frontmatter table now says
+  `metadata` settings have no effect.
+
+## [1.0.0] - 2026-11-30
+
+First release meant for sharing: 42 skills for Claude Code, the Claude app and ChatGPT.
+
+### Added
+- Six skills: are-we-there-yet, clipboard, overwhelmed, repo-changelog, team-of-rivals and
+  email-deliverability.
+- **code-audit:** a vibe-coded-app security checklist (30 items), a read-only live-site probe,
+  and a coverage table in every report.
+- New card art for twelve skills.
+
+### Changed
+- Every skill was read the way a stranger would use it: private names and examples removed,
+  requirements and fallbacks stated, hand-offs to other skills made conditional, and each skill's
+  page matched to what it does.
+- Usage-backed rules in hot-seat, whiteboard, handoff, cross-exam and secret-shopper (plain,
+  answerable questions; sign-offs you can act on cold; acting by default on reversible work;
+  naming the target before testing), and smaller ones in thirteen more skills.
+- whiteboard's ChatGPT version keeps working tickets that need nobody, like the Claude version.
+
+### Fixed
+- code-audit's inventory script failed on stock macOS bash; nick-saban's first-run setup command
+  was missing two required arguments; website-audit's example output path only existed in a
+  cloud sandbox; swipe-deck had leftover rules from its old multi-deck design.
+
+[1.1.0]: https://github.com/Theycallmeholla/skills/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/Theycallmeholla/skills/releases/tag/v1.0.0
