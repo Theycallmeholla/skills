@@ -326,7 +326,7 @@ Verified live on 2026-08-07, not read from descriptions.
 | `mcp__schema-org` | Works — caught an invalid property, returned suggestions |
 | `mcp__ga4-gtm` | Works — Google reachable, 17 accounts visible |
 | `mcp__serp` | **Broken** — Google CAPTCHA, Bing fallback returning unrelated results, wrapped URLs, empty PAA, no volume data |
-| Google Search Console | **Not wired.** Exists in the owner's other codebases |
+| Google Search Console | **Wired 2026-12-18** through `mcp__ga4-gtm__gsc_search_analytics`; decay math in `scripts/gsc_decay.py` |
 
 **GA4 is not a search-performance source.** Sessions by landing page only — no impressions, queries, or position.
 
@@ -368,11 +368,11 @@ Always-ask was rejected: it becomes a dialog the user clicks through, and then i
 5. **`review`** — connectors block, voice baseline, three GEO items.
 6. **`interview` and `brand`** — foundational mode, confirm mode, `brand learn`, `brand show`.
 7. **`plan`, `publish`, `verify`** — cluster fields, retrievability checklist, the new Reads.
-8. **`refresh`** — blocked on GSC.
+8. **`refresh`**: the performance signal landed 2026-12-18 (`scripts/gsc_decay.py`).
 
 ### Blocking dependency
 
-**Google Search Console must be wired before `refresh` v2 ships.** It is the only *required* connector in the mapping that does not exist in the environment. Without it, `refresh` keeps its three existing survey signals and reports the performance signal as unavailable per the preflight rules.
+**Resolved 2026-12-18.** Search Console is reachable through `mcp__ga4-gtm__gsc_search_analytics`. Where it isn't connected, `refresh` keeps its three existing survey signals and reports the performance signal as unavailable per the preflight rules.
 
 ---
 
