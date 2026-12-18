@@ -16,6 +16,8 @@ description: >
 allowed-tools:
   - Bash(python3 scripts/tells_metrics.py *)
   - Bash(python3 scripts/check_wiring.py)
+  - Bash(python3 scripts/gsc_decay.py *)
+  - Bash(python3 scripts/test_gsc_decay.py)
 ---
 
 # Who Let The Blogs Out
@@ -94,7 +96,7 @@ If `.blog/` does not exist, say so and point at `brand`. Do not create a partial
 | `export` | Ship | Write the post into the site's own files, in the format its existing posts use; never deploys | `post.json`, `draft-vN.md`, `media.json`, `claims.json`, `review-vN.json`, `brand.md` | site files only, plus `brand.md`'s `export` block the first time | `references/export.md` |
 | `publish` | Ship | Record the live URL; set re-verify dates; index the post | `post.json`, `claims.json`, `media.json`, `draft-vN.md` | `post.json`, `claims.json`, `registry.json` | `references/publish.md` |
 | `autopilot` | Run | After one questionnaire, runs everything from filing the replies to an export-ready draft with no user input. Takes the cautious default wherever a step would ask; halts only at five hard stops; never publishes | each chained command's Reads | each chained command's Writes — nothing of its own | `references/autopilot.md` |
-| `refresh` | Ship | Find aging posts; re-research; change plan plus a new version | `registry.json`, `claims.json`, `draft-vN.md` | `draft-v(N+1).md`, `claims.json`, `post.json` | `references/refresh.md` |
+| `refresh` | Ship | Find aging posts; re-research; change plan plus a new version | `registry.json`, `claims.json`, `draft-vN.md`, Search Console (survey) | `draft-v(N+1).md`, `claims.json`, `post.json` | `references/refresh.md` |
 
 Read the Reads and Writes columns as the wiring diagram: one command's Writes is the next one's Reads.
 
@@ -102,7 +104,7 @@ Two things the table can't show. **`write`, `revise`, and `refresh` each chain i
 
 **Commands are capabilities, not a queue you must drain.** Under Rule 10, run the step the situation needs. A user who has already chosen a topic does not get sent back through `plan`; a post with a full packet and an obvious angle does not need a ceremonial round of questions before `brief`.
 
-> **v2 status.** Everything in the spec has landed except one item: `refresh`'s search-performance decay signal, which is blocked on a Google Search Console connector and will stay unbuilt until one exists. Rationale and the corrections from the live runs: [`docs/wltbo-v2-spec.md`](https://github.com/Theycallmeholla/skills/blob/main/docs/wltbo-v2-spec.md).
+> **v2 status.** Everything in the spec has landed. The last item, `refresh`'s search-performance decay signal, runs through `scripts/gsc_decay.py` on Search Console data from the `ga4-gtm` MCP server. Rationale and the corrections from the live runs: [`docs/wltbo-v2-spec.md`](https://github.com/Theycallmeholla/skills/blob/main/docs/wltbo-v2-spec.md).
 
 ## Routing
 
@@ -138,7 +140,7 @@ The full contract — schemas, closed enums, ID rules, write rules, opinion-bank
 
 ## Acceptance tests
 
-Before shipping any change to this skill, run `python3 scripts/check_wiring.py`. It fails if a command isn't wired into the table, routing, help and references, or if the rule count drifts. It needs PyYAML (`pip install pyyaml`).
+Before shipping any change to this skill, run `python3 scripts/check_wiring.py`. It fails if a command isn't wired into the table, routing, help and references, or if the rule count drifts. It needs PyYAML (`pip install pyyaml`). After any change to the decay signal, also run `python3 scripts/test_gsc_decay.py`.
 
 
 `references/acceptance-tests.md` holds the regression cases this system is checked against — thesis stickiness, evidence discipline, opinion-bank provenance, interview quality, editorial autonomy, proportionality, plain-language recovery, workflow adaptation, and internal-machinery containment. Run them against any change to the rules above before shipping it.

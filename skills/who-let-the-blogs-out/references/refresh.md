@@ -2,7 +2,7 @@
 
 Returns a keep/update/remove/add change plan — every line carrying a location and a reason — and, when a slug is named, a new draft version in which every stale claim is resolved and everything still accurate survives untouched.
 
-**Reads:** `.blog/registry.json` · `.blog/posts/<slug>/claims.json` · `.blog/clients/<c>/facts.json` · `.blog/posts/<slug>/draft-vN.md` · `.blog/posts/<slug>/brief.md` · SERP (web search)
+**Reads:** `.blog/registry.json` · `.blog/posts/<slug>/claims.json` · `.blog/clients/<c>/facts.json` · `.blog/posts/<slug>/draft-vN.md` · `.blog/posts/<slug>/brief.md` · SERP (web search) · Search Console (survey mode, signal four)
 **Writes:** `.blog/posts/<slug>/draft-v(N+1).md` · `.blog/posts/<slug>/claims.json` · `.blog/posts/<slug>/post.json` · `.blog/registry.json`
 **Then runs:** `review`, automatically, whenever a new draft version was written.
 **Stops at:** Never rewrites wholesale — accurate material survives verbatim. Never publishes: the live page keeps showing the old text until a human ships the new version.
@@ -23,16 +23,45 @@ The survey is what lets the no-argument menu say *"4 published posts have claims
 
 ## Survey mode — no slug
 
-1. Read `registry.json`. Consider every post with `status` of `published` or `stale`. Drafts can't decay; nothing is live and nothing has accumulated anything to protect.
+1. Read `registry.json`. Consider every post with `status` of `published` or `stale`. Drafts can't decay; nothing is live and nothing has accumulated anything to protect. Signal four is the exception: it reads every post that has a live URL, as explained below.
 2. Flag on three signals:
    - **`staleClaims > 0`** — the strongest signal, because a live page is currently asserting something nobody has checked.
    - **Age since `publishedAt`** — no fixed threshold. A pricing or platform-behavior post is suspect at 9 months; a process explainer can hold for three years. Judge by what the post is about, and say which judgment you made.
    - **`currentVersion` never republished** — the registry says version 4 but `publishedAt` predates the last two revisions. That's a post whose live text isn't the text on disk, and it needs saying before anything else.
+   - **Search performance** — signal four, below. It surfaces posts; it never ranks them.
 3. For each flagged post, open `.blog/posts/<slug>/claims.json` and the client's `facts.json` to get the *specific* expiry — a date and a subject, not a count. "2 stale claims" is a number; "the Google title-length claim expired 2026-06-14" is something someone can act on.
 4. Rank by **cost of being wrong**, not by age: a live page stating an expired price or a superseded legal threshold outranks a three-year-old post whose only issue is that it's three years old.
 5. Recommend, don't run. Give the literal command per post and stop.
 
 The survey writes nothing — not even a `staleClaims` recount, and not a `published` → `stale` status flip. Someone asking "what's decayed?" has not asked for six records to be rewritten. If your count disagrees with the registry's, print both numbers and name the file; the per-post refresh is what reconciles them.
+
+### Signal four — search performance
+
+Survey mode only, never the no-argument menu: a router must not depend on a network call. Computed live, never stored (see `references/state.md`).
+
+**Which posts.** Every post with both `url` and `publishedAt` set is live, whatever its `status`. A refreshed post sits at `drafted` while its older version is still on the web, and it can still be decaying.
+
+**Connector.** Search Console is required for this signal. Use `gsc_search_analytics` from the `ga4-gtm` MCP server, or any source that returns the same rows. Call `gsc_list_sites` and pick the property that matches the post URLs' host. If several match, use the Domain property (`sc-domain:`). If none is reachable, it's a missing required connector: report it and ask once whether to run the survey on the other three signals or stop. If the user goes ahead, the survey says decay was not measured. It never implies nothing decayed.
+
+**Pull and compute.** The script does every number. Never do this arithmetic by hand.
+
+1. `python3 scripts/gsc_decay.py windows` prints three 28-day windows: current (ending 3 days ago, since final data lags), prior, and the same weekday-aligned window a year earlier.
+2. Pull each window with `dimensions: ["page"]`, `rowLimit: 25000` and a `page contains` filter on the blog path. Save each raw response to a JSON file in the scratchpad, untouched.
+3. `python3 scripts/gsc_decay.py diagnose --registry .blog/registry.json --current <cur> --prior <prior> --yoy <yoy> [--client <slug>]`
+
+**What it decides.** A post is flagged only when it's down more than 30% on impressions (or on clicks, when it had at least 20) **and**, with 5 or more comparable posts, at least 15 points worse than the median post. A site-wide dip fails the second test. Below 100 impressions in the prior window it says *insufficient volume to judge*. Down on the month but flat against a year earlier is *seasonal*, not decay. Each flag carries one diagnosis:
+
+| Pattern | Diagnosis | Does `refresh` fix it? |
+|---|---|---|
+| No impressions now | Dropped out of search | Not yet. Check indexing first (URL Inspection) |
+| Impressions ↓, position worse | Losing rankings | **Yes** |
+| Impressions ↓, position flat | Search demand fell | No. A `plan` conversation |
+| Impressions flat, clicks ↓, position flat | Something absorbed the click, often an AI Overview | No. Title/meta, or accept it |
+| Clicks ↓ from fewer than 20 | Noise | No |
+
+Thresholds are named constants at the top of the script, so recalibrating is one edit. Run `python3 scripts/test_gsc_decay.py` after changing any of them.
+
+**How to report it.** Fold the flags into the survey list in plain words, with the counts and the dates: *"lost its rankings: 447 → 279 impressions, average position 8 → 11 (Search Console, Oct 21–Nov 17 vs Nov 18–Dec 15)"*. Only a *losing rankings* flag earns a `wltbo refresh <slug>` line. Name the others' real next step instead. A post with no rows in either window gets one line saying it isn't showing in search, with URL Inspection as the check. Ranking still follows cost of being wrong (step 4): a performance flag never outranks a live expired claim on its own.
 
 ---
 

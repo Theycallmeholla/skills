@@ -7,6 +7,16 @@ A **breaking** change is one that can stop something working the way it did: a r
 command or trigger phrase, a renamed output file or field, or a removed safety stop. Breaking
 changes are marked as such.
 
+## [Unreleased]
+
+### Added
+- **who-let-the-blogs-out:** `refresh` survey mode gains its fourth signal, search-performance
+  decay. It pulls three 28-day windows from Search Console and `scripts/gsc_decay.py` computes
+  the numbers and the diagnosis: dropped out of search, losing rankings, search demand fell,
+  click absorbed (often an AI Overview), seasonal, or too little volume to judge. It only
+  surfaces posts and never re-ranks them. Nothing is stored. Offline checks are in
+  `scripts/test_gsc_decay.py`.
+
 ## [1.2.0] - 2026-11-30
 
 ### Added
