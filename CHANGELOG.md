@@ -16,6 +16,17 @@ changes are marked as such.
   click absorbed (often an AI Overview), seasonal, or too little volume to judge. It only
   surfaces posts and never re-ranks them. Nothing is stored. Offline checks are in
   `scripts/test_gsc_decay.py`.
+- **team-of-rivals:** `rivals.py stats` shows failures, speed, answer length and best catches per
+  model across every run, and `reveal --best <letter>` records the best catch and adds who was who
+  to the verdict.
+
+### Changed
+- **team-of-rivals:** each rival now gets instructions for its own habits on top of shared house
+  rules (mark claims checked or unchecked, never invent numbers, about 1,500 words). A failed rival
+  shows its real error instead of a login hint, one that dies asking for a tool nobody can approve
+  gets one retry, and the skill stops and asks before dropping a rival. The Claude rival runs
+  without the user's personal output style. `opencode` now defaults to a free model whose provider
+  states zero retention and no training.
 
 ## [1.2.0] - 2026-11-30
 
