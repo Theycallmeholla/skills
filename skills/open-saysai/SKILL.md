@@ -35,7 +35,7 @@ The visibility chain is **reachable → indexed → retrieved → cited → reco
 - Log requests claiming a crawler UA ≠ verified crawler traffic. Call them **UA-attributed** until matched to the vendor's published IP ranges or reverse/forward DNS. Fake crawler traffic is common.
 - Crawlable ≠ indexed ≠ retrieved ≠ cited ≠ recommended.
 - Indexed in Google Search = eligible for Google AI features, not evidence of being cited in them. Report search-index evidence and AI-citation evidence separately.
-- No citation dashboard ≠ citations cannot be measured. Controlled prompt tests are a measurement method; Bing AI Performance covers Microsoft surfaces only. Say "measurement is incomplete" and name the gap.
+- No citation dashboard ≠ citations cannot be measured. Controlled prompt tests are a measurement method; Search Console covers Google AI Overviews and AI Mode, Bing AI Performance covers Microsoft surfaces, and ChatGPT Business Hub covers claimed businesses. Say "measurement is incomplete" and name the gap.
 - A fact missing from one page ≠ missing from the site. Name exactly what is missing and where you looked.
 
 ## Modes
