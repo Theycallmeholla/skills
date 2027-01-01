@@ -4,16 +4,16 @@
   "set": "Site audit",
   "type": "Audit · whole site",
   "tagline": "Crawl a whole site, score it, prove each finding.",
-  "ability": "Crawls a site, reads every screenshot including mobile, and scores it out of 100. Prospect mode hands you evidence for outreach; QA mode gives a ship or don't-ship verdict on a site you built.",
-  "flavor": "A false \"broken\" claim in outreach kills credibility; a false pass in QA ships a bug.",
+  "ability": "Crawls up to 10 pages of someone else's site, reads every screenshot including mobile, and scores it out of 100, with evidence you can use in outreach.",
+  "flavor": "A false \"broken\" claim in outreach kills credibility.",
   "stats": [
     [
-      "Modes",
-      "2"
+      "For",
+      "A lead's site"
     ],
     [
       "Pages",
-      "~10 or ~30"
+      "~10"
     ],
     [
       "Score",
@@ -21,7 +21,7 @@
     ],
     [
       "Out",
-      "Packet or gate"
+      "Packet"
     ]
   ],
   "illustration": {

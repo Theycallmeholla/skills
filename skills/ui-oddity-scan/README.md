@@ -91,7 +91,7 @@ The **repeats table** is the headline: every message said more than once, how ma
 
 ## Plays well with
 
-- **[website-audit](../website-audit/)**: the whole-site crawl; QA mode runs this scan on the top 3 pages
+- **[website-audit](../website-audit/)**: the whole-site crawl
 - **[slop-scan](../slop-scan/)**: the visual AI-made look this scan doesn't judge
 - **[ux-audit](../ux-audit/)**: friction across a multi-step flow
 - **[conversion-audit](../conversion-audit/)**: whether the page persuades people to act

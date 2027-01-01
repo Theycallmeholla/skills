@@ -246,7 +246,7 @@ One line per skill. Each name opens the skill's page: what it does, what to say,
 
 ### Site, UX & conversion
 
-- [**website-audit**](skills/website-audit/): end-to-end crawl and scored report in two modes: PROSPECT (outreach evidence plus a portable `audit_packet.json`) and QA (pre-launch ship gate)
+- [**website-audit**](skills/website-audit/): crawl and scored report on someone else's site, with a screenshot or fact behind every finding and a portable `audit_packet.json` for outreach
 - [**ux-audit**](skills/ux-audit/): reconstructs a flow from code, a live app, or a spec, then audits it across 11 phases for confusion, friction, and drop-off
 - [**ui-oddity-scan**](skills/ui-oddity-scan/): per-page scan for repeated facts, restated sections, stray text, placeholder copy, and mismatched imagery, with pinned screenshot crops
 - [**slop-scan**](skills/slop-scan/): renders a page and answers one question: does it visually have AI-generated-site fingerprints? Measures em dashes, heading accent words, gradients, glow, pills, icon tiles, card rows, rounding, and spacing rhythm, then removes them without swapping in the next cliché
@@ -325,12 +325,19 @@ test-assessment  →  risk × coverage matrix  →  test-suggest (top gaps)  →
 **Ship a site and prove it works**
 
 ```
-website-audit (QA mode)
-   ├─ ui-oddity-scan    (top 3 pages: per-page copy and layout oddities)
-   ├─ ux-audit          (flow-level friction)
-   ├─ conversion-audit  (does every element serve the ONE action?)
-   ├─ secret-shopper    (a regular customer tries the real tasks, phone-first)
-   └─ cover-story  →  fresh-eyes  →  compare the report against the sealed envelope
+code-audit            (only if it has custom code or logins)
+   →  secret-shopper    (a regular customer tries the real tasks, phone-first; its own chat)
+   →  ui-oddity-scan    (home and the main money page: copy and layout oddities)
+   →  conversion-audit  (does every element serve the ONE action?)
+   →  email-deliverability  (after launch: does the mail arrive?)
+
+add ux-audit for one confusing flow, or cover-story → fresh-eyes for a zero-context read
+```
+
+**Show a lead what's wrong with their site**
+
+```
+website-audit  →  audit_packet.json + summary  →  your outreach
 ```
 
 **Write something publishable under a real name**
