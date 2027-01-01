@@ -2,35 +2,34 @@
 
 <p align="center">
   <img src="../../docs/media/website-audit/front.svg" alt="Website Audit card front: crawl a whole site, score it, prove each finding" width="48%">
-  <img src="../../docs/media/website-audit/back.svg" alt="Website Audit card back: crawls a site, reads every screenshot including mobile, and scores it out of 100, in prospect mode for outreach evidence or QA mode for a ship verdict" width="48%">
+  <img src="../../docs/media/website-audit/back.svg" alt="Website Audit card back: crawls a site, reads every screenshot including mobile, and scores it out of 100, with evidence you can use in outreach" width="48%">
 </p>
 
-> **TL;DR:** Give it a website and it crawls the pages, looks at every screenshot (phone size too), and scores the site out of 100. For someone else's site you get proof of what's broken; for a site you built you get a clear "ship it" or "don't ship it yet."
+> **TL;DR:** Give it a website and it crawls the pages, looks at every screenshot (phone size too), and scores the site out of 100. You get proof of what's broken, worst first, plus what's genuinely fine.
 
 ## Say this
 
-`audit this site` · `run a website audit` · `what's broken on this site` · `check this prospect's website` · `QA this build` · `is this site ready to launch`
+`audit this site` · `run a website audit` · `what's broken on this site` · `check this prospect's website`
 
-## Two modes
+## What it's for
 
-| | PROSPECT | QA |
-|---|---|---|
-| **Whose site** | A lead's | One you built or are delivering |
-| **Goal** | Evidence for outreach | Nothing ships broken |
-| **Depth** | Up to ~10 pages, top 5 problems | Up to ~30 pages or the full sitemap, every checklist item pass/fail |
-| **Output** | `audit_packet.json` + a short summary | A markdown gate report with a verdict |
-| **Extra passes** | Skipped unless asked | `ui-oddity-scan` on the top 3 pages |
+| | |
+|---|---|
+| **Whose site** | Someone else's, such as a lead's |
+| **Goal** | Evidence you can show them |
+| **Depth** | Up to ~10 pages, top 5 problems |
+| **Output** | `audit_packet.json` + a short summary |
 
-Given a bare URL, it asks one question: is this a lead's site or one of yours?
+It isn't a launch check for a site you built. A sample of pages can't prove that forms arrive or tracking counts.
 
 ## How it runs
 
 ```mermaid
 flowchart LR
-    M{"0 · Mode?<br/>prospect or QA"} --> A["1 · Crawl<br/><i>audit.mjs, Playwright</i>"]
+    M["0 · Scope<br/>top ~10 pages"] --> A["1 · Crawl<br/><i>audit.mjs, Playwright</i>"]
     A --> B["2 · Read every screenshot<br/><i>mobile included</i>"]
     B --> S["3 · Score<br/>100 minus weights"]
-    S --> O["4 · Packet or<br/>gate report"]
+    S --> O["4 · Packet and<br/>summary"]
     O --> V["5 · Re-check<br/>the top 3 findings"]
     V --> U["Report to you"]
 
@@ -54,11 +53,9 @@ The script measures what a script can (status codes, links, SEO tags, console er
 
 **Score** = 100 minus the weights, floored at 0. **Grades:** A ≥ 90 · B ≥ 80 · C ≥ 65 · D ≥ 50 · F below 50.
 
-**QA verdicts:** **SHIP** (no CRITICAL, 2 or fewer MAJOR) · **FIX THEN SHIP** · **DO NOT SHIP** (any CRITICAL).
-
 ## What you get
 
-In PROSPECT mode, a portable packet that an outreach step can read directly:
+A portable packet that an outreach step can read directly:
 
 ```json
 {
@@ -86,15 +83,15 @@ In PROSPECT mode, a portable packet that an outreach step can read directly:
 
 <sub>Copied from the packet shape in <a href="SKILL.md">the SKILL.md</a>. The domain and numbers are placeholders.</sub>
 
-Then a short summary: the grade, the top 3 to 5 findings each with its sales angle, and one sentence on what's genuinely fine. In QA mode you get a markdown report instead: a pass/fail table for every checklist item, findings grouped CRITICAL → MAJOR → MINOR with evidence paths, the verdict line, and the before-fix score so re-runs show progress.
+Then a short summary: the grade, the top 3 to 5 findings each with its sales angle, and one sentence on what's genuinely fine.
 
 ## Stat sheet
 
 | | |
 |---|---|
-| **Input** | A URL, plus which mode applies (often clear from context). Node with Playwright installable |
-| **Output** | PROSPECT: `audit_packet.json` + summary. QA: gate report. Both leave `audit.json` and a `screenshots/` folder |
-| **Checklist** | Availability and security, crawl health, SEO basics, mobile, performance, design and content, plus QA-only extras like form submits and staging links |
+| **Input** | A URL. Node with Playwright installable |
+| **Output** | `audit_packet.json` + summary, plus `audit.json` and a `screenshots/` folder |
+| **Checklist** | Availability and security, crawl health, SEO basics, mobile, performance, design and content |
 | **Rule it lives by** | Never hand-guess what the script can measure; re-check the top 3 findings before reporting |
 | **Won't** | Write outreach copy. That's a later step |
 | **Repeat runs** | Can be set up weekly against a list of sites, reporting only regressions |
@@ -102,7 +99,7 @@ Then a short summary: the grade, the top 3 to 5 findings each with its sales ang
 
 ## Plays well with
 
-- **[ui-oddity-scan](../ui-oddity-scan/)**: per-page oddities; QA mode runs it on the top 3 pages
+- **[ui-oddity-scan](../ui-oddity-scan/)**: per-page oddities, in more depth
 - **[ux-audit](../ux-audit/)**: friction across a whole flow
 - **[fresh-eyes](../fresh-eyes/)**: where a first-time visitor gets confused
 - **[conversion-audit](../conversion-audit/)**: whether a page serves its one action
@@ -110,7 +107,7 @@ Then a short summary: the grade, the top 3 to 5 findings each with its sales ang
 
 ## Not for
 
-Writing the outreach copy, per-page duplication detail ([ui-oddity-scan](../ui-oddity-scan/)), or flow-level usability ([ux-audit](../ux-audit/)). It calls those instead.
+Signing off a site you built before launch, writing the outreach copy, per-page duplication detail ([ui-oddity-scan](../ui-oddity-scan/)), or flow-level usability ([ux-audit](../ux-audit/)). It calls those instead.
 
 ---
 
