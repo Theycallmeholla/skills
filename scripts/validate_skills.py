@@ -212,8 +212,13 @@ def check_pages(root, skills):
             err(name, "missing skills/<name>/README.md (the skill's GitHub page)")
         else:
             with open(page, encoding="utf-8") as fh:
-                if not fh.readline().startswith("# "):
-                    err(name, "skills/<name>/README.md must start with a '# Title' heading")
+                text = fh.read()
+            if not text.startswith("# "):
+                err(name, "skills/<name>/README.md must start with a '# Title' heading")
+            for side in ("front", "back"):
+                if not re.search(rf'<img\b[^>]*\bsrc="\.\./\.\./docs/media/{re.escape(name)}/{side}\.svg"', text):
+                    err(name, f"skills/<name>/README.md must show the card {side}: "
+                              f'<img src="../../docs/media/{name}/{side}.svg" ...>')
         card = os.path.join(root, "docs", "media", name, "card.json")
         if not os.path.isfile(card):
             err(name, "missing docs/media/<name>/card.json")

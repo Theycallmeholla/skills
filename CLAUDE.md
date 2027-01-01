@@ -47,3 +47,20 @@ an error for a reason: the skill silently stops loading.
 
 Adding a skill also means a README entry — CI fails without one. See the authoring section
 in `README.md` for the full checklist.
+
+## Every new skill gets images
+
+A new skill isn't finished until its page shows a card, front and back. In the same PR as the
+skill, add:
+
+1. `docs/media/<name>/card.json`: the card's text and four stats, all facts from the `SKILL.md`.
+2. An entry in `docs/media/prompts.json`: the prompt for the card's picture. No text in the
+   picture, and a scene and colours no other card uses.
+3. `skills/<name>/README.md`: a `# Title`, then `front.svg` and `back.svg` side by side. Copy
+   the top of `skills/team-of-rivals/README.md`.
+
+`validate_skills.py` fails if any of these is missing. Don't draw the picture or the SVGs by
+hand: after the merge to `main`, the `Skill cards` workflow makes them and commits them. Check
+that run went green and the card shows on the skill's page before calling the skill done.
+
+Field reference and art rules: `docs/media/README.md`.
