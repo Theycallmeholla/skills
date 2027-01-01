@@ -401,7 +401,8 @@ nick-saban:  gameplan → work → watch-film → check-playbook → adjust / dr
 
 ## Authoring a skill
 
-Create `skills/<name>/SKILL.md`, add a README bullet, and run the validator before opening a PR.
+Create `skills/<name>/SKILL.md`, add a README bullet, add its card images, and run the validator
+before opening a PR.
 
 ```bash
 pip install pyyaml
@@ -430,6 +431,13 @@ router like `who-let-the-blogs-out` can carry two dozen reference files.
 Every `scripts/…`, `references/…`, or `assets/…` path written in backticks in the body must actually
 exist. The validator resolves them, so a renamed file fails CI instead of failing silently at
 runtime.
+
+### Card images
+
+Every new skill needs a picture card, front and back, on its page. Write
+`docs/media/<name>/card.json`, add a picture prompt to `docs/media/prompts.json`, and show both
+sides at the top of `skills/<name>/README.md`. The validator fails without them. The picture itself
+is made automatically after the merge. Details: [docs/media/README.md](docs/media/README.md).
 
 ### README index
 
