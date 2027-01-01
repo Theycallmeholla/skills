@@ -152,7 +152,7 @@ Check whether the site can observe:
 - citations/mentions from prompt testing
 - Bing/Google AI reporting where available
 
-No tool reports citations across every AI product. Bing Webmaster Tools AI Performance covers Microsoft Copilot, Bing AI summaries, and select partners; controlled prompt tests cover the rest. Describe gaps as "measurement is incomplete" and name what is missing.
+No tool reports citations across every AI product. Google Search Console covers AI Overviews and AI Mode (clicks and impressions, no queries). Bing Webmaster Tools AI Performance covers Microsoft Copilot, Bing AI summaries, and select partners. ChatGPT Business Hub gives a claimed, eligible business its mentions and website clicks. Controlled prompt tests cover the rest. Describe gaps as "measurement is incomplete" and name what is missing.
 
 ## Source-selection page review
 
@@ -179,6 +179,17 @@ Before finishing, mark each dimension **Evaluated** (with evidence), **Unknown**
 access · indexability · renderability · retrieval fitness · trust/evidence · information gain · entity clarity · topic graph · freshness · agent usability · measurement · prompt visibility
 
 Also required: the source-selection page review is done, and content/source opportunities are listed or their absence is explained.
+
+### Local service businesses
+
+A customer can read the name and number in an AI answer and phone without visiting the site, so the site is only part of the picture. Also check, and report separately from site findings:
+
+- Google Business Profile: claimed, complete, and matching the site's name, address, phone, and hours
+- ChatGPT business profile: claimed if Business Hub offers it
+- independent sources that confirm the business: licensing bodies, manufacturer or insurer directories, trade associations, local press
+- facts a buyer decides on, stated on the page: services, brands or equipment, fees, insurance accepted, emergency hours, real service boundaries
+
+**Small prompt check:** three unbranded buying questions, once each in ChatGPT, Gemini, Google AI Mode, and a normal Google search (12 checks), at the start and then quarterly. Record who was named, sources, and wrong facts. Twelve checks find errors and obvious absence; they do not measure share, so never report a percentage or a trend from them.
 
 ## Priority logic
 

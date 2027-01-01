@@ -12,14 +12,21 @@ Use this file to avoid re-researching every platform on every audit.
 
 ## OpenAI / ChatGPT
 
-**Verified:** 2026-09-24  
-**Primary source:** https://developers.openai.com/api/docs/bots
+**Verified:** 2027-01-01  
+**Primary sources:**
+- https://developers.openai.com/api/docs/bots
+- https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt
+- https://openai.com/index/introducing-businesses-chatgpt/
 
 Current baseline:
 - `OAI-SearchBot` -- automatic crawler used for ChatGPT search visibility.
 - `ChatGPT-User` -- user-directed fetching; not the automatic search crawler.
 - `GPTBot` -- training-related crawler control.
 - These controls are independent; do not equate GPTBot permission with Search inclusion.
+- `OAI-AdsBot` -- checks pages submitted as ChatGPT ads; not search, not training.
+- OpenAI publishes IP ranges per crawler, so a log line can be verified rather than trusted by name.
+- **Business Hub** (chatgpt.com/business-hub, beta since 2026-11-10) -- a business claims its profile, corrects its details, and sees aggregate mentions, website clicks, and discovery topics. Eligibility depends on business type, location, and the verification methods offered; insights appear only above an activity threshold. Check the listing itself rather than assuming a local business qualifies. Claiming is not evidence of more mentions.
+- **Business Agents** are separate from claiming a profile. At launch they covered eligible ecommerce and online service businesses; do not assume a local, medical, or legal business may publish one.
 
 Reverify if crawler names, robots behavior, or ChatGPT search guidance is central to the audit.
 
@@ -36,15 +43,21 @@ Current baseline:
 
 ## Google Search / AI Overviews / AI Mode / Gemini
 
-**Verified:** 2026-09-24  
+**Verified:** 2027-01-01 (crawling, inclusion control, reporting); Google-Extended wording 2026-09-24  
 **Primary sources:**
 - https://developers.google.com/search/docs/appearance/ai-features
 - https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+- https://support.google.com/webmasters/answer/16908024 (inclusion control)
+- https://support.google.com/webmasters/answer/16984139 (performance report)
+- https://developers.google.com/webmaster-tools/v1/searchanalytics/query (`scope`)
 
 Current baseline:
 - Eligibility for supporting links in AI Overviews/AI Mode depends on ordinary Google Search indexing/snippet eligibility.
 - Googlebot/normal Search controls govern Search AI features.
 - There are no special technical requirements or special "AI schema" for inclusion in Search AI features.
+- **Inclusion control:** Search Console > Settings > Search generative AI. Include is the default and child properties inherit. Exclude removes the site's links and content from AI Overviews, AI Mode, and AI features in Discover without affecting ordinary ranking. Check it before diagnosing anything else; an excluded site is a P0 unless the owner chose it.
+- **Reporting:** Search Console reports clicks, impressions, and CTR from AI Overviews and AI Mode (not the Gemini app). The API returns the same with `scope: "generativeAi"`, from 2026-05-18. No queries, no average position. These clicks are already inside overall search totals.
+- Google Search ignores `llms.txt` and separate Markdown copies, and says content needs no chunking or AI-specific rewriting. A Google Cloud post recommending both was withdrawn in December 2026 as not reflecting Search guidance; do not cite it as Google's advice.
 - Query fan-out may retrieve multiple related subtopics.
 - Treat `Google-Extended` as separate from ordinary Google Search crawling/ranking; reverify its exact current purpose before making Gemini-specific claims.
 
